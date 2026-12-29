@@ -1,4 +1,4 @@
-import type { IApiGroup, IInterface, IParams, IParsered, UserConfig } from '../types'
+import type { IApiGroup, IInterface, IParams, IParsered } from '../types'
 
 import path from 'node:path'
 import { handleDescription, handleEnum, isExistInterface, sortByName, typeIsInterface, writeAndPrettify } from '../utils'
@@ -7,9 +7,10 @@ import { handleDescription, handleEnum, isExistInterface, sortByName, typeIsInte
 export async function writeApi(
   apiGroup: IApiGroup[],
   allInterfaces: IInterface[],
-  config: Pick<IParsered, 'outputDir' | 'apiBody' | 'httpTpl'> & { formatter: UserConfig['formatter'] },
+  config: Pick<IParsered, 'outputDir' | 'apiBody' | 'httpTpl'>,
 ) {
-  const { outputDir, apiBody, httpTpl, formatter } = config
+  const { outputDir, apiBody, httpTpl } = config
+  const files: string[] = []
   for (const item of apiGroup) {
     const tplStr = `${httpTpl || ''}`
     let apiStr = ''
@@ -64,8 +65,10 @@ export async function writeApi(
       importStr += `${lineBreak}} from './_interfaces.ts'`
     }
     const targetFile = path.join(outputDir, `${item.fileName}.ts`)
-    await writeAndPrettify({ targetFile, content: `${tplStr}\n${importStr}\n${apiStr}`, formatter })
+    await writeAndPrettify({ targetFile, content: `${tplStr}\n${importStr}\n${apiStr}` })
+    files.push(targetFile)
   }
+  return files
 }
 
 /**

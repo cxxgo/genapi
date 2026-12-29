@@ -1,10 +1,10 @@
-import type { IInterface, UserConfig } from '../types'
+import type { IInterface } from '../types'
 import path from 'node:path'
 import { handleEnum, isExistInterface, sortByName, typeIsInterface, writeAndPrettify } from '../utils'
 
 /** interface 写入 */
-export async function writeInterface(interfaces: IInterface[], config: { outputDir: string, formatter: UserConfig['formatter'] }) {
-  const { outputDir, formatter } = config
+export async function writeInterface(interfaces: IInterface[], config: { outputDir: string }) {
+  const { outputDir } = config
   let str = ''
   sortByName(interfaces, 'name').forEach((item) => {
     str += `export interface ${item.name} {\n`
@@ -32,5 +32,6 @@ export async function writeInterface(interfaces: IInterface[], config: { outputD
     str += '\n}\n'
   })
   const targetFile = path.join(outputDir, `_interfaces.ts`)
-  await writeAndPrettify({ targetFile, content: str, formatter })
+  await writeAndPrettify({ targetFile, content: str })
+  return [targetFile]
 }

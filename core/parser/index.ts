@@ -1,10 +1,12 @@
 import type { IApiModel, IApiStation, IInterface, IParsered, UserConfig } from '../types'
+import log from 'npmlog'
 import { handleWeirdName, registerBasicTypes, typeIsInterface } from '../utils/index'
+import { initStatus, updateStatus } from '../utils/status'
 import { handleApiModel } from './handleApiModel'
 import { handleInterface } from './handleInterface'
 import { saveParseredDataToLocal } from './localData'
 import { normalizeSpec } from './normalize'
-import { readSwagger } from './readSwagger'
+import { readSwagger, SwaggerReadError } from './readSwagger'
 
 export async function parser(apiConfig: UserConfig) {
   validateApiConfig(apiConfig)
@@ -26,43 +28,50 @@ export async function parser(apiConfig: UserConfig) {
       }
     })
 
+  initStatus(apiList.map(item => item.outputDir))
   const res = await parseParaller(apiList)
   saveParseredDataToLocal(res)
   return res
 }
 
 function parseParaller(apiList: IApiStation[]): Promise<IParsered[]> {
-  const fns: Promise<IParsered>[] = []
-  apiList.forEach((item, index) => {
-    fns.push(parseFn(item, index))
-  })
-  return Promise.all(fns)
+  return Promise.all(apiList.map(item => parseFn(item)))
+    .then(results => results.filter((item): item is IParsered => Boolean(item)))
 }
 
-async function parseFn(apiStation: IApiStation, stationIndex: number): Promise<IParsered> {
-  const rawDoc = await readSwagger(apiStation.swaggerUrl, { headers: apiStation.headers })
-  const swaggerJson = await normalizeSpec(rawDoc, { docFormat: apiStation.docFormat, headers: apiStation.headers })
-  let apis: IApiModel[] = []
-  let interfaces: IInterface[] = []
-  if (swaggerJson) {
-    const allInterfaces = handleInterface(swaggerJson.components?.schemas, apiStation.typeMap) // 接口文档上的所有 interface
-    apis = handleApiModel(swaggerJson.paths, allInterfaces, {
-      include: apiStation.include,
-      exclude: apiStation.exclude,
-      fileName: apiStation.fileName,
-      apiName: apiStation.apiName,
-      pathRewrite: apiStation.pathRewrite,
-      typeMap: apiStation.typeMap,
-    })
+async function parseFn(apiStation: IApiStation): Promise<IParsered | undefined> {
+  const { swaggerUrl, outputDir } = apiStation
+  updateStatus(outputDir, 'loading', '接口生成中', swaggerUrl)
+  try {
+    const rawDoc = await readSwagger(swaggerUrl, { headers: apiStation.headers })
+    const swaggerJson = await normalizeSpec(rawDoc, { docFormat: apiStation.docFormat, headers: apiStation.headers })
+    let apis: IApiModel[] = []
+    let interfaces: IInterface[] = []
+    if (swaggerJson) {
+      const allInterfaces = handleInterface(swaggerJson.components?.schemas, apiStation.typeMap) // 接口文档上的所有 interface
+      apis = handleApiModel(swaggerJson.paths, allInterfaces, {
+        include: apiStation.include,
+        exclude: apiStation.exclude,
+        fileName: apiStation.fileName,
+        apiName: apiStation.apiName,
+        pathRewrite: apiStation.pathRewrite,
+        typeMap: apiStation.typeMap,
+      })
 
-    const usedInterfaces = getStationInterfaces(apis, allInterfaces) // 需要生成的接口用到的 interface 名称数组
-    interfaces = allInterfaces.filter(i => usedInterfaces.includes(i.name)) // 需要生成的接口用到的 interface 对象数组
+      const usedInterfaces = getStationInterfaces(apis, allInterfaces) // 需要生成的接口用到的 interface 名称数组
+      interfaces = allInterfaces.filter(i => usedInterfaces.includes(i.name)) // 需要生成的接口用到的 interface 对象数组
+    }
+    return {
+      ...apiStation,
+      stationFlag: `${handleWeirdName(apiStation.outputDir)}`,
+      apis,
+      interfaces,
+    }
   }
-  return {
-    ...apiStation,
-    stationFlag: `${handleWeirdName(apiStation.outputDir)}`,
-    apis,
-    interfaces,
+  catch (error) {
+    const message = error instanceof SwaggerReadError ? 'swagger地址访问异常' : '接口生成失败'
+    updateStatus(outputDir, 'error', message, swaggerUrl)
+    log.verbose('接口生成失败:', swaggerUrl, error)
   }
 }
 

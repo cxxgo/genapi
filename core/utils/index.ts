@@ -10,7 +10,7 @@ import prettier from 'prettier'
 import { loadConfig } from './config'
 import { createFolder } from './file'
 
-const execAsync = promisify(exec)
+export const execAsync = promisify(exec)
 
 const jsKeyWords = [
   'delete',

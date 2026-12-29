@@ -3,6 +3,7 @@ import path from 'node:path'
 import log from 'npmlog'
 import { groupApiByFileName } from '../utils'
 import { cleanDir } from '../utils/file'
+import { finishStatus, initStatus, updateStatus } from '../utils/status'
 import { getMockPath } from './mockUtils'
 import { writeMockApi } from './writeMockApi'
 import { writeMockIndex } from './writeMockIndex'
@@ -13,10 +14,20 @@ let MOCK_OUTPUT_DIR = '' // mock 数据输出路径
 /** 生成 mock 数据 */
 export async function genMock(data: IParsered[], mockConfig: IMock) {
   MOCK_OUTPUT_DIR = await getMockPath()
-  console.log(`mock 数据生成中...`)
   log.verbose('mock 数据输出路径', MOCK_OUTPUT_DIR)
-  cleanDir(MOCK_OUTPUT_DIR)
-  await genMockParaller(data, mockConfig)
+  process.stdout.write('\n')
+  initStatus(['mock'])
+  updateStatus('mock', 'loading', 'mock 数据生成中')
+  try {
+    cleanDir(MOCK_OUTPUT_DIR)
+    await genMockParaller(data, mockConfig)
+    updateStatus('mock', 'success', 'mock 数据生成完成')
+  }
+  catch (error) {
+    updateStatus('mock', 'error', 'mock 数据生成失败')
+    log.verbose('mock 数据生成失败:', error)
+  }
+  finishStatus()
 }
 
 /** 生成所有站点的 mock 数据 */

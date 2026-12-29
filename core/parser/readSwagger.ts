@@ -5,9 +5,12 @@ import YAML from 'yaml'
 
 const CWD = process.cwd()
 
+/** swagger 文档读取失败 */
+export class SwaggerReadError extends Error {}
+
 /** 读取接口文档（支持本地文件或 http(s) 地址、JSON 或 YAML 格式） */
 export async function readSwagger(swaggerUrl: string, options?: { headers?: Record<string, string> }) {
-  const errMsg = `swagger地址访问异常👿👿👿 \n${swaggerUrl}`
+  const errMsg = `swagger地址访问异常 \n${swaggerUrl}`
   try {
     let text: string
     if (/^https?:\/\//i.test(swaggerUrl)) {
@@ -28,8 +31,7 @@ export async function readSwagger(swaggerUrl: string, options?: { headers?: Reco
     return parseDocText(text)
   }
   catch (error) {
-    console.log('\x1B[31m%s\x1B[0m', errMsg)
-    throw new Error(error instanceof Error ? error.message : String(error))
+    throw new SwaggerReadError(error instanceof Error ? error.message : String(error))
   }
 }
 
