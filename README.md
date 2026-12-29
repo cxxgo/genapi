@@ -40,11 +40,6 @@ genapi now
 
   当然也可以手动指定，如：`genapi now -c ./xxx/myApiConf.ts`， 指定配置文件路径为 `./xxx/myApiConf.ts`。
 
-- `--no-mock`： 是否不生成 mock 数据。
-
-  执行 `genapi now` 除了会生成 api 数据外，还会默认在 node_modules 目录下生成 mock 数据。
-  `genapi now --no-mock` 则不生成 mock 数据，可以一定程度上减少命令执行时间 。
-
 ### 3. 启动 mock 服务
 
 启动本地 mock 服务，默认端口号 8090:
@@ -52,6 +47,12 @@ genapi now
 ```shell
 genapi mock-server
 ```
+
+可选参数:
+
+- `--config <configPath>`（`-c`）： 自定义配置文件路径，与 `genapi now` 一致。
+
+  `genapi mock-server` 每次启动都会重新读取配置、请求接口文档并生成全部 mock 数据；使用非默认配置文件时需显式指定，如：`genapi mock-server -c ./xxx/myApiConf.ts`。
 
 ## 配置文件说明
 
@@ -67,7 +68,7 @@ genapi mock-server
 | pathRewrite | N        | Function                | /      | 接口路径重写                                                               |
 | apiName     | N        | Function                | /      | 自定义接口名称生成规则                                                     |
 | fileName    | N        | String 或 Function      | /      | 自定义接口所属文件名称规则                                                 |
-| gen         | N        | boolean                 | true   | 是否生成                                                                   |
+| gen         | N        | boolean                 | true   | 是否生成 api 与 mock（设为 false 则不生成）                                 |
 | exclude     | N        | String 或 Regexp 或数组 | /      | 无需生成的接口                                                             |
 | include     | N        | String 或 Regexp 或数组 | /      | 只需生成的接口（优先级比 exclude 低）                                      |
 | httpTpl     | N        | String                  | /      | 文件头部引入内容（通常用于引入封装的请求方法）                             |
@@ -392,7 +393,7 @@ export default config
 
 **使用方式 1**
 
-执行 `genapi mock-server`, 会启动 `http://locahost:8090` 的本地 mock 服务，直接访问这个地址即可
+执行 `genapi mock-server`, 会启动 `http://locahost:8090` 的本地 mock 服务，直接访问这个地址即可（若使用自定义配置文件，需同时传 `-c <configPath>`）
 
 **使用方式 2**
 

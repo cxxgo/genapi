@@ -33,7 +33,6 @@ program
 program
   .command('now')
   .option('-c --config <configPath>', '配置文件路径')
-  .option('--no-mock', '是否不生成 mock 数据')
   .option('--verbose', '输出日志')
   .action((options) => {
     options.verbose && (log.level = 'verbose')
@@ -45,10 +44,11 @@ program
 
 program
   .command('mock-server')
+  .option('-c --config <configPath>', '配置文件路径')
   .option('--verbose', '输出日志')
   .action((options) => {
     options.verbose && (log.level = 'verbose')
-    mockServer()
+    mockServer(options)
   })
 
 // program.helpInformation = () => {

@@ -1,3 +1,4 @@
+import type { UserConfig } from '../types'
 import fs from 'node:fs'
 import { loadConfig as unconfigLoad } from 'unconfig'
 import { DEFAULT_CONFIG_PATH } from '../constant'
@@ -43,4 +44,26 @@ export function getConfigPath(optionConfig?: string) {
     return
   }
   return configFilePath
+}
+
+/**
+ * 解析并加载配置文件（now 与 mock-server 共用）
+ * @param optionConfig 用户通过 --config 参数传入的路径
+ */
+export async function loadUserConfig(optionConfig?: string): Promise<UserConfig | undefined> {
+  const configFilePath = getConfigPath(optionConfig)
+  if (!configFilePath)
+    return
+
+  const { config } = (await loadConfig(configFilePath)) as { config?: UserConfig }
+  if (!config?.apiList) {
+    console.error('配置文件加载失败，请检查配置内容')
+    return
+  }
+  if (config.apiList.every(item => item.gen === false)) {
+    console.log('\x1B[33m%s\x1B[0m', '没有需要生成的数据，请检查配置')
+    console.log()
+    return
+  }
+  return config
 }

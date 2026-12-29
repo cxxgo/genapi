@@ -11,7 +11,7 @@ export function writeMockInterface(interfaces: IInterface[], { outputDir, cmd = 
     if (hasSame) {
       let mockStrWithoutSameField = ''
       if (item?.properties && item.properties?.length) {
-        const allProperties = item.properties.filter(it => it.type !== item.name) //  过滤掉和父级 interface name 相同的属性
+        const allProperties = sortByName(item.properties.filter(it => it.type !== item.name), 'name') //  过滤掉和父级 interface name 相同的属性
         allProperties.forEach((it) => {
           mockStrWithoutSameField += getInterfaceMock(it, fieldRules, item.name, interfaces)
         })
@@ -73,7 +73,7 @@ function getInterfaceMock(model: IInterface, fieldRules, parentInterface, allInt
   let isFn = false
   let _isCustome = false
   if (enums?.length) {
-    _mockStr = `/${enums.join('|')}/` // 处理枚举 /A|B|C/,
+    _mockStr = `/${sortByName([...enums]).join('|')}/` // 处理枚举 /A|B|C/,
   }
   else if (!type) {
     // 处理异常情况，防止出现 'data|1-20': [()] 的情况，正常应该是  'data|1-20': [UserInfo()]

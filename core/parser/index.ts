@@ -4,11 +4,20 @@ import { handleWeirdName, registerBasicTypes, typeIsInterface } from '../utils/i
 import { initStatus, updateStatus } from '../utils/status'
 import { handleApiModel } from './handleApiModel'
 import { handleInterface } from './handleInterface'
-import { saveParseredDataToLocal } from './localData'
 import { normalizeSpec } from './normalize'
 import { readSwagger, SwaggerReadError } from './readSwagger'
 
-export async function parser(apiConfig: UserConfig) {
+export async function parser(apiConfig: UserConfig, options?: {
+  /** 是否输出站点状态日志，默认 true */
+  showStatus?: boolean
+  /** loading 文案，默认 '接口生成中' */
+  loadingText?: string
+  /** 非 swagger 读取异常的错误文案，默认 '接口生成失败' */
+  errorText?: string
+}) {
+  const showStatus = options?.showStatus !== false
+  const loadingText = options?.loadingText ?? '接口生成中'
+  const errorText = options?.errorText ?? '接口生成失败'
   validateApiConfig(apiConfig)
   registerBasicTypes(apiConfig.typeMap)
   apiConfig.apiList.forEach(item => registerBasicTypes(item.typeMap))
@@ -28,20 +37,20 @@ export async function parser(apiConfig: UserConfig) {
       }
     })
 
-  initStatus(apiList.map(item => item.outputDir))
-  const res = await parseParaller(apiList)
-  saveParseredDataToLocal(res)
-  return res
+  if (showStatus)
+    initStatus(apiList.map(item => item.outputDir))
+  return parseParaller(apiList, showStatus, loadingText, errorText)
 }
 
-function parseParaller(apiList: IApiStation[]): Promise<IParsered[]> {
-  return Promise.all(apiList.map(item => parseFn(item)))
+function parseParaller(apiList: IApiStation[], showStatus: boolean, loadingText: string, errorText: string): Promise<IParsered[]> {
+  return Promise.all(apiList.map(item => parseFn(item, showStatus, loadingText, errorText)))
     .then(results => results.filter((item): item is IParsered => Boolean(item)))
 }
 
-async function parseFn(apiStation: IApiStation): Promise<IParsered | undefined> {
+async function parseFn(apiStation: IApiStation, showStatus: boolean, loadingText: string, errorText: string): Promise<IParsered | undefined> {
   const { swaggerUrl, outputDir } = apiStation
-  updateStatus(outputDir, 'loading', '接口生成中', swaggerUrl)
+  if (showStatus)
+    updateStatus(outputDir, 'loading', loadingText, swaggerUrl)
   try {
     const rawDoc = await readSwagger(swaggerUrl, { headers: apiStation.headers })
     const swaggerJson = await normalizeSpec(rawDoc, { docFormat: apiStation.docFormat, headers: apiStation.headers })
@@ -69,8 +78,9 @@ async function parseFn(apiStation: IApiStation): Promise<IParsered | undefined> 
     }
   }
   catch (error) {
-    const message = error instanceof SwaggerReadError ? 'swagger地址访问异常' : '接口生成失败'
-    updateStatus(outputDir, 'error', message, swaggerUrl)
+    const message = error instanceof SwaggerReadError ? 'swagger 读取失败' : errorText
+    if (showStatus)
+      updateStatus(outputDir, 'error', message, swaggerUrl)
     log.verbose('接口生成失败:', swaggerUrl, error)
   }
 }

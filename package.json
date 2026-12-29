@@ -25,9 +25,10 @@
   ],
   "scripts": {
     "build": "node ./scripts/build.js",
-    "test:gen": "pnpm build && pnpm link --global && npx genapi now -c ./__test__/genapi.config.ts linkInTool",
-    "test:init": "pnpm build && pnpm link --global && npx genapi init linkInTool",
-    "test:mock-server": "pnpm build && pnpm link --global && npx genapi mock-server linkInTool",
+    "test": "pnpm test:gen && pnpm test:mock-server",
+    "test:gen": "pnpm build && pnpm link --global && npx genapi now -c ./__test__/genapi.config.ts",
+    "test:init": "pnpm build && pnpm link --global && npx genapi init",
+    "test:mock-server": "pnpm build && pnpm link --global && npx genapi mock-server -c ./__test__/genapi.config.ts linkInTool",
     "replace": "node ./scripts/replaceStr.js",
     "prepare": "husky install",
     "prepublishOnly": "pnpm build",

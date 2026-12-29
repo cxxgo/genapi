@@ -7,7 +7,6 @@ import { promisify } from 'node:util'
 import pinyin from 'js-pinyin'
 import log from 'npmlog'
 import prettier from 'prettier'
-import { loadConfig } from './config'
 import { createFolder } from './file'
 
 export const execAsync = promisify(exec)
@@ -325,30 +324,6 @@ export async function writeAndPrettify(data: { targetFile: string, content: stri
       }
     }
   }
-}
-
-/** 将数据保存到本地 */
-export function saveDataToLocal(thePath, data) {
-  createFolder(thePath)
-  let _data = ''
-  if (typeof data === 'string') {
-    _data = data
-  }
-  else {
-    // JSON.stringify 会丢失不可枚举类型（如函数），这里将函数处理成字符串
-    _data = JSON.stringify(data, (k, v) => {
-      if (typeof v === 'function') {
-        return `${v}`
-      }
-      return v
-    })
-  }
-  fs.writeFileSync(path.join(thePath), _data)
-}
-
-/** 从本地读取数据 */
-export function readDataFromLocal(path) {
-  return fs.readFileSync(path, 'utf-8')
 }
 
 /** 判断端口是否被占用, 如果占用，返回新的可用端口号 */

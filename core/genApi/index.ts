@@ -26,7 +26,6 @@ async function genStation(data: IParsered): Promise<string[]> {
   const outputDir = path.join(CWD, data.outputDir) // 文件输出目录
   const apiGroup = groupApiByFileName(data.apis)
   const apiCount = (data.apis || []).length
-  updateStatus(data.outputDir, 'loading', `${apiCount} 个接口生成中`, data.swaggerUrl)
 
   try {
     const apiFiles = await writeApi(apiGroup, data.interfaces, { outputDir, apiBody: data.apiBody!, httpTpl: data.httpTpl || '' })
@@ -43,7 +42,6 @@ async function genStation(data: IParsered): Promise<string[]> {
 
 /** 统一执行用户配置的 formatter */
 async function runFormatter(files: string[], formatter: NonNullable<UserConfig['formatter']>) {
-  process.stdout.write('\n')
   initStatus(['formatter'])
   updateStatus('formatter', 'loading', 'formatter 执行中')
   try {

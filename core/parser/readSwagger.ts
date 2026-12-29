@@ -10,7 +10,7 @@ export class SwaggerReadError extends Error {}
 
 /** 读取接口文档（支持本地文件或 http(s) 地址、JSON 或 YAML 格式） */
 export async function readSwagger(swaggerUrl: string, options?: { headers?: Record<string, string> }) {
-  const errMsg = `swagger地址访问异常 \n${swaggerUrl}`
+  const errMsg = `swagger 读取失败 \n${swaggerUrl}`
   try {
     let text: string
     if (/^https?:\/\//i.test(swaggerUrl)) {

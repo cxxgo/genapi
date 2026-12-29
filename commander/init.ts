@@ -1,7 +1,6 @@
 import fs from 'node:fs'
 import log from 'npmlog'
 import { DEFAULT_CONFIG_PATH } from '../core/constant'
-import { saveConfigPathToLocal } from '../core/parser/localData'
 import { writeAndPrettify } from '../core/utils'
 import { apiConfigTpl_js, apiConfigTpl_ts } from './template'
 
@@ -32,7 +31,6 @@ async function writeConfigFile(configFilePath) {
   try {
     const ext = configFilePath.split('.').pop() // 后缀 ts or js
     await writeAndPrettify({ targetFile: configFilePath, content: ext === 'ts' ? apiConfigTpl_ts : apiConfigTpl_js })
-    saveConfigPathToLocal(configFilePath)
     log.success('配置文件创建成功')
   }
   catch (error) {

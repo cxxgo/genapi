@@ -12,12 +12,16 @@ interface StatusLine {
 
 const COLOR: Record<StatusTone, string> = {
   loading: '\x1B[37m',
-  success: '\x1B[32m',
+  success: '',
   error: '\x1B[31m',
 }
 const ICON: Record<Exclude<StatusTone, 'loading'>, string> = {
-  success: '🎉',
-  error: '👿',
+  success: '✅',
+  error: '❌',
+}
+const ICON_COLOR: Record<Exclude<StatusTone, 'loading'>, string> = {
+  success: '\x1B[32m',
+  error: '\x1B[31m',
 }
 const SPINNER = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏']
 const SPINNER_INTERVAL = 80
@@ -106,7 +110,7 @@ function render() {
 }
 
 function formatLine(item: StatusLine) {
-  const icon = item.tone === 'loading' ? SPINNER[spinnerIndex] : ICON[item.tone]
+  const icon = item.tone === 'loading' ? SPINNER[spinnerIndex] : `${ICON_COLOR[item.tone]}${ICON[item.tone]}${RESET}`
   const linkStart = item.uri ? `${OSC_START}${sanitizeUri(item.uri)}${OSC_END}` : ''
   const linkEnd = item.uri ? OSC_RESET : ''
   return `${linkStart}${icon} ${COLOR[item.tone]}${item.text}${RESET}${linkEnd}`

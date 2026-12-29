@@ -12,19 +12,41 @@ import { writeMockInterface } from './writeMockInterface'
 let MOCK_OUTPUT_DIR = '' // mock 数据输出路径
 
 /** 生成 mock 数据 */
-export async function genMock(data: IParsered[], mockConfig: IMock) {
+export async function genMock(data: IParsered[], mockConfig: IMock, options?: {
+  /** 是否自行输出 loading 状态，默认 true */
+  showStatus?: boolean
+  /** 完成文案，默认 'mock 数据生成完成' */
+  successText?: string
+  /** 失败文案，默认 'mock 数据生成失败' */
+  errorText?: string
+}) {
+  const showStatus = options?.showStatus !== false
+  const successText = options?.successText ?? 'mock 数据生成完成'
+  const errorText = options?.errorText ?? 'mock 数据生成失败'
   MOCK_OUTPUT_DIR = await getMockPath()
   log.verbose('mock 数据输出路径', MOCK_OUTPUT_DIR)
-  process.stdout.write('\n')
-  initStatus(['mock'])
-  updateStatus('mock', 'loading', 'mock 数据生成中')
+  if (showStatus) {
+    process.stdout.write('\n')
+    initStatus(['mock'])
+    updateStatus('mock', 'loading', 'mock 数据生成中')
+  }
   try {
     cleanDir(MOCK_OUTPUT_DIR)
     await genMockParaller(data, mockConfig)
-    updateStatus('mock', 'success', 'mock 数据生成完成')
+    if (showStatus) {
+      updateStatus('mock', 'success', successText)
+    }
+    else {
+      data.forEach(item => updateStatus(item.outputDir, 'success', successText, item.swaggerUrl))
+    }
   }
   catch (error) {
-    updateStatus('mock', 'error', 'mock 数据生成失败')
+    if (showStatus) {
+      updateStatus('mock', 'error', errorText)
+    }
+    else {
+      data.forEach(item => updateStatus(item.outputDir, 'error', errorText, item.swaggerUrl))
+    }
     log.verbose('mock 数据生成失败:', error)
   }
   finishStatus()

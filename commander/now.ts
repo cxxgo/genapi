@@ -1,30 +1,16 @@
-import type { UserConfig } from '../core/types'
 import { genApi } from '../core/genApi'
-import { genMock } from '../core/genMock'
 import { parser } from '../core/parser'
-import { saveConfigPathToLocal } from '../core/parser/localData'
-import { getConfigPath, loadConfig } from '../core/utils/config'
+import { loadUserConfig } from '../core/utils/config'
 
 export async function now(options: {
   /** 用户传入的 config 配置文件路径 */
   config: string
-  /** 是否生成 mock 数据 */
-  mock: boolean
 }) {
-  const configFilePath = getConfigPath(options.config)
-  if (!configFilePath)
+  const config = await loadUserConfig(options.config)
+  if (!config)
     return
 
-  saveConfigPathToLocal(configFilePath)
-  const { config } = (await loadConfig(configFilePath)) as { config: UserConfig }
-  if (config?.apiList?.every(item => item.gen === false)) {
-    console.log('\x1B[33m%s\x1B[0m', '没有需要生成的数据，请检查配置')
-    console.log()
-    return
-  }
   const parseredData = await parser(config)
   await genApi(parseredData, config.formatter)
-  if (options.mock) {
-    await genMock(parseredData, config.mock)
-  }
+  console.log()
 }

@@ -101,7 +101,8 @@ export async function createMockServer(mockConfig: IMock, allApiData: IParsered[
   })
 
   server.listen(port, () => {
-    console.log('\x1B[32m%s\x1B[0m', `mock 服务启动成功: http://localhost:${port}`)
+    console.log()
+    console.log('\x1B[32m%s\x1B[0m', `mock 服务已启动: http://localhost:${port}`)
   })
 }
 
