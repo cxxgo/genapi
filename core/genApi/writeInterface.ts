@@ -3,7 +3,7 @@ import path from 'node:path'
 import { handleEnum, isExistInterface, sortByName, typeIsInterface, writeAndPrettify } from '../utils'
 
 /** interface 写入 */
-export function writeInterface(interfaces: IInterface[], config: { outputDir: string, formatter: UserConfig['formatter'] }) {
+export async function writeInterface(interfaces: IInterface[], config: { outputDir: string, formatter: UserConfig['formatter'] }) {
   const { outputDir, formatter } = config
   let str = ''
   sortByName(interfaces, 'name').forEach((item) => {
@@ -32,5 +32,5 @@ export function writeInterface(interfaces: IInterface[], config: { outputDir: st
     str += '\n}\n'
   })
   const targetFile = path.join(outputDir, `_interfaces.ts`)
-  writeAndPrettify({ targetFile, content: str, formatter })
+  await writeAndPrettify({ targetFile, content: str, formatter })
 }

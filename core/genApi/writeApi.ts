@@ -4,13 +4,13 @@ import path from 'node:path'
 import { handleDescription, handleEnum, isExistInterface, sortByName, typeIsInterface, writeAndPrettify } from '../utils'
 
 /** api 写入 */
-export function writeApi(
+export async function writeApi(
   apiGroup: IApiGroup[],
   allInterfaces: IInterface[],
   config: Pick<IParsered, 'outputDir' | 'apiBody' | 'httpTpl'> & { formatter: UserConfig['formatter'] },
 ) {
   const { outputDir, apiBody, httpTpl, formatter } = config
-  apiGroup.forEach((item) => {
+  for (const item of apiGroup) {
     const tplStr = `${httpTpl || ''}`
     let apiStr = ''
     let fileUsedInterface: string[] = [] // 当前文件用到的 interface
@@ -64,8 +64,8 @@ export function writeApi(
       importStr += `${lineBreak}} from './_interfaces.ts'`
     }
     const targetFile = path.join(outputDir, `${item.fileName}.ts`)
-    writeAndPrettify({ targetFile, content: `${tplStr}\n${importStr}\n${apiStr}`, formatter })
-  })
+    await writeAndPrettify({ targetFile, content: `${tplStr}\n${importStr}\n${apiStr}`, formatter })
+  }
 }
 
 /**

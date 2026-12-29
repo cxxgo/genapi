@@ -18,7 +18,7 @@ export interface UserConfig {
   /** 请求接口文档时携带的请求头（如鉴权 token） */
   headers?: Record<string, string>
   mock?: IMock
-  /** 自定义格式化函数 */
+  /** 自定义格式化命令，在文件写入并完成 prettier 格式化后执行，如 ({ filePath }) => `eslint --fix "${filePath}"` */
   formatter?: (data: { filePath: string }) => string
 }
 export interface IApiStation {

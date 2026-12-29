@@ -22,10 +22,9 @@ export async function now(options: {
     console.log()
     return
   }
-  parser(config).then((parseredData) => {
-    genApi(parseredData, config.formatter)
-    if (options.mock) {
-      genMock(parseredData, config.mock)
-    }
-  })
+  const parseredData = await parser(config)
+  await genApi(parseredData, config.formatter)
+  if (options.mock) {
+    await genMock(parseredData, config.mock)
+  }
 }

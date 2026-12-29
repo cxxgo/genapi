@@ -72,6 +72,7 @@ genapi mock-server
 | include     | N        | String 或 Regexp 或数组 | /      | 只需生成的接口（优先级比 exclude 低）                                      |
 | httpTpl     | N        | String                  | /      | 文件头部引入内容（通常用于引入封装的请求方法）                             |
 | typeMap     | N        | Record<string, string>  | /      | 接口出入参类型映射                                                         |
+| formatter   | N        | Function                | /      | 自定义格式化命令，在文件写入并完成 prettier 格式化后执行                   |
 
 其中:
 

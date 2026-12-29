@@ -3,10 +3,14 @@ import { exec } from 'node:child_process'
 import fs from 'node:fs'
 import net from 'node:net'
 import path from 'node:path'
+import { promisify } from 'node:util'
 import pinyin from 'js-pinyin'
 import log from 'npmlog'
+import prettier from 'prettier'
 import { loadConfig } from './config'
 import { createFolder } from './file'
+
+const execAsync = promisify(exec)
 
 const jsKeyWords = [
   'delete',
@@ -290,41 +294,37 @@ export async function writeAndPrettify(data: { targetFile: string, content: stri
   const { targetFile, content, formatter, noFormat } = data
   createFolder(targetFile)
   fs.writeFileSync(targetFile, content)
-  const prettierPath = getPrettierPath()
 
   if (noFormat)
     return
 
-  // 执行速度很快，不考虑其额外耗时
-  exec(`${prettierPath} --write ${targetFile} --print-width 120  --tab-width 2 --single-quote --no-semi --trailing-comma es5`, (err) => {
-    err && log.verbose('格式化失败:', targetFile, err)
+  try {
+    const formatted = await prettier.format(content, {
+      filepath: targetFile,
+      printWidth: 120,
+      tabWidth: 2,
+      singleQuote: true,
+      semi: false,
+      trailingComma: 'es5',
+    })
+    fs.writeFileSync(targetFile, formatted)
+  }
+  catch (err) {
+    log.verbose('格式化失败:', targetFile, err)
+  }
 
-    // 使用用户传入的 formatter 进行格式化
-    if (formatter && typeof formatter === 'function') {
-      const fmt = formatter({ filePath: targetFile })
-      exec(fmt, (err) => {
-        err && console.error('自定义格式化失败:', targetFile, err)
-      })
+  // 使用用户传入的 formatter 进行格式化
+  if (formatter && typeof formatter === 'function') {
+    const fmt = formatter({ filePath: targetFile })
+    if (fmt) {
+      try {
+        await execAsync(fmt)
+      }
+      catch (err) {
+        console.error('自定义格式化失败:', targetFile, err)
+      }
     }
-  })
-}
-/** 获取 prettier bin 文件路径 */
-function getPrettierPath() {
-  const env = process.env.genapiRunEnv
-  let prettierPath = ''
-  // link方式在本工具内运行（执行：npm run test）
-  if (env === 'linkInTool') {
-    prettierPath = path.join(process.cwd(), 'node_modules/.bin/prettier')
   }
-  // link方式在使用者项目内运行，cwd 指向使用者项目目录, mock 数据输出到本项目 /mock 目录下
-  else if (env === 'linkInUserProject') {
-    prettierPath = path.join(process.cwd(), 'node_modules/@cxxgo/genapi/node_modules/.bin/prettier')
-  }
-  // 非link方式在使用者项目内运行, __dirname 指向使用者项目目录下的 node_modules/@cxxgo/genapi/dist 目录
-  else {
-    prettierPath = path.join(__dirname, '../node_modules/.bin/prettier')
-  }
-  return prettierPath
 }
 
 /** 将数据保存到本地 */
