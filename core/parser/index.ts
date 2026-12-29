@@ -1,24 +1,28 @@
 import type { IApiModel, IApiStation, IInterface, IParsered, UserConfig } from '../types'
-import { handleWeirdName, typeIsInterface } from '../utils/index'
+import { handleWeirdName, registerBasicTypes, typeIsInterface } from '../utils/index'
 import { handleApiModel } from './handleApiModel'
 import { handleInterface } from './handleInterface'
 import { saveParseredDataToLocal } from './localData'
+import { normalizeSpec } from './normalize'
 import { readSwagger } from './readSwagger'
 
 export async function parser(apiConfig: UserConfig) {
   validateApiConfig(apiConfig)
+  registerBasicTypes(apiConfig.typeMap)
+  apiConfig.apiList.forEach(item => registerBasicTypes(item.typeMap))
   const apiList: IApiStation[] = apiConfig.apiList
     .filter(item => item.gen !== false)
     .map((item) => {
       return {
         ...item,
-        httpTpl: item.httpTpl || apiConfig.httpTpl || '',
+        httpTpl: item.httpTpl ?? apiConfig.httpTpl ?? '',
         apiBody: item.apiBody || apiConfig.apiBody,
         fileName: item.fileName || apiConfig.fileName,
         apiName: item.apiName || apiConfig.apiName,
         pathRewrite: item.pathRewrite || apiConfig.pathRewrite,
         typeMap: item.typeMap || apiConfig.typeMap,
-        apiNameWithMethod: item.apiNameWithMethod === true || (item.apiNameWithMethod === undefined && apiConfig.apiNameWithMethod !== false),
+        docFormat: item.docFormat || apiConfig.docFormat,
+        headers: item.headers || apiConfig.headers,
       }
     })
 
@@ -36,11 +40,12 @@ function parseParaller(apiList: IApiStation[]): Promise<IParsered[]> {
 }
 
 async function parseFn(apiStation: IApiStation, stationIndex: number): Promise<IParsered> {
-  const swaggerJson = (await readSwagger(apiStation.swaggerUrl)) as any
+  const rawDoc = await readSwagger(apiStation.swaggerUrl, { headers: apiStation.headers })
+  const swaggerJson = await normalizeSpec(rawDoc, { docFormat: apiStation.docFormat, headers: apiStation.headers })
   let apis: IApiModel[] = []
   let interfaces: IInterface[] = []
   if (swaggerJson) {
-    const allInterfaces = handleInterface(swaggerJson.definitions, apiStation.typeMap) // 接口文档上的所有 interface
+    const allInterfaces = handleInterface(swaggerJson.components?.schemas, apiStation.typeMap) // 接口文档上的所有 interface
     apis = handleApiModel(swaggerJson.paths, allInterfaces, {
       include: apiStation.include,
       exclude: apiStation.exclude,
@@ -48,8 +53,6 @@ async function parseFn(apiStation: IApiStation, stationIndex: number): Promise<I
       apiName: apiStation.apiName,
       pathRewrite: apiStation.pathRewrite,
       typeMap: apiStation.typeMap,
-      fileExt: apiStation.fileExt,
-      apiNameWithMethod: apiStation.apiNameWithMethod,
     })
 
     const usedInterfaces = getStationInterfaces(apis, allInterfaces) // 需要生成的接口用到的 interface 名称数组

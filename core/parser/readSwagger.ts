@@ -1,32 +1,44 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import axios from 'axios'
+import YAML from 'yaml'
 
 const CWD = process.cwd()
 
-/** 获取 swagger json */
-export async function readSwagger(swaggerUrl: string) {
+/** 读取接口文档（支持本地文件或 http(s) 地址、JSON 或 YAML 格式） */
+export async function readSwagger(swaggerUrl: string, options?: { headers?: Record<string, string> }) {
   const errMsg = `swagger地址访问异常👿👿👿 \n${swaggerUrl}`
   try {
-    if (swaggerUrl.startsWith('http')) {
-      const res = await axios.get(swaggerUrl)
-      if (res.status === 200) {
-        return res.data
-      }
-      else {
-        console.log('\x1B[31m%s\x1B[0m', errMsg)
+    let text: string
+    if (/^https?:\/\//i.test(swaggerUrl)) {
+      const res = await axios.get(swaggerUrl, {
+        responseType: 'text',
+        headers: options?.headers,
+        timeout: 30000,
+      })
+      if (res.status !== 200) {
         throw new Error(errMsg)
       }
+      text = res.data
     }
     else {
-      // 从本地读取数据
       const filePath = path.resolve(CWD, swaggerUrl)
-      const data = fs.readFileSync(filePath, 'utf-8')
-      return JSON.parse(data)
+      text = fs.readFileSync(filePath, 'utf-8')
     }
+    return parseDocText(text)
   }
   catch (error) {
     console.log('\x1B[31m%s\x1B[0m', errMsg)
-    throw new Error(error)
+    throw new Error(error instanceof Error ? error.message : String(error))
+  }
+}
+
+/** 解析 JSON / YAML 文本 */
+function parseDocText(text: string) {
+  try {
+    return JSON.parse(text)
+  }
+  catch {
+    return YAML.parse(text)
   }
 }

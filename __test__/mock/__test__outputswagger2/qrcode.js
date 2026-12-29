@@ -1,5 +1,0 @@
-import Mock from 'better-mock'
-import { ApiResponseString } from './_interfaces'
-
-/** 获取/更新铜钱草或鸟窝二维码(返回图片base64string) */
-export const qrcodeGetImgPost = () => Mock.mock(ApiResponseString())

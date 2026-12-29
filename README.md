@@ -1,6 +1,6 @@
 # api 自动生成工具
 
-注：目前只支持解析 swagger 2.0 接口文档。
+注：支持 Swagger 2.0 与 OpenAPI 3.x 接口文档（JSON / YAML，本地文件或 http(s) 地址）。
 
 ## 安装
 
@@ -59,7 +59,9 @@ genapi mock-server
 
 | 配置项      | 是否必传 | 类型                    | 默认值 | 说明                                                                       |
 | ----------- | -------- | ----------------------- | ------ | -------------------------------------------------------------------------- |
-| swaggerUrl  | Y        | String                  | /      | 接口文档 json 数据地址(可以是服务端地址也可以是 swagger json 本地文件路径) |
+| swaggerUrl  | Y        | String                  | /      | 接口文档 json / yaml 地址(可以是服务端地址也可以是本地文件路径) |
+| docFormat   | N        | String                  | auto   | 文档格式：auto（自动识别）、swagger2、openapi3 |
+| headers     | N        | Record<string, string>  | /      | 请求接口文档地址时携带的请求头（如鉴权 token） |
 | outputDir   | Y        | String                  | /      | 生成结果的输出目录                                                         |
 | apiBody     | Y        | Function                | /      | 自定义 api 结构                                                            |
 | pathRewrite | N        | Function                | /      | 接口路径重写                                                               |
@@ -69,9 +71,7 @@ genapi mock-server
 | exclude     | N        | String 或 Regexp 或数组 | /      | 无需生成的接口                                                             |
 | include     | N        | String 或 Regexp 或数组 | /      | 只需生成的接口（优先级比 exclude 低）                                      |
 | httpTpl     | N        | String                  | /      | 文件头部引入内容（通常用于引入封装的请求方法）                             |
-| fileExt     | N        | String                  | ts     | 文件类型（可选值 ts 或 js）                                                |
 | typeMap     | N        | Record<string, string>  | /      | 接口出入参类型映射                                                         |
-| apiNameWithMethod     | N        | boolean       | true      | `v3.0` 默认生成的 apiName是否拼接 method ( 示例：userList or userListGet )                                                       |
 
 其中:
 
@@ -153,7 +153,7 @@ genapi mock-server
   接口 `/app-event-center/manageRuleConfig/list` 的默认名称为 `appeventcenterManageRuleConfigList`；
  （如果存在路径相同 method 不同的接口，会自动拼接 method， 如 : `get: /api/user/info` 和 `post: /api/user/info`，这两个接口的名称将分别被处理为 `userInfoGet` 和 `userInfoPost`。）
 
-  - **3.x版本**: 在 2.x 版本的基础上统一拼接了 method（可通过配置 `apiNameWithMethod:false` 保持和 2.x 版本一样的默认规则）。
+  - **3.x版本**: 在 2.x 版本的基础上统一拼接了 method（如 `userList` → `userListGet`）。
 
   <br/>
 
@@ -334,7 +334,7 @@ import { type UserConfig } from '@cxxgo/genapi'
 const config: UserConfig = {
   apiList: [
     {
-      swaggerUrl: 'http://xxx1', /
+      swaggerUrl: 'http://xxx1',
       outputDir: './src/api1',
       gen: true,
       exclude: [/api\/test/, '/api/xxx/xxx'],
@@ -358,7 +358,7 @@ const config: UserConfig = {
   httpTpl: 'const request:any=()=>{}',
   pathRewrite: ({ url }) => {},
   fileName: ({ url, originUrl }) => {},
-  apiName: ({ url, originUrl ，method,defaultApiName}) => {},
+  apiName: ({ url, originUrl, method, defaultApiName }) => {},
   apiBody: ({ url, originUrl, method, summary, name, outputInterface, pstr1, pstr2, pstr3 }) => {},
   //  mock 相关
   mock: {

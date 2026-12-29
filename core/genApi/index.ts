@@ -27,9 +27,5 @@ function genStation(data: IParsered) {
   console.log(`总共 ${(data.apis || []).length} 个接口生成中...`)
   writeApi(apiGroup, data.interfaces, { outputDir, apiBody: data.apiBody!, httpTpl: data.httpTpl || '', formatter: formatterFn })
 
-  // 只有当后缀是 ts 时才生成 interface
-  const ext = apiGroup[0]?.fileExt
-  if (ext === 'ts') {
-    writeInterface(data.interfaces, { outputDir, formatter: formatterFn })
-  }
+  writeInterface(data.interfaces, { outputDir, formatter: formatterFn })
 }

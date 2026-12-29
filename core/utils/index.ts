@@ -100,15 +100,6 @@ export function getDefaultFileName(originUrl: string) {
   return arr.find(item => item && item !== 'api') || 'index' // 兜底文件名 index
 }
 
-/** 获取文件后缀, 默认 ts */
-export function getFileExt(userFileExt: any): 'ts' | 'js' {
-  let ext: 'ts' | 'js' = 'ts'
-  if (/^\.?js$/.test(userFileExt))
-    ext = 'js'
-  if (/^\.?ts$/.test(userFileExt))
-    ext = 'ts'
-  return ext
-}
 /**
  * 获取接口方法
  */
@@ -150,6 +141,25 @@ export function handleWeirdName(originKey) {
     str = pinyin.getFullChars(str)
   }
   return str.replace(/\W/g, '') // 去除非数字、非英文、且非下划线的字符
+}
+
+/**
+ * 将定义名规范为 PascalCase 的 interface 名
+ * 如：emo-Center-white-Eetail-resp => EmoCenterWhiteEetailResp
+ *     ApiResponse«List«long»» => ApiResponseListLong
+ */
+export function toInterfaceName(originKey: string) {
+  if (!originKey || !originKey.trim())
+    return ''
+  let str = originKey.trim()
+  if (hasChinese(str))
+    str = pinyin.getFullChars(str)
+  str = str
+    .replace(/[-/«»_.\s]+([a-z])/gi, (_, char) => char.toUpperCase()) // 分隔符后的字母转大写
+    .replace(/[-/«»_.\s]+/g, '')
+    .replace(/\W/g, '') // 去除非数字、非英文、且非下划线的字符
+  const name = str ? upperCaseFirstLetter(str) : ''
+  return /^\d/.test(name) ? `_${name}` : name // 如果首字母是数字，则加下划线前缀
 }
 
 /** 处理注释 */
@@ -200,6 +210,9 @@ export function simpleTypeMap(origintype, customerMap?: { [key: string]: string 
     'Date': 'string',
     'date': 'string',
     'file': 'File',
+    'binary': 'File',
+    'byte': 'string',
+    'uuid': 'string',
     // "properties": {
     //   "uri": { "type": "string", "format": "uri" },
     //   "url": { "type": "string", "format": "url" },
@@ -215,9 +228,22 @@ export function isJsType(type) {
   return ['number', 'string', 'boolean', 'object', 'File'].includes(type)
 }
 
-/** 是 interafce */
+const BASIC_TYPES = new Set(['number', 'string', 'boolean', 'object', 'File', 'any', 'void'])
+
+/** 将 typeMap 映射出的类型注册为基础类型，避免被误判为 interface 而降级成 any */
+export function registerBasicTypes(types?: Record<string, string> | string[]) {
+  if (!types)
+    return
+  const values = Array.isArray(types) ? types : Object.values(types)
+  values.forEach((value) => {
+    if (value)
+      BASIC_TYPES.add(value)
+  })
+}
+
+/** 是 interface */
 export function typeIsInterface(type) {
-  return type && !['number', 'string', 'boolean', 'object', 'File', 'any', 'void'].includes(type)
+  return type && !BASIC_TYPES.has(type)
 }
 
 /** 将路径转化成小驼峰格式的名称，如： '/src/api' => 'srcApi' */
@@ -235,14 +261,14 @@ export function groupApiByFileName(apis: IApiModel[]) {
   const apiGroup: IApiGroup[] = [] // [{fileName:"", apis:[]}]
   // 按文件所属文件名称给 api 分组
   ;(apis || []).forEach((item) => {
-    const { fileName, fileExt } = item
+    const { fileName } = item
     // 文件名大小写不敏感分组，避免 emo-center 与 Emo-center 在大小写不敏感的文件系统（如 macOS APFS）上落到同一文件互相覆盖
     const idx = apiGroup.findIndex(item => item.fileName.toLowerCase() === fileName.toLowerCase())
     if (idx > -1) {
       apiGroup[idx].apis.push(item)
     }
     else {
-      apiGroup.push({ fileName, fileExt, apis: [item] })
+      apiGroup.push({ fileName, apis: [item] })
     }
   })
   return apiGroup

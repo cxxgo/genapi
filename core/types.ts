@@ -9,14 +9,14 @@ export interface UserConfig {
   fileName?: string | ((data: FileNameFnParam) => string)
   /** 自定义接口名称 */
   apiName?: (data: ApiNameFnParam) => string
-  /** 默认生成的接口名称是否自动拼接 method, 默认 true */
-  apiNameWithMethod?: boolean
   /** 接口路径重写（如：加前缀 /abc/def => /prefix/abc/def） */
   pathRewrite?: (data: { url: string }) => string
-  /** 文件后缀, 可选值：ts 或 js， 默认 ts */
-  fileExt?: 'ts' | 'js' | '.ts' | '.js'
   /** 接口出入参类型映射 */
   typeMap?: Record<string, string>
+  /** 接口文档格式，默认 auto（按文档字段自动识别 Swagger 2.0 / OpenAPI 3.x） */
+  docFormat?: 'auto' | 'swagger2' | 'openapi3'
+  /** 请求接口文档时携带的请求头（如鉴权 token） */
+  headers?: Record<string, string>
   mock?: IMock
   /** 自定义格式化函数 */
   formatter?: (data: { filePath: string }) => string
@@ -46,16 +46,16 @@ export interface IApiStation {
   fileName?: string | ((data: FileNameFnParam) => string)
   /** 接口名称 */
   apiName?: (data: ApiNameFnParam) => string
-  /** 默认生成的接口名称是否自动拼接 method, 默认 true */
-  apiNameWithMethod?: boolean
   /** 接口路径重写（如：加前缀 /abc/def => /prefix/abc/def） */
   pathRewrite?: (data: { url: string }) => string
   /** api 结构 */
   apiBody?: (data: IApibodyParam) => string
-  /** 文件后缀, 可选值：ts 或 js， 默认 ts */
-  fileExt?: 'ts' | 'js'
   /** 接口参数类型映射 */
   typeMap?: Record<string, string>
+  /** 接口文档格式，默认 auto（按文档字段自动识别 Swagger 2.0 / OpenAPI 3.x） */
+  docFormat?: 'auto' | 'swagger2' | 'openapi3'
+  /** 请求接口文档时携带的请求头（如鉴权 token） */
+  headers?: Record<string, string>
 }
 
 export interface IApibodyParam {
@@ -128,8 +128,6 @@ export interface IApiModel {
   outputType: 'object' | 'array'
   /** 接口所属文件名称（不包含后缀，如 user） */
   fileName: string
-  /** 文件后缀（ts 或 js, 不包含点号） */
-  fileExt: 'ts' | 'js'
   /** 请求头 Content-Type 如： "application/json" ，"multipart/form-data" ，"application/x-www-form-urlencoded" 等 */
   requestContentType: string
 }
@@ -158,8 +156,6 @@ export interface IParsered extends IApiStation {
 export interface IApiGroup {
   /** api 所属文件名称， 如 user */
   fileName: string
-  /** 后缀（ts 或 js, 不包含点号） */
-  fileExt: 'ts' | 'js'
   /** 该文件名内所有的接口 */
   apis: IApiModel[]
 }

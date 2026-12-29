@@ -1,11 +1,5 @@
 import Mock from 'better-mock'
-import { ApiResponse, ApiResponseListBirdF2fKeyBorardListResp, ApiResponseLong } from './_interfaces'
-
-/** 进入鸟窝瓜子 */
-export const birdf2fApiBirdf2fEnterBirdPost = () => Mock.mock(ApiResponseLong())
+import { ApiResponseListBirdF2fKeyBorardListResp } from './_interfaces'
 
 /** 获取甬道 */
 export const birdf2fApiBirdf2fListPost = () => Mock.mock(ApiResponseListBirdF2fKeyBorardListResp())
-
-/** 保存随机数 */
-export const birdf2fApiBirdf2fSaveRandomPost = () => Mock.mock(ApiResponse())

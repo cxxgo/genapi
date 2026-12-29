@@ -13,8 +13,3 @@ export function tokenAddTokenToShangyunCachePost(data: {
 export function tokenCheckTokenPost(data: { channel?: string; token?: string }): Promise<boolean> {
   return request.post('/api/token/checkToken', data)
 }
-
-/** 扫雪session */
-export function tokenRemoveSessionInShangyunPost(data: { channel?: string; token?: string }): Promise<any> {
-  return request.post('/api/token/removeSessionInShangyun', data)
-}

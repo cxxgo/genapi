@@ -5,6 +5,3 @@ export const tokenAddTokenToShangyunCachePost = () => Mock.mock('')
 
 /** 校验token */
 export const tokenCheckTokenPost = () => Mock.mock('@boolean')
-
-/** 扫雪session */
-export const tokenRemoveSessionInShangyunPost = () => Mock.mock('')

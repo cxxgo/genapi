@@ -4,50 +4,26 @@ export default defineConfig(({ version }) => {
   return {
     httpTpl: 'const request:any=()=>{}',
     apiList: [
-      {
-        swaggerUrl: './__test__/json/swagger1.json',
-        outputDir: './__test__/output/swagger1',
-        gen: true,
-      },
+      // 默认测试
       {
         swaggerUrl: './__test__/json/swagger2.json',
         outputDir: './__test__/output/swagger2',
-        exclude: '',
         gen: true,
       },
       {
-        swaggerUrl: './__test__/json/swagger3.json',
-        outputDir: './__test__/output/swagger3',
+        swaggerUrl: './__test__/json/openapi3.json',
+        outputDir: './__test__/output/openapi3',
         gen: true,
       },
-      // {
-      //   swaggerUrl: './__test__/json/schedule.json',
-      //   outputDir: './__test__/output/schedule',
-      //   gen: true,
-      // },
-      // {
-      //   swaggerUrl: './__test__/json/crm.json',
-      //   outputDir: './__test__/output/crm',
-      //   gen:true,
-      // },
+      // 自定义测试
       {
-        swaggerUrl: './__test__/json/swagger4.json',
-        outputDir: './__test__/output/swagger4',
-        gen: true,
-        typeMap: {
-          int64: 'number',
-        },
-      },
-      {
-        swaggerUrl: './__test__/json/swagger4.json',
-        outputDir: './__test__/output/swagger4-js',
-        httpTpl: 'const myRequest=()=>{}',
-        exclude: [/thk\/api\/common\/v1\/enum/, '/thk/api/v1/config/credential-standard/getDetail'],
+        swaggerUrl: './__test__/json/swagger2.json',
+        outputDir: './__test__/output/swagger2-custom',
+        httpTpl: 'const myRequest=()=>{}',       
         // exclude: [/credential-standard/],
-        fileExt: 'js', // 生成 js 文件
         gen: true,
         fileName: () => {
-          return 'swagger4Api-js'
+          return 'swagger2CustomApi'
         },
         // 添加前缀
         pathRewrite: ({ url }) => {
@@ -55,10 +31,12 @@ export default defineConfig(({ version }) => {
         },
         // 自定义接口名称生成规则
         apiName: ({ url, method, defaultApiName }) => {
-        // thkApiSysdictApiCommonV1AreaInfo => sysdictApiCommonV1AreaInfo
           return defaultApiName.replace('thkApi', '').replace(/^\S/, s => s.toLowerCase())
         },
-
+        typeMap: {
+          int64: 'number',
+          'date-time': 'Date',
+        },
         apiBody: ({ url, method, summary, name, parameters, pstr3 }) => {
           const quotationMark = pstr3 ? '`' : '\''
           const data = parameters.length ? 'data' : ''
@@ -71,10 +49,36 @@ export default defineConfig(({ version }) => {
         },
       },
       {
-        swaggerUrl: './__test__/json/mess.json',
-        outputDir: './__test__/output/mess',
+        swaggerUrl: './__test__/json/openapi3.json',
+        outputDir: './__test__/output/openapi3-custom',
+        httpTpl: 'const myRequest=()=>{}',
+        exclude: [/^\/api\/test\//],
         gen: true,
-        apiNameWithMethod: false
+        fileName: () => {
+          return 'openapi3CustomApi'
+        },
+        // 添加前缀
+        pathRewrite: ({ url }) => {
+          return `/prefix${url}`
+        },
+        // 自定义接口名称生成规则
+        apiName: ({ url, method, defaultApiName }) => {
+          return defaultApiName.replace(/^\S/, s => s.toLowerCase())
+        },
+        typeMap: {
+          int64: 'number',
+          'date-time': 'Date',
+        },
+        apiBody: ({ url, method, summary, name, parameters, pstr3 }) => {
+          const quotationMark = pstr3 ? '`' : '\''
+          const data = parameters.length ? 'data' : ''
+          return `
+        /** ${summary || '后端没写注释'} */
+        export function ${name}  (${data}){
+          ${pstr3 || ''}
+          return myRequest.${method}(${quotationMark}${url}${quotationMark}, ${data})
+        }`
+        },
       },
     ],
     apiBody: ({ url, method, summary, name, parameters, outputInterface, outputType, pstr1, pstr2, pstr3 ,requestContentType}) => {

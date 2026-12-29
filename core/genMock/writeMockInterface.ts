@@ -3,11 +3,8 @@ import path from 'node:path'
 import { isExistInterface, sortByName, writeAndPrettify } from '../utils'
 import { getFieldMockStr } from './mockUtils'
 
-let allInterfaces: IInterface[] = []
-
 /** interface 写入 */
 export function writeMockInterface(interfaces: IInterface[], { outputDir, cmd = false, fieldRules }) {
-  allInterfaces = interfaces
   let str = cmd ? '' : 'import Mock from "better-mock"\n'
   sortByName(interfaces, 'name').forEach((item) => {
     const hasSame = childTypeSameWithParent(item)
@@ -16,7 +13,7 @@ export function writeMockInterface(interfaces: IInterface[], { outputDir, cmd = 
       if (item?.properties && item.properties?.length) {
         const allProperties = item.properties.filter(it => it.type !== item.name) //  过滤掉和父级 interface name 相同的属性
         allProperties.forEach((it) => {
-          mockStrWithoutSameField += getInterfaceMock(it, fieldRules, item.name)
+          mockStrWithoutSameField += getInterfaceMock(it, fieldRules, item.name, interfaces)
         })
       }
       const returnWithoutSameField = `${mockStrWithoutSameField ? `{\n${mockStrWithoutSameField}\n}` : ''}`
@@ -33,7 +30,7 @@ export function writeMockInterface(interfaces: IInterface[], { outputDir, cmd = 
     if (item?.properties && item.properties?.length) {
       let mockRes = ''
       sortByName(item.properties, 'name').forEach((it) => {
-        mockRes += getInterfaceMock(it, fieldRules, item.name)
+        mockRes += getInterfaceMock(it, fieldRules, item.name, interfaces)
       })
       str += `\nreturn ${mockRes ? `{\n${mockRes}\n}` : ''}`
     }
@@ -68,7 +65,7 @@ export function writeMockInterface(interfaces: IInterface[], { outputDir, cmd = 
  *    }]
  *  }
  */
-function getInterfaceMock(model: IInterface, fieldRules, parentInterface) {
+function getInterfaceMock(model: IInterface, fieldRules, parentInterface, allInterfaces: IInterface[]) {
   const { name, type, isArray, enums } = model
 
   let _mockStr = ''

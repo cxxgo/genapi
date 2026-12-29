@@ -20,21 +20,19 @@ export function writeApi(
       /** 是否是无效的 interface */
       let isInvalidInterface = false
 
-      if (item.fileExt === 'ts') {
-        // interface 存在
-        if (typeIsInterface(outputInterface)) {
-          isExistInterface(outputInterface, allInterfaces)
-            ? fileUsedInterface.push(outputInterface)
-            : (isInvalidInterface = true)
-        }
-        // 入参需要引入的interface
-        ;(parameters || []).forEach(
-          item =>
-            typeIsInterface(item.type)
-            && isExistInterface(item.type, allInterfaces)
-            && fileUsedInterface.push(item.type),
-        )
+      // interface 存在
+      if (typeIsInterface(outputInterface)) {
+        isExistInterface(outputInterface, allInterfaces)
+          ? fileUsedInterface.push(outputInterface)
+          : (isInvalidInterface = true)
       }
+      // 入参需要引入的interface
+      ;(parameters || []).forEach(
+        item =>
+          typeIsInterface(item.type)
+          && isExistInterface(item.type, allInterfaces)
+          && fileUsedInterface.push(item.type),
+      )
 
       const { p1, p2, p3 } = getParamStr(parameters)
       const apiBodyStr = apiBody({
@@ -63,9 +61,9 @@ export function writeApi(
       fileUsedInterface.forEach((item, index) => {
         importStr += index === 0 ? `${item}` : `,${lineBreak}${item}`
       })
-      importStr += `${lineBreak}} from './_interfaces.${item.fileExt}'`
+      importStr += `${lineBreak}} from './_interfaces.ts'`
     }
-    const targetFile = path.join(outputDir, `${item.fileName}.${item.fileExt}`)
+    const targetFile = path.join(outputDir, `${item.fileName}.ts`)
     writeAndPrettify({ targetFile, content: `${tplStr}\n${importStr}\n${apiStr}`, formatter })
   })
 }
