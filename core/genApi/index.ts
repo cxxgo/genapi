@@ -53,7 +53,7 @@ async function runFormatter(files: string[], formatter: NonNullable<UserConfig['
         await execAsync(fmt)
       }
       catch (err) {
-        console.error('自定义格式化失败:', filePath, err)
+        log.error('自定义格式化失败:', filePath, err)
       }
     }
     updateStatus('formatter', 'success', 'formatter 执行完成')

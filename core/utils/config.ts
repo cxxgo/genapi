@@ -1,10 +1,11 @@
 import type { UserConfig } from '../types'
 import fs from 'node:fs'
+import log from 'npmlog'
 import { loadConfig as unconfigLoad } from 'unconfig'
 import { DEFAULT_CONFIG_PATH } from '../constant'
 
 /** 加载配置文件 */
-export async function loadConfig(configPath: string): Promise<{ config?: any, sources?: any }> {
+export async function loadConfig(configPath: string): Promise<{ config?: any, sources?: any, error?: unknown }> {
   try {
     const { config, sources } = await unconfigLoad({
       sources: [
@@ -18,8 +19,7 @@ export async function loadConfig(configPath: string): Promise<{ config?: any, so
     return { config: typeof config === 'function' ? await config() : config, sources }
   }
   catch (error) {
-    console.log(error)
-    return {}
+    return { error }
   }
 }
 
@@ -30,7 +30,7 @@ export async function loadConfig(configPath: string): Promise<{ config?: any, so
 export function getConfigPath(optionConfig?: string) {
   // 传了，但是路径不存在
   if (optionConfig && !fs.existsSync(optionConfig)) {
-    console.error(`通过--config参数传入的配置文件 ${optionConfig} 不存在`)
+    log.error(`通过--config参数传入的配置文件 ${optionConfig} 不存在`)
     return
   }
   // 优先判断用户是否通过 --config 参数传入了配置文件
@@ -40,7 +40,7 @@ export function getConfigPath(optionConfig?: string) {
       : Object.values(DEFAULT_CONFIG_PATH).find(confPath => fs.existsSync(confPath))
 
   if (!configFilePath) {
-    console.error('缺少配置文件，执行 genapi init 生成')
+    log.error('缺少配置文件，执行 genapi init 生成')
     return
   }
   return configFilePath
@@ -49,19 +49,31 @@ export function getConfigPath(optionConfig?: string) {
 /**
  * 解析并加载配置文件（now 与 mock-server 共用）
  * @param optionConfig 用户通过 --config 参数传入的路径
+ * @param target 生成目标，用于区分提示文案
  */
-export async function loadUserConfig(optionConfig?: string): Promise<UserConfig | undefined> {
+export async function loadUserConfig(optionConfig?: string, target: 'api' | 'mock' = 'api'): Promise<UserConfig | undefined> {
   const configFilePath = getConfigPath(optionConfig)
   if (!configFilePath)
     return
 
-  const { config } = (await loadConfig(configFilePath)) as { config?: UserConfig }
-  if (!config?.apiList) {
-    console.error('配置文件加载失败，请检查配置内容')
+  const { config, error } = await loadConfig(configFilePath)
+  if (error) {
+    const reason = error instanceof Error ? (error.message || error.stack || '') : String(error)
+    log.error(`配置文件加载失败：${reason}`)
+    return
+  }
+  if (!(config as UserConfig | undefined)?.apiList) {
+    log.error('配置文件加载失败：配置文件中未找到有效的 apiList 配置')
+    return
+  }
+  const subject = target === 'api' ? '接口' : 'mock 数据'
+  if (!config.apiList.length) {
+    log.warn(`没有需要生成的${subject}：apiList 为空，请至少配置一个接口文档站点`)
+    console.log()
     return
   }
   if (config.apiList.every(item => item.gen === false)) {
-    console.log('\x1B[33m%s\x1B[0m', '没有需要生成的数据，请检查配置')
+    log.warn(`没有需要生成的${subject}：apiList 中所有站点均设置了 gen: false，请至少为一个站点配置 gen: true`)
     console.log()
     return
   }

@@ -3,6 +3,7 @@ import type { UserConfig } from './core/types'
 export * from './commander/index'
 export * from './core/types'
 export { getRunEnv } from './core/utils'
+export { setupLog } from './core/utils/log'
 
 interface IDefineConfig {
   /** 当前版本号 */

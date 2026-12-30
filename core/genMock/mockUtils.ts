@@ -76,7 +76,7 @@ export function getFieldMockStr({ name, type, fieldRules }) {
     mockStr = ''
   }
   else {
-    console.log('未处理的类型？')
+    log.warn('未处理的类型？')
     mockStr = '@string(5,50)'
   }
   return {

@@ -7,7 +7,7 @@ export async function mockServer(options: {
   /** 用户传入的 config 配置文件路径 */
   config: string
 }) {
-  const config = await loadUserConfig(options.config)
+  const config = await loadUserConfig(options.config, 'mock')
   if (!config)
     return
 

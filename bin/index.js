@@ -4,11 +4,10 @@ const commander = require('commander')
 const log = require('npmlog')
 
 const program = commander.program
-const { init, now, mockServer, getRunEnv } = require('../dist/index')
+const { init, now, mockServer, getRunEnv, setupLog } = require('../dist/index')
 const pkgJson = require('../package.json')
 
-log.level = 'info'
-log.addLevel('success', 4500, { bg: 'green' })
+setupLog()
 
 const version = pkgJson.version
 const runEnv = getRunEnv()
@@ -37,7 +36,7 @@ program
   .action((options) => {
     options.verbose && (log.level = 'verbose')
     console.log()
-    console.log(`当前版本: ${version}`)
+    log.info(`当前版本: ${version}`)
     console.log()
     now(options)
   })

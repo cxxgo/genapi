@@ -320,7 +320,7 @@ export async function writeAndPrettify(data: { targetFile: string, content: stri
         await execAsync(fmt)
       }
       catch (err) {
-        console.error('自定义格式化失败:', targetFile, err)
+        log.error('自定义格式化失败:', targetFile, err)
       }
     }
   }
