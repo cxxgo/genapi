@@ -1,3 +1,18 @@
+## 4.0.0 (2026-12-30)
+
+* fix: 修复 formatter 未等待执行及 prettier CLI 路径失效问题 ([56a6628](https://github.com/cxxgo/genApi/commit/56a6628))
+* fix: 生成接口名时移除下划线并将后续字母大写 ([9bc9448](https://github.com/cxxgo/genApi/commit/9bc9448))
+* refactor: 将文档类型兜底改回 any，降低业务方使用成本 ([5cc9215](https://github.com/cxxgo/genApi/commit/5cc9215))
+* refactor: 拆分 api 与 mock 生成职责并移除本地缓存 ([641d632](https://github.com/cxxgo/genApi/commit/641d632))
+* refactor!: 以三槽位与 configParam 重构 createApiBody 并将类型兜底改为 unknown ([29aa9c4](https://github.com/cxxgo/genApi/commit/29aa9c4))
+* refactor!: 以结构化参数分组与默认 apiBody 替换 pstr1/pstr2/pstr3，降低自定义接口签名成本 ([2e843bd](https://github.com/cxxgo/genApi/commit/2e843bd))
+* perf: 优化多站点生成与 formatter 执行性能并完善文档 ([e79e95f](https://github.com/cxxgo/genApi/commit/e79e95f))
+* feat: 支持 OpenAPI 3 文档解析并统一为 OAS3 处理 ([3b553a0](https://github.com/cxxgo/genApi/commit/3b553a0))
+* feat: 改进生成过程状态日志并统一 formatter 执行阶段 ([f38f5b5](https://github.com/cxxgo/genApi/commit/f38f5b5))
+* feat: 统一 CLI 日志样式并细化配置提示 ([12e6b4c](https://github.com/cxxgo/genApi/commit/12e6b4c))
+
+
+
 ## <small>3.0.5 (2026-08-20)</small>
 
 * feat: 处理既有 in path 又有 in formData 情况 ([2e604a9](https://github.com/cxxgo/genApi/commit/2e604a9))
