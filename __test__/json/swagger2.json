@@ -12,6 +12,46 @@
     }
   ],
   "paths": {
+    "/api/sample/path-body/{id}": {
+      "post": {
+        "summary": "入参为 in path 与单个 in body interface，请求体直接传 body 对象",
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "*/*"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "req",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/HappyPlanAddCustomerReq",
+              "originalRef": "HappyPlanAddCustomerReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ApiResponse«object»",
+              "originalRef": "ApiResponse«object»"
+            }
+          },
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
     "/api/sample/mixed-path-body/{id}": {
       "post": {
         "summary": "入参既有 in path, 又有 in body（同时含 in query 与 in header）",

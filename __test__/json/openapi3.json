@@ -10,6 +10,43 @@
     }
   ],
   "paths": {
+    "/api/sample/path-body/{id}": {
+      "post": {
+        "summary": "入参为 in path 与单个 in body interface，请求体直接传 body 对象",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserReq"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponse«UserResp»"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/sample/mixed-path-body/{id}": {
       "post": {
         "summary": "入参既有 in path, 又有 in body（同时含 in query 与 in header）",

@@ -103,6 +103,12 @@ export function sampleOutputStringGet(useFetchOptions?: UseFetchOptions) {
   return useGet<string>(`/api/sample/output-string`, undefined, useFetchOptions)
 }
 
+/** 入参为 in path 与单个 in body interface，请求体直接传 body 对象 */
+export function samplePathBodyIdPost(data: { id?: string; req?: UpdateUserReq }, useFetchOptions?: UseFetchOptions) {
+  const { id, req } = data
+  return usePost<ApiResponseUserResp>(`/api/sample/path-body/${id}`, req, useFetchOptions)
+}
+
 /** 入参覆盖 number、boolean、date-time、枚举与数组 */
 export function samplePrimitiveParamsGet(
   data: {

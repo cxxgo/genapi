@@ -25,6 +25,9 @@ export const apiSampleMixedPathBodyIdPost = () => Mock.mock(ApiResponseObject())
 /** 出参为基础类型数组，生成 Promise<string[]> */
 export const apiSampleOutputArrayPrimitiveGet = () => Mock.mock({ 'theArray|1-10': ['@string(5,50)'] }).theArray
 
+/** 入参为 in path 与单个 in body interface，请求体直接传 body 对象 */
+export const apiSamplePathBodyIdPost = () => Mock.mock(ApiResponseObject())
+
 /** 入参覆盖 number、boolean、date-time、枚举与数组 */
 export const apiSamplePrimitiveParamsGet = () => Mock.mock(ApiResponseObject())
 

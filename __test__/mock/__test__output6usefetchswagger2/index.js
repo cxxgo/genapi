@@ -74,6 +74,9 @@ export const sampleOutputNumberGet = () => Mock.mock('@integer(3,1000)')
 /** 出参为基础类型 string */
 export const sampleOutputStringGet = () => Mock.mock('@string(5,50)')
 
+/** 入参为 in path 与单个 in body interface，请求体直接传 body 对象 */
+export const samplePathBodyIdPost = () => Mock.mock(ApiResponseObject())
+
 /** 入参覆盖 number、boolean、date-time、枚举与数组 */
 export const samplePrimitiveParamsGet = () => Mock.mock(ApiResponseObject())
 

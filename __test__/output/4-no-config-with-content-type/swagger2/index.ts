@@ -153,6 +153,12 @@ export function sampleOutputStringGet(): Promise<string> {
   return myRequest.get('/api/sample/output-string')
 }
 
+/** 入参为 in path 与单个 in body interface，请求体直接传 body 对象 */
+export function samplePathBodyIdPost(data: { id?: string; req?: HappyPlanAddCustomerReq }): Promise<ApiResponseObject> {
+  const { id, req } = data
+  return myRequest.post(`/api/sample/path-body/${id}`, req)
+}
+
 /** 入参覆盖 number、boolean、date-time、枚举与数组 */
 export function samplePrimitiveParamsGet(data: {
   createdAt?: string

@@ -45,6 +45,7 @@ Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__output1defaultswagger2sa
 Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__output1defaultswagger2sample.sampleOutputInt64Get)
 Mock.mock(/\/api\/sample\/output-number/, 'get', __test__output1defaultswagger2sample.sampleOutputNumberGet)
 Mock.mock(/\/api\/sample\/output-string/, 'get', __test__output1defaultswagger2sample.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/path-body\/.*/, 'post', __test__output1defaultswagger2sample.samplePathBodyIdPost)
 Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__output1defaultswagger2sample.samplePrimitiveParamsGet)
 Mock.mock(/\/api\/sample\/query-body/, 'post', __test__output1defaultswagger2sample.sampleQueryBodyPost)
 Mock.mock(/\/api\/sample\/special-comment/, 'get', __test__output1defaultswagger2sample.sampleSpecialCommentGet)
@@ -95,6 +96,7 @@ Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__output1defaultopenapi3sa
 Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__output1defaultopenapi3sample.sampleOutputInt64Get)
 Mock.mock(/\/api\/sample\/output-number/, 'get', __test__output1defaultopenapi3sample.sampleOutputNumberGet)
 Mock.mock(/\/api\/sample\/output-string/, 'get', __test__output1defaultopenapi3sample.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/path-body\/.*/, 'post', __test__output1defaultopenapi3sample.samplePathBodyIdPost)
 Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__output1defaultopenapi3sample.samplePrimitiveParamsGet)
 Mock.mock(/\/api\/sample\/query-body/, 'post', __test__output1defaultopenapi3sample.sampleQueryBodyPost)
 Mock.mock(/\/api\/sample\/special-comment/, 'get', __test__output1defaultopenapi3sample.sampleSpecialCommentGet)
@@ -164,6 +166,7 @@ Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__output2withcontenttypesw
 Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__output2withcontenttypeswagger2index.sampleOutputInt64Get)
 Mock.mock(/\/api\/sample\/output-number/, 'get', __test__output2withcontenttypeswagger2index.sampleOutputNumberGet)
 Mock.mock(/\/api\/sample\/output-string/, 'get', __test__output2withcontenttypeswagger2index.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/path-body\/.*/, 'post', __test__output2withcontenttypeswagger2index.samplePathBodyIdPost)
 Mock.mock(
   /\/api\/sample\/primitive-params/,
   'get',
@@ -198,6 +201,7 @@ Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__output2withcontenttypeop
 Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__output2withcontenttypeopenapi3index.sampleOutputInt64Get)
 Mock.mock(/\/api\/sample\/output-number/, 'get', __test__output2withcontenttypeopenapi3index.sampleOutputNumberGet)
 Mock.mock(/\/api\/sample\/output-string/, 'get', __test__output2withcontenttypeopenapi3index.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/path-body\/.*/, 'post', __test__output2withcontenttypeopenapi3index.samplePathBodyIdPost)
 Mock.mock(
   /\/api\/sample\/primitive-params/,
   'get',
@@ -255,6 +259,7 @@ Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__output3noconfigswagger2i
 Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__output3noconfigswagger2index.sampleOutputInt64Get)
 Mock.mock(/\/api\/sample\/output-number/, 'get', __test__output3noconfigswagger2index.sampleOutputNumberGet)
 Mock.mock(/\/api\/sample\/output-string/, 'get', __test__output3noconfigswagger2index.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/path-body\/.*/, 'post', __test__output3noconfigswagger2index.samplePathBodyIdPost)
 Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__output3noconfigswagger2index.samplePrimitiveParamsGet)
 Mock.mock(/\/api\/sample\/query-body/, 'post', __test__output3noconfigswagger2index.sampleQueryBodyPost)
 Mock.mock(/\/api\/sample\/special-comment/, 'get', __test__output3noconfigswagger2index.sampleSpecialCommentGet)
@@ -277,6 +282,7 @@ Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__output3noconfigopenapi3i
 Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__output3noconfigopenapi3index.sampleOutputInt64Get)
 Mock.mock(/\/api\/sample\/output-number/, 'get', __test__output3noconfigopenapi3index.sampleOutputNumberGet)
 Mock.mock(/\/api\/sample\/output-string/, 'get', __test__output3noconfigopenapi3index.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/path-body\/.*/, 'post', __test__output3noconfigopenapi3index.samplePathBodyIdPost)
 Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__output3noconfigopenapi3index.samplePrimitiveParamsGet)
 Mock.mock(/\/api\/sample\/query-body/, 'post', __test__output3noconfigopenapi3index.sampleQueryBodyPost)
 Mock.mock(/\/api\/sample\/special-comment/, 'get', __test__output3noconfigopenapi3index.sampleSpecialCommentGet)
@@ -391,6 +397,11 @@ Mock.mock(
   __test__output4noconfigwithcontenttypeswagger2index.sampleOutputStringGet
 )
 Mock.mock(
+  /\/api\/sample\/path-body\/.*/,
+  'post',
+  __test__output4noconfigwithcontenttypeswagger2index.samplePathBodyIdPost
+)
+Mock.mock(
   /\/api\/sample\/primitive-params/,
   'get',
   __test__output4noconfigwithcontenttypeswagger2index.samplePrimitiveParamsGet
@@ -463,6 +474,11 @@ Mock.mock(
   /\/api\/sample\/output-string/,
   'get',
   __test__output4noconfigwithcontenttypeopenapi3index.sampleOutputStringGet
+)
+Mock.mock(
+  /\/api\/sample\/path-body\/.*/,
+  'post',
+  __test__output4noconfigwithcontenttypeopenapi3index.samplePathBodyIdPost
 )
 Mock.mock(
   /\/api\/sample\/primitive-params/,
@@ -541,6 +557,7 @@ Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__output5customapibodyswag
 Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__output5customapibodyswagger2index.sampleOutputInt64Get)
 Mock.mock(/\/api\/sample\/output-number/, 'get', __test__output5customapibodyswagger2index.sampleOutputNumberGet)
 Mock.mock(/\/api\/sample\/output-string/, 'get', __test__output5customapibodyswagger2index.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/path-body\/.*/, 'post', __test__output5customapibodyswagger2index.samplePathBodyIdPost)
 Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__output5customapibodyswagger2index.samplePrimitiveParamsGet)
 Mock.mock(/\/api\/sample\/query-body/, 'post', __test__output5customapibodyswagger2index.sampleQueryBodyPost)
 Mock.mock(/\/api\/sample\/special-comment/, 'get', __test__output5customapibodyswagger2index.sampleSpecialCommentGet)
@@ -571,6 +588,7 @@ Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__output5customapibodyopen
 Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__output5customapibodyopenapi3index.sampleOutputInt64Get)
 Mock.mock(/\/api\/sample\/output-number/, 'get', __test__output5customapibodyopenapi3index.sampleOutputNumberGet)
 Mock.mock(/\/api\/sample\/output-string/, 'get', __test__output5customapibodyopenapi3index.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/path-body\/.*/, 'post', __test__output5customapibodyopenapi3index.samplePathBodyIdPost)
 Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__output5customapibodyopenapi3index.samplePrimitiveParamsGet)
 Mock.mock(/\/api\/sample\/query-body/, 'post', __test__output5customapibodyopenapi3index.sampleQueryBodyPost)
 Mock.mock(/\/api\/sample\/special-comment/, 'get', __test__output5customapibodyopenapi3index.sampleSpecialCommentGet)
@@ -624,6 +642,7 @@ Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__output6usefetchswagger2i
 Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__output6usefetchswagger2index.sampleOutputInt64Get)
 Mock.mock(/\/api\/sample\/output-number/, 'get', __test__output6usefetchswagger2index.sampleOutputNumberGet)
 Mock.mock(/\/api\/sample\/output-string/, 'get', __test__output6usefetchswagger2index.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/path-body\/.*/, 'post', __test__output6usefetchswagger2index.samplePathBodyIdPost)
 Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__output6usefetchswagger2index.samplePrimitiveParamsGet)
 Mock.mock(/\/api\/sample\/query-body/, 'post', __test__output6usefetchswagger2index.sampleQueryBodyPost)
 Mock.mock(/\/api\/sample\/special-comment/, 'get', __test__output6usefetchswagger2index.sampleSpecialCommentGet)
@@ -646,6 +665,7 @@ Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__output6usefetchopenapi3i
 Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__output6usefetchopenapi3index.sampleOutputInt64Get)
 Mock.mock(/\/api\/sample\/output-number/, 'get', __test__output6usefetchopenapi3index.sampleOutputNumberGet)
 Mock.mock(/\/api\/sample\/output-string/, 'get', __test__output6usefetchopenapi3index.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/path-body\/.*/, 'post', __test__output6usefetchopenapi3index.samplePathBodyIdPost)
 Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__output6usefetchopenapi3index.samplePrimitiveParamsGet)
 Mock.mock(/\/api\/sample\/query-body/, 'post', __test__output6usefetchopenapi3index.sampleQueryBodyPost)
 Mock.mock(/\/api\/sample\/special-comment/, 'get', __test__output6usefetchopenapi3index.sampleSpecialCommentGet)
@@ -687,6 +707,11 @@ Mock.mock(
   __test__output7fulloptionsswagger2index.apiSampleOutputArrayPrimitiveGet
 )
 Mock.mock(
+  /\/prefix\/api\/sample\/path-body\/.*/,
+  'post',
+  __test__output7fulloptionsswagger2index.apiSamplePathBodyIdPost
+)
+Mock.mock(
   /\/prefix\/api\/sample\/primitive-params/,
   'get',
   __test__output7fulloptionsswagger2index.apiSamplePrimitiveParamsGet
@@ -721,6 +746,11 @@ Mock.mock(
   /\/prefix\/api\/sample\/output-array-primitive/,
   'get',
   __test__output7fulloptionsopenapi3index.apiSampleOutputArrayPrimitiveGet
+)
+Mock.mock(
+  /\/prefix\/api\/sample\/path-body\/.*/,
+  'post',
+  __test__output7fulloptionsopenapi3index.apiSamplePathBodyIdPost
 )
 Mock.mock(
   /\/prefix\/api\/sample\/primitive-params/,
