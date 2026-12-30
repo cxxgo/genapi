@@ -224,8 +224,8 @@ export function simpleTypeMap(origintype, customerMap?: { [key: string]: string 
     'Boolean': 'boolean',
     'number': 'number',
     // array: '[]',
-    'Object': 'any',
-    'object': 'any',
+    'Object': 'unknown',
+    'object': 'unknown',
     'double': 'string',
     'Int64': 'string',
     'int64': 'string',
@@ -254,9 +254,9 @@ export function isJsType(type) {
   return ['number', 'string', 'boolean', 'object', 'File'].includes(type)
 }
 
-const BASIC_TYPES = new Set(['number', 'string', 'boolean', 'object', 'File', 'any', 'void'])
+const BASIC_TYPES = new Set(['number', 'string', 'boolean', 'object', 'File', 'any', 'unknown', 'void'])
 
-/** 将 typeMap 映射出的类型注册为基础类型，避免被误判为 interface 而降级成 any */
+/** 将 typeMap 映射出的类型注册为基础类型，避免被误判为 interface 而降级成 unknown */
 export function registerBasicTypes(types?: Record<string, string> | string[]) {
   if (!types)
     return

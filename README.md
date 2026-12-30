@@ -87,40 +87,41 @@ genapi mock-server
 
 #### `apiBody` 自定义 api 结构
 
-`apiBody` 可省略，默认使用内置实现 `defaultApiBody`，按 `request.<method>(url, data, config)` 生成接口（带第三参 `config?: any`）；`httpTpl` 中引入的请求方法名需与之一致。
+`apiBody` 可省略，默认使用内置实现 `defaultApiBody`，按 `request.<method>(url, data, config)` 生成接口（带第三参 `config?: any`，用于透传请求封装配置）；`httpTpl` 中引入的请求方法名需与之一致。
 
-常用定制直接用 `createApiBody`，无需手写模板：
+常用定制直接用 `createApiBody` 的三个渲染槽位，无需手写整个函数模板：
 
 ```ts
 import { createApiBody } from '@cxxgo/genapi'
 
 {
-  apiBody: createApiBody({ client: 'myRequest', withConfig: true, withContentTypeHeader: true }),
+  apiBody: createApiBody({
+    configParam: { name: 'config', type: 'CustomRequestConfig' },
+    withContentTypeHeader: true,
+    renderCall: ({ method, rendered, configArg }) =>
+      `myRequest.${method}(${rendered.urlLiteral}, ${rendered.requestData || 'undefined'}, ${configArg})`,
+  }),
 }
 ```
 
 | 选项 | 类型 | 默认值 | 说明 |
 | ---- | ---- | ------ | ---- |
-| client | string | `request` | 请求方法所在对象名 |
-| withConfig | boolean | `true` | 是否生成第三参 `config?: any` 并透传 |
-| withContentTypeHeader | boolean | `false` | `multipart/form-data` 时是否追加 `Content-Type` 请求头，且用户传入的 `config.headers` 优先生效 |
+| configParam | `{ name: string, type: string } \| false` | `{ name: 'config', type: 'any' }` | 第三参名称与类型；`false` 表示函数不暴露第三参 |
+| withContentTypeHeader | boolean | `false` | `multipart/form-data` 时把 `Content-Type` 合并进 `configArg`，用户传入的 `config.headers` 优先生效；与 `configParam: false` 正交，此时传固定请求头对象 |
+| renderSignature | `(ctx: IApiBodyContext) => string` | `({ rendered }) => rendered.signature` | 只负责 data 形参；第三参由模板自动拼接 |
+| renderReturnType | `(ctx: IApiBodyContext) => string` | `({ returnType }) => \`: Promise<${returnType}>\`` | 只负责函数返回类型标注；返回空字符串可交由调用处的泛型推导 |
+| renderCall | `(ctx: IApiBodyContext) => string` | `request.<method>(urlLiteral, data, configArg)` | 只负责调用表达式 |
 
-需要完全自定义函数签名时，基于结构化的 `paramGroups` 与 `renderApiParams` 拼接：
+需要完全接管函数体时，直接使用 `apiBody` 回调，参数类型为 `IApiBodyContext`（`IApiBodyParam` 的超集，额外提供 `returnType`、`rendered`、`configParam`、`configArg`）：
 
 ```ts
-import { renderApiParams } from '@cxxgo/genapi'
-
 {
-  apiBody: ({ url, method, summary, name, outputInterface, outputType, paramGroups }) => {
-    const { signature, requestData, pathVars, urlLiteral } = renderApiParams(paramGroups, url)
-    const returnType = `${outputInterface || 'any'}${outputType === 'array' ? '[]' : ''}`
-    return `
-      /** ${summary || '无注释'} */
-      export function ${name}(${signature ? `${signature}, ` : ''}config?: any): Promise<${returnType}> {
-        ${pathVars}
-        return request.${method}(${urlLiteral}, ${requestData || 'undefined'}, config)
-      }`
-  },
+  apiBody: ({ name, summary, rendered, returnType }: IApiBodyContext) => `
+    /** ${summary || '无注释'} */
+    export function ${name}(${rendered.signature}): Promise<${returnType}> {
+      ${rendered.pathVars}
+      return request.get(${rendered.urlLiteral}, ${rendered.requestData || 'undefined'})
+    }`,
 }
 ```
 
@@ -136,7 +137,7 @@ import { renderApiParams } from '@cxxgo/genapi'
 
 `renderApiParams(paramGroups, url)` 返回渲染好的代码片段：`signature`（函数形参）、`requestData`（请求数据参数）、`pathVars`（路径参数解构语句）、`urlLiteral`（已按是否含 `${}` 选好引号的 url 字面量）。
 
-回调参数（类型为 `IApiBodyParam`）：
+回调上下文（类型为 `IApiBodyContext`，继承 `IApiBodyParam`）：
 
 | 参数               | 说明                                                                 |
 | ------------------ | -------------------------------------------------------------------- |
@@ -145,11 +146,15 @@ import { renderApiParams } from '@cxxgo/genapi'
 | method             | 请求方法（小写，如 `get`、`post`）                                   |
 | summary            | 服务端写的接口注释，可能为空字符串                                   |
 | name               | 接口名称（`apiName` 规则生成的结果，默认带 method 后缀）             |
-| outputInterface    | 接口出参的元素类型（数组出参时为 `items` 类型），无对应模型时为 `any` |
+| outputInterface    | 接口出参的元素类型（数组出参时为 `items` 类型），无对应模型时为 `unknown` |
 | outputType         | 出参类型：`object` 或 `array`；为 `array` 时返回类型追加 `[]`        |
 | parameters         | 接口所有入参（含 `header` / `cookie`，按 `name` 排序）               |
 | paramGroups        | 结构化参数分组与拼装模式，见上文                                     |
 | requestContentType | 请求头 `Content-Type`，如 `application/json`、`multipart/form-data` |
+| returnType         | 已追加 `[]` 的出参类型，无对应模型时为 `unknown`                    |
+| rendered           | `renderApiParams(paramGroups, url)` 的结果，见上文                   |
+| configParam        | 第三参声明，如 `config?: CustomRequestConfig`；无第三参时为空字符串  |
+| configArg          | 第三参实参，如 `config` 或含 `Content-Type` 合并的对象               |
 
 #### `pathRewrite` 接口路径重写
 
@@ -209,7 +214,7 @@ import { renderApiParams } from '@cxxgo/genapi'
 | long、int64、Int64、double、string、String、byte、uuid、date、date-time、Date、uri、url | string |
 | boolean、Boolean | boolean |
 | file、binary | File |
-| object、Object | any |
+| object、Object | unknown |
 
 自定义示例（顶层或站点级均可配置）：
 
@@ -221,7 +226,7 @@ import { renderApiParams } from '@cxxgo/genapi'
 }
 ```
 
-映射出的自定义类型会被视为基础类型，不会被误判成 interface 降级为 `any`。
+映射出的自定义类型会被视为基础类型，不会被误判成 interface 降级为 `unknown`。
 
 #### `formatter` 自定义格式化命令
 
@@ -301,7 +306,7 @@ export function userInfoIdGet(data: { id?: string }, config?: any): Promise<Exam
 }
 
 /** 用户修改密码 */
-export function userChangePswdPost(data: ExampleModel2, config?: any): Promise<any> {
+export function userChangePswdPost(data: ExampleModel2, config?: any): Promise<unknown> {
   return request.post('/api/user/changePswd', data, config)
 }
 ```

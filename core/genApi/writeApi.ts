@@ -1,5 +1,6 @@
 import type {
   ApiParamMode,
+  IApiBodyContext,
   IApiBodyParam,
   IApiGroup,
   IApiParamGroups,
@@ -46,18 +47,18 @@ export async function writeApi(
       )
 
       const paramGroups = buildParamGroups(parameters)
-      const apiBodyStr = apiBody({
+      const apiBodyStr = apiBody(createApiBodyContext({
         name,
         url,
         originUrl,
         method,
         summary,
         parameters: sortByName([...(parameters || [])], 'name'),
-        outputInterface: isInvalidInterface || !outputInterface ? 'any' : outputInterface, // 出参不存在，处理成any
+        outputInterface: isInvalidInterface || !outputInterface ? 'unknown' : outputInterface, // 出参不存在，处理成 unknown
         outputType,
         paramGroups,
         requestContentType,
-      })
+      }))
       apiStr += `${apiBodyStr}\n`
     })
 
@@ -172,7 +173,7 @@ export function renderApiParams(paramGroups: IApiParamGroups, url: string): IRen
       break
     }
     case 'raw': {
-      signature = 'data?:any'
+      signature = 'data?:unknown'
       requestData = 'data'
       break
     }
@@ -187,29 +188,57 @@ export function renderApiParams(paramGroups: IApiParamGroups, url: string): IRen
   return { signature, requestData, pathVars, urlLiteral }
 }
 
-/** 创建 apiBody 生成函数 */
+const DEFAULT_CONFIG_PARAM = { name: 'config', type: 'any' }
+
+/** 基于接口数据构建 createApiBody / apiBody 回调可用的结构化上下文 */
+export function createApiBodyContext(
+  data: IApiBodyParam,
+  options: Pick<ICreateApiBodyOptions, 'configParam' | 'withContentTypeHeader'> = {},
+): IApiBodyContext {
+  const { configParam = DEFAULT_CONFIG_PARAM, withContentTypeHeader = false } = options
+  const rendered = renderApiParams(data.paramGroups, data.url)
+  const returnType = `${data.outputInterface || 'unknown'}${data.outputType === 'array' ? '[]' : ''}`
+  // 第三参需透传给用户的请求封装（如 AxiosRequestConfig）并支持展开，默认 any 作为透传位
+  const configParamStr = configParam ? `${configParam.name}?: ${configParam.type}` : ''
+  const hasContentTypeHeader = withContentTypeHeader && data.requestContentType === 'multipart/form-data'
+  const contentType = JSON.stringify(data.requestContentType)
+  const configArg = hasContentTypeHeader
+    ? (configParam
+        ? `{ ...${configParam.name}, headers: { 'Content-Type': ${contentType}, ...${configParam.name}?.headers } }`
+        : `{ headers: { 'Content-Type': ${contentType} } }`)
+    : (configParam ? configParam.name : '')
+  return { ...data, returnType, rendered, configParam: configParamStr, configArg }
+}
+
+function defaultRenderSignature({ rendered }: IApiBodyContext) {
+  return rendered.signature
+}
+function defaultRenderReturnType({ returnType }: IApiBodyContext) {
+  return `: Promise<${returnType}>`
+}
+function defaultRenderCall({ method, rendered, configArg }: IApiBodyContext) {
+  const dataArg = rendered.requestData || (configArg ? 'undefined' : '')
+  return `request.${method}(${[rendered.urlLiteral, dataArg, configArg].filter(Boolean).join(', ')})`
+}
+
+/** 创建 apiBody 生成函数：默认 request.<method>(url, data, config)，可按三个槽位定制 */
 export function createApiBody(options: ICreateApiBodyOptions = {}) {
-  const { client = 'request', withConfig = true, withContentTypeHeader = false } = options
+  const {
+    configParam,
+    withContentTypeHeader = false,
+    renderSignature = defaultRenderSignature,
+    renderReturnType = defaultRenderReturnType,
+    renderCall = defaultRenderCall,
+  } = options
   return (data: IApiBodyParam) => {
-    const { url, method, summary, name, outputInterface, outputType, paramGroups, requestContentType } = data
-    const { signature, requestData, pathVars, urlLiteral } = renderApiParams(paramGroups, url)
-    const returnType = `${outputInterface || 'any'}${outputType === 'array' ? '[]' : ''}`
-
-    const params = [signature, withConfig ? 'config?: any' : ''].filter(Boolean).join(', ')
-    const hasContentTypeHeader = withContentTypeHeader && requestContentType === 'multipart/form-data'
-    const configArg = hasContentTypeHeader
-      ? (withConfig
-          ? `{ ...config, headers: { 'Content-Type': '${requestContentType}', ...config?.headers } }`
-          : `{ headers: { 'Content-Type': '${requestContentType}' } }`)
-      : (withConfig ? 'config' : '')
-    const dataArg = requestData || (configArg ? 'undefined' : '')
-    const callArgs = [urlLiteral, dataArg, configArg].filter(Boolean).join(', ')
-
+    const ctx = createApiBodyContext(data, { configParam, withContentTypeHeader })
+    const dataParams = renderSignature(ctx)
+    const params = [dataParams, ctx.configParam].filter(Boolean).join(', ')
     return `
-      /** ${summary || '无注释'} */
-      export function ${name}(${params}): Promise<${returnType}> {
-        ${pathVars}
-        return ${client}.${method}(${callArgs})
+      /** ${ctx.summary || '无注释'} */
+      export function ${ctx.name}(${params})${renderReturnType(ctx)} {
+        ${ctx.rendered.pathVars}
+        return ${renderCall(ctx)}
       }`
   }
 }

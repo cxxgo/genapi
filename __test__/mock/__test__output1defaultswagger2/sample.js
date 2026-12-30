@@ -1,0 +1,50 @@
+import Mock from 'better-mock'
+import { ApiResponseObject, SpecialCommentResp } from './_interfaces'
+
+/** 入参全部是 in path（多个路径参数） */
+export const sampleAllPathTenantIdUserIdGet = () => Mock.mock(ApiResponseObject())
+
+/** 入参为单个 in body 数组（isArray） */
+export const sampleBodyArrayPost = () => Mock.mock(ApiResponseObject())
+
+/** 入参 object 降级 any，出参为 File */
+export const sampleBodyObjectPost = () => Mock.mock('')
+
+/** 有 contentType：multipart/form-data 表单入参 */
+export const sampleContentTypePost = () => Mock.mock(ApiResponseObject())
+
+/** 无入参 */
+export const sampleEmptyGet = () => Mock.mock(ApiResponseObject())
+
+/** 入参为 formData 数组（File[] 与 string[]） */
+export const sampleFormDataArrayPost = () => Mock.mock(ApiResponseObject())
+
+/** 入参既有 in path, 又有 in body（同时含 in query 与 in header） */
+export const sampleMixedPathBodyIdPost = () => Mock.mock(ApiResponseObject())
+
+/** 出参为基础类型数组，生成 Promise<string[]> */
+export const sampleOutputArrayPrimitiveGet = () => Mock.mock({ 'theArray|1-10': ['@string(5,50)'] }).theArray
+
+/** 出参为基础类型 boolean */
+export const sampleOutputBooleanGet = () => Mock.mock('@boolean')
+
+/** 响应无 schema 时出参降级为 any */
+export const sampleOutputEmptyGet = () => Mock.mock('')
+
+/** 出参为 integer/int64，按 type 映射为 number */
+export const sampleOutputInt64Get = () => Mock.mock('@integer(3,1000)')
+
+/** 出参为基础类型 number */
+export const sampleOutputNumberGet = () => Mock.mock('@integer(3,1000)')
+
+/** 出参为基础类型 string */
+export const sampleOutputStringGet = () => Mock.mock('@string(5,50)')
+
+/** 入参覆盖 number、boolean、date-time、枚举与数组 */
+export const samplePrimitiveParamsGet = () => Mock.mock(ApiResponseObject())
+
+/** 入参既有 in query 又有 in body，且含数组与布尔 */
+export const sampleQueryBodyPost = () => Mock.mock(ApiResponseObject())
+
+/** 内容：转办-#转办说明和附件{content,attaches} 评论-#评论内容和附件{content,attaches} 单人（关闭、完成、重启）-#操作对象id和姓名{userId,userName} 整体-无 */
+export const sampleSpecialCommentGet = () => Mock.mock(SpecialCommentResp())

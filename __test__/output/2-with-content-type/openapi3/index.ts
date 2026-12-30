@@ -1,0 +1,202 @@
+const request: any = () => {}
+import type {
+  ApiResponseComPageToDoEventResp,
+  ApiResponseMapStringObject,
+  ApiResponseObject,
+  ApiResponseUserResp,
+  RecommendBusinessPlanDTO,
+  SpecialCommentResp,
+  UpdateUserReq,
+  UploadResult,
+  UserResp,
+} from './_interfaces.ts'
+
+/** 入参全部是 in path（多个路径参数） */
+export function sampleAllPathTenantIdUserIdGet(
+  data: { tenantId?: string; userId?: string },
+  config?: any
+): Promise<ApiResponseObject> {
+  const { tenantId, userId } = data
+  return request.get(`/api/sample/all-path/${tenantId}/${userId}`, undefined, config)
+}
+
+/** 入参为单个 in body 数组（isArray） */
+export function sampleBodyArrayPost(data: UpdateUserReq[], config?: any): Promise<ApiResponseObject> {
+  return request.post('/api/sample/body-array', data, config)
+}
+
+/** 入参 object 降级 any，出参为 File */
+export function sampleBodyObjectPost(data: unknown, config?: any): Promise<File> {
+  return request.post('/api/sample/body-object', data, config)
+}
+
+/** 有 contentType：multipart/form-data 表单入参 */
+export function sampleContentTypePost(
+  data: {
+    // 文件
+    file?: File
+    // 备注
+    remark?: string
+  },
+  config?: any
+): Promise<UploadResult> {
+  return request.post('/api/sample/content-type', data, {
+    ...config,
+    headers: { 'Content-Type': 'multipart/form-data', ...config?.headers },
+  })
+}
+
+/** 入参含 in cookie 与 in header，默认签名需排除 */
+export function sampleCookieGet(data: { keyword?: string }, config?: any): Promise<ApiResponseObject> {
+  return request.get('/api/sample/cookie', data, config)
+}
+
+/** 无入参 */
+export function sampleEmptyGet(config?: any): Promise<ApiResponseObject> {
+  return request.get('/api/sample/empty', undefined, config)
+}
+
+/** 入参为 formData 数组（File[] 与 string[]） */
+export function sampleFormDataArrayPost(
+  data: { files?: File[]; names?: string[] },
+  config?: any
+): Promise<UploadResult> {
+  return request.post('/api/sample/form-data-array', data, {
+    ...config,
+    headers: { 'Content-Type': 'multipart/form-data', ...config?.headers },
+  })
+}
+
+/** 入参既有 in path, 又有 in body（同时含 in query 与 in header） */
+export function sampleMixedPathBodyIdPost(
+  data: { id?: string; req?: UpdateUserReq; status?: string },
+  config?: any
+): Promise<ApiResponseUserResp> {
+  const { id, req, status } = data
+  return request.post(`/api/sample/mixed-path-body/${id}`, { req, status }, config)
+}
+
+/** 出参为基础类型数组，生成 Promise<string[]> */
+export function sampleOutputArrayPrimitiveGet(config?: any): Promise<string[]> {
+  return request.get('/api/sample/output-array-primitive', undefined, config)
+}
+
+/** 出参为基础类型 boolean */
+export function sampleOutputBooleanGet(config?: any): Promise<boolean> {
+  return request.get('/api/sample/output-boolean', undefined, config)
+}
+
+/** 响应无 schema 时出参降级为 any */
+export function sampleOutputEmptyGet(config?: any): Promise<unknown> {
+  return request.get('/api/sample/output-empty', undefined, config)
+}
+
+/** 出参为 integer/int64，按 type 映射为 number */
+export function sampleOutputInt64Get(config?: any): Promise<number> {
+  return request.get('/api/sample/output-int64', undefined, config)
+}
+
+/** 出参为基础类型 number */
+export function sampleOutputNumberGet(config?: any): Promise<number> {
+  return request.get('/api/sample/output-number', undefined, config)
+}
+
+/** 出参为基础类型 string */
+export function sampleOutputStringGet(config?: any): Promise<string> {
+  return request.get('/api/sample/output-string', undefined, config)
+}
+
+/** 入参覆盖 number、boolean、date-time、枚举与数组 */
+export function samplePrimitiveParamsGet(
+  data: {
+    createdAt?: string
+    enabled?: boolean
+    id?: string
+    ratio?: number
+    status?: 'CLOSED' | 'OPEN'
+    tags?: string[]
+  },
+  config?: any
+): Promise<ApiResponseObject> {
+  return request.get('/api/sample/primitive-params', data, config)
+}
+
+/** 入参既有 in query 又有 in body，且含数组与布尔 */
+export function sampleQueryBodyPost(
+  data: { enabled?: boolean; page?: number; req?: UpdateUserReq; tags?: string[] },
+  config?: any
+): Promise<ApiResponseObject> {
+  return request.post('/api/sample/query-body', data, config)
+}
+
+/** 内容：转办-#转办说明和附件{content,attaches} 评论-#评论内容和附件{content,attaches} 单人（关闭、完成、重启）-#操作对象id和姓名{userId,userName} 整体-无 */
+export function sampleSpecialCommentGet(
+  data: {
+    // 内容：转办-#转办说明和附件{content,attaches} 评论-#评论内容和附件{content,attaches} 单人（关闭、完成、重启）-#操作对象id和姓名{userId,userName} 整体-无
+    note?: string
+  },
+  config?: any
+): Promise<SpecialCommentResp> {
+  return request.get('/api/sample/special-comment', data, config)
+}
+
+/** 入参为枚举，且枚举用于 in path */
+export function smsCreateVerificationEnumGet(
+  data: {
+    // 唯一标示uuid
+    uuid?: string
+    // 业务类型
+    verificationEnum?:
+      | 'ACTIVITY_BINDING'
+      | 'AUDIT_PASS'
+      | 'AUDIT_REFUSE'
+      | 'CHANNEL_LOGIN'
+      | 'INVITE_LOGIN'
+      | 'LOGIN'
+      | 'PHONE_VALIDATE'
+      | 'REGISTER'
+      | 'RETRIEVE_PASSWORD'
+      | 'SUPER_ACCEPT'
+      | 'SUPER_TRANSFER'
+      | 'UPDATE_PASSWORD'
+  },
+  config?: any
+): Promise<ApiResponseMapStringObject> {
+  const { uuid, verificationEnum } = data
+  return request.get(`/api/sms/create/${verificationEnum}`, { uuid }, config)
+}
+
+/** 入参为单个 in body（定义引用），路径命中 exclude 规则 */
+export function testRecommendBusinessTestPost(
+  data: RecommendBusinessPlanDTO,
+  config?: any
+): Promise<ApiResponseObject> {
+  return request.post('/api/test/recommendBusinessTest', data, config)
+}
+
+/** 入参含 int32 与 int64，且出参为嵌套模型 */
+export function todoEventListGet(
+  data: { id?: string; page?: number; size?: number },
+  config?: any
+): Promise<ApiResponseComPageToDoEventResp> {
+  return request.get('/api/todo/event/list', data, config)
+}
+
+/** 响应码为 2XX，出参为基础类型数组 */
+export function userListGet(config?: any): Promise<UserResp[]> {
+  return request.get('/api/user/list', undefined, config)
+}
+
+/** 同名参数分别声明为 in path 与 in query（path 与 query 同时取值） */
+export function usersIdGet(
+  data: {
+    // 路径用户 ID
+    id?: string
+    // 查询条件 ID
+    idQuery?: number
+  },
+  config?: any
+): Promise<ApiResponseObject> {
+  const { id, idQuery } = data
+  return request.get(`/api/users/${id}`, { id: idQuery }, config)
+}

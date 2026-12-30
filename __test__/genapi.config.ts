@@ -1,50 +1,99 @@
-import { createApiBody, defineConfig, renderApiParams } from '../index'
-import type { IApiBodyParam, UserConfig } from '../index'
+import { createApiBody, defineConfig } from '../index'
+import type { IApiBodyContext, UserConfig } from '../index'
 
-/** 完全自定义 apiBody：用 paramGroups.header + originName 还原 HTTP 头名 */
-function customApiBody({ url, method, summary, name, outputInterface, outputType, paramGroups }: IApiBodyParam) {
-  const { urlLiteral } = renderApiParams(paramGroups, url)
-  const destructure = [...paramGroups.path, ...paramGroups.header].map(p => p.name)
-  const headerConfig = paramGroups.header.length
-    ? `{ ...config, headers: { ${paramGroups.header.map(p => `'${p.originName}': ${p.name}`).join(', ')}, ...config?.headers } }`
-    : 'config'
-  const returnType = `${outputInterface || 'any'}${outputType === 'array' ? '[]' : ''}`
-  return `
-    ${summary ? `/** ${summary} */` : ''}
-    export function ${name}(data: any, config?: any): Promise<${returnType}> {
-      ${destructure.length ? `const { ${destructure.join(', ')} } = data` : ''}
-      return myRequest.${method}(${urlLiteral}, data, ${headerConfig})
-    }`
+const stubRequestTpl = 'const myRequest: any = () => {}'
+
+const customHttpTpl = `
+type CustomRequestConfig = { headers?: Record<string, string> }
+${stubRequestTpl}
+`
+
+const useFetchHttpTpl = `
+type MaybeRef<T> = T | { value: T }
+type UseFetchOptions = { immediate?: boolean }
+const useGet = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> => Promise.resolve({} as T)
+const usePost = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> => Promise.resolve({} as T)
+const usePut = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> => Promise.resolve({} as T)
+const useDelete = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> => Promise.resolve({} as T)
+`
+
+/** 只替换默认 renderCall 的请求对象 */
+function myRequestCall({ method, rendered, configArg }: IApiBodyContext) {
+  const dataArg = rendered.requestData || (configArg ? 'undefined' : '')
+  return `myRequest.${method}(${[rendered.urlLiteral, dataArg, configArg].filter(Boolean).join(', ')})`
 }
 
+/** axios 风格：具名 config 类型 + paramGroups.header / originName 还原 HTTP 头名 */
+const axiosApiBody = createApiBody({
+  configParam: { name: 'config', type: 'CustomRequestConfig' },
+  renderCall: ({ method, rendered, configArg, paramGroups }) => {
+    const headers = paramGroups.header.length
+      ? `{ ...${configArg}, headers: { ${paramGroups.header.map(p => `${JSON.stringify(p.originName)}: ${configArg}?.headers?.[${JSON.stringify(p.name)}]`).join(', ')}, ...${configArg}?.headers } }`
+      : configArg
+    const dataArg = rendered.requestData || (headers ? 'undefined' : '')
+    return `myRequest.${method}(${[rendered.urlLiteral, dataArg, headers].filter(Boolean).join(', ')})`
+  },
+})
+
+/** useFetch 风格：data 包 MaybeRef + 返回类型走调用泛型 + URL 恒用反引号 */
+const useFetchApiBody = createApiBody({
+  configParam: { name: 'useFetchOptions', type: 'UseFetchOptions' },
+  renderSignature: ({ rendered, paramGroups }) =>
+    paramGroups.mode === 'single-body'
+      ? rendered.signature.replace(/^data:\s*(.+)$/, 'data?: MaybeRef<$1>')
+      : rendered.signature,
+  renderReturnType: () => '',
+  renderCall: ({ method, rendered, returnType, configArg }) => {
+    const callee = `use${method[0].toUpperCase()}${method.slice(1)}`
+    const url = `\`${rendered.urlLiteral.replace(/^['`]|['`]$/g, '')}\``
+    const dataArg = rendered.requestData || (configArg ? 'undefined' : '')
+    return `${callee}<${returnType}>(${url}, ${dataArg}, ${configArg})`
+  },
+})
+
+type ComboStation = Pick<
+  UserConfig['apiList'][number],
+  'exclude' | 'include' | 'fileName' | 'apiName' | 'pathRewrite' | 'typeMap' | 'apiBody' | 'httpTpl'
+> & { dirName: string }
+
 /** 每种配置组合都会分别用 swagger2 与 openapi3 生成一份对照输出 */
-const combos: { dirName: string, apiBody?: UserConfig['apiBody'], httpTpl?: string, fileName?: string }[] = [
-  // 1. 默认 apiBody：client=request, withConfig=true, withContentTypeHeader=false（保留默认 fileName）
-  { dirName: 'default' },
-  // 2. withConfig=true + withContentTypeHeader=true
-  { dirName: 'with-content-type', fileName: 'index', apiBody: createApiBody({ withContentTypeHeader: true }) },
-  // 3. withConfig=false + withContentTypeHeader=false
-  { dirName: 'no-config', fileName: 'index', apiBody: createApiBody({ withConfig: false }) },
-  // 4. withConfig=false + withContentTypeHeader=true + 自定义 client
+const combos: ComboStation[] = [
+  // 1. 默认 apiBody：request.<method>(url, data, config)（保留默认 fileName）
+  { dirName: '1-default' },
+  // 2. multipart/form-data 时合并 Content-Type 请求头
+  { dirName: '2-with-content-type', fileName: 'index', apiBody: createApiBody({ withContentTypeHeader: true }) },
+  // 3. 不暴露第三参
+  { dirName: '3-no-config', fileName: 'index', apiBody: createApiBody({ configParam: false }) },
+  // 4. 不暴露第三参 + 固定 Content-Type + 自定义请求对象
   {
-    dirName: 'no-config-with-content-type',
+    dirName: '4-no-config-with-content-type',
     fileName: 'index',
-    httpTpl: 'const myRequest:any=()=>{}',
-    apiBody: createApiBody({ client: 'myRequest', withConfig: false, withContentTypeHeader: true }),
+    httpTpl: stubRequestTpl,
+    apiBody: createApiBody({ configParam: false, withContentTypeHeader: true, renderCall: myRequestCall }),
   },
-  // 5. 仅自定义 client，默认 withConfig=true
+  // 5. axios 风格三槽位：具名 config 类型 + header / originName
   {
-    dirName: 'custom-client',
+    dirName: '5-custom-api-body',
     fileName: 'index',
-    httpTpl: 'const myRequest:any=()=>{}',
-    apiBody: createApiBody({ client: 'myRequest' }),
+    httpTpl: customHttpTpl,
+    apiBody: axiosApiBody,
   },
-  // 6. 完全自定义 apiBody：header / originName / paramGroups
+  // 6. useFetch 风格三槽位：MaybeRef + useFetchOptions + 调用泛型
   {
-    dirName: 'custom-api-body',
+    dirName: '6-use-fetch',
     fileName: 'index',
-    httpTpl: 'const myRequest:any=()=>{}',
-    apiBody: customApiBody,
+    httpTpl: useFetchHttpTpl,
+    apiBody: useFetchApiBody,
+  },
+  // 7. exclude + include + fileName + apiName + pathRewrite + typeMap 组合
+  {
+    dirName: '7-full-options',
+    fileName: 'index',
+    exclude: [/^\/api\/sample\/output-(string|number|boolean|int64|empty)$/, /^\/api\/sample\/special-comment$/],
+    include: [/^\/api\/sample\//, /^\/api\/users\//],
+    apiName: ({ defaultApiName }) => `api${defaultApiName[0].toUpperCase()}${defaultApiName.slice(1)}`,
+    pathRewrite: ({ url }) => `/prefix${url}`,
+    typeMap: { int64: 'number', int32: 'string' },
   },
 ]
 
@@ -53,17 +102,15 @@ const docs = {
   openapi3: './__test__/json/openapi3.json',
 }
 
-export default defineConfig(({ version }) => {
+export default defineConfig(() => {
   return {
     httpTpl: 'const request:any=()=>{}',
-    apiList: combos.flatMap(combo => (Object.keys(docs) as Array<keyof typeof docs>).map((docKey) => {
+    apiList: combos.flatMap(({ dirName, ...options }) => (Object.keys(docs) as Array<keyof typeof docs>).map((docKey) => {
       const station: UserConfig['apiList'][number] = {
         swaggerUrl: docs[docKey],
-        outputDir: `./__test__/output/${combo.dirName}/${docKey}`,
+        outputDir: `./__test__/output/${dirName}/${docKey}`,
         gen: true,
-        ...(combo.httpTpl ? { httpTpl: combo.httpTpl } : {}),
-        ...(combo.fileName ? { fileName: combo.fileName } : {}),
-        ...(combo.apiBody ? { apiBody: combo.apiBody } : {}),
+        ...options,
       }
       return station
     })),
@@ -83,5 +130,4 @@ export default defineConfig(({ version }) => {
     },
     // formatter: ({ filePaths }) => `eslint --fix ${filePaths.map(filePath => `"${filePath}"`).join(' ')}`,
   }
-},
-)
+})

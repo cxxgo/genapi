@@ -4,7 +4,7 @@ export interface UserConfig {
   /** 文件头部引入内容 */
   httpTpl?: string
   /** api 结构，不配置时使用内置默认实现 defaultApiBody */
-  apiBody?: (data: IApiBodyParam) => string
+  apiBody?: (data: IApiBodyContext) => string
   /** 自定义接口所属文件名称 */
   fileName?: string | ((data: FileNameFnParam) => string)
   /** 自定义接口名称 */
@@ -53,7 +53,7 @@ export interface IApiStation {
   /** 接口路径重写（如：加前缀 /abc/def => /prefix/abc/def） */
   pathRewrite?: (data: { url: string }) => string
   /** api 结构，不配置时使用内置默认实现 defaultApiBody */
-  apiBody?: (data: IApiBodyParam) => string
+  apiBody?: (data: IApiBodyContext) => string
   /** 接口参数类型映射 */
   typeMap?: Record<string, string>
   /** 接口文档格式，默认 auto（按文档字段自动识别 Swagger 2.0 / OpenAPI 3.x） */
@@ -92,7 +92,7 @@ export interface IApiBodyParam {
  * - all-path：全部为 path 参数，形参为 data: { ... }，解构路径变量，不传请求数据
  * - query-body：全部为 query / body / formData 参数，形参为 data: { ... }，请求数据为 data
  * - mixed：含 path 参数，其余为 query / body / formData，形参为 data: { ... }，解构路径变量并传非路径参数
- * - raw：以上均不满足的兜底情况，形参为 data?: any，请求数据为 data
+ * - raw：以上均不满足的兜底情况，形参为 data?: unknown，请求数据为 data
  */
 export type ApiParamMode = 'empty' | 'single-body' | 'all-path' | 'query-body' | 'mixed' | 'raw'
 
@@ -128,13 +128,29 @@ export interface IRenderedApiParams {
   urlLiteral: string
 }
 
+/** createApiBody / apiBody 回调可用的结构化上下文（IApiBodyParam 的超集） */
+export interface IApiBodyContext extends IApiBodyParam {
+  /** 已追加 [] 的出参类型，无对应模型时为 unknown */
+  returnType: string
+  /** renderApiParams(paramGroups, url) 的渲染结果 */
+  rendered: IRenderedApiParams
+  /** 第三参声明，如 'config?: CustomRequestConfig'；configParam 为 false 时为空字符串 */
+  configParam: string
+  /** 第三参实参，如 'config' 或含 Content-Type 合并的对象；configParam 为 false 时仍可能为固定请求头对象 */
+  configArg: string
+}
+
 export interface ICreateApiBodyOptions {
-  /** 请求方法所在对象名，默认 request */
-  client?: string
-  /** 是否生成第三参 config?: any 并透传，默认 true */
-  withConfig?: boolean
-  /** multipart/form-data 时是否追加 Content-Type 请求头，默认 false */
+  /** 第三参来源；false 表示函数不暴露第三参，默认 { name: 'config', type: 'any' } */
+  configParam?: { name: string, type: string } | false
+  /** multipart/form-data 时是否把 Content-Type 合并进 configArg，默认 false */
   withContentTypeHeader?: boolean
+  /** 只负责 data 形参，默认 ({ rendered }) => rendered.signature */
+  renderSignature?: (ctx: IApiBodyContext) => string
+  /** 只负责函数返回类型标注，默认 ({ returnType }) => `: Promise<${returnType}>` */
+  renderReturnType?: (ctx: IApiBodyContext) => string
+  /** 只负责调用表达式，默认 request.<method>(urlLiteral, requestData, configArg) */
+  renderCall?: (ctx: IApiBodyContext) => string
 }
 
 export interface IMock {
@@ -167,7 +183,7 @@ export interface IParams {
   in: 'header' | 'body' | 'query' | 'path' | 'formData' | 'cookie'
   /** 是否是数组 */
   isArray: boolean
-  /** 入参类型，可能值：string, number, boolean, any, void, File, UserInterface... */
+  /** 入参类型，可能值：string, number, boolean, unknown, void, File, UserInterface... */
   type: string
   /** 枚举值 */
   enums?: Array<string | number>

@@ -79,7 +79,7 @@ function getInterfaceMock(model: IInterface, fieldRules, parentInterface, allInt
     // 处理异常情况，防止出现 'data|1-20': [()] 的情况，正常应该是  'data|1-20': [UserInfo()]
     _mockStr = ''
   }
-  else if (type === 'string' || type === 'number' || type === 'boolean' || type === 'any' || type === 'File') {
+  else if (type === 'string' || type === 'number' || type === 'boolean' || type === 'any' || type === 'unknown' || type === 'File') {
     const { mockStr, isCustome } = getFieldMockStr({ name, type, fieldRules })
     _mockStr = mockStr
     _isCustome = isCustome
