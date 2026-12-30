@@ -3,8 +3,8 @@ export interface UserConfig {
   apiList: IApiStation[]
   /** 文件头部引入内容 */
   httpTpl?: string
-  /** api 结构 */
-  apiBody?: (data: IApibodyParam) => string
+  /** api 结构，不配置时使用内置默认实现 defaultApiBody */
+  apiBody?: (data: IApiBodyParam) => string
   /** 自定义接口所属文件名称 */
   fileName?: string | ((data: FileNameFnParam) => string)
   /** 自定义接口名称 */
@@ -52,8 +52,8 @@ export interface IApiStation {
   apiName?: (data: ApiNameFnParam) => string
   /** 接口路径重写（如：加前缀 /abc/def => /prefix/abc/def） */
   pathRewrite?: (data: { url: string }) => string
-  /** api 结构 */
-  apiBody?: (data: IApibodyParam) => string
+  /** api 结构，不配置时使用内置默认实现 defaultApiBody */
+  apiBody?: (data: IApiBodyParam) => string
   /** 接口参数类型映射 */
   typeMap?: Record<string, string>
   /** 接口文档格式，默认 auto（按文档字段自动识别 Swagger 2.0 / OpenAPI 3.x） */
@@ -62,7 +62,7 @@ export interface IApiStation {
   headers?: Record<string, string>
 }
 
-export interface IApibodyParam {
+export interface IApiBodyParam {
   /** 接口名称，如 getUserList */
   name: string
   /** 接口路径 */
@@ -73,20 +73,68 @@ export interface IApibodyParam {
   method: string
   /** 后端注释 */
   summary: string
-  /** 接口输出数据模型 */
+  /** 接口输出数据模型（数组出参时为 items 的元素类型） */
   outputInterface: string
-  /** 接口出参类型 */
+  /** 接口出参类型，为 array 时返回类型追加 [] */
   outputType: 'object' | 'array'
-  /** 接口所有入参 */
+  /** 接口所有入参（含 header / cookie，按 name 排序） */
   parameters: IParams[]
-  /** 由 parameters 处理得到，值如 'data: { id: string }' ，可能为空字符串 */
-  pstr1: string
-  /** 由 parameters 处理得到，值如 'data'，可能为空字符串 */
-  pstr2: string
-  /** 由 parameters 处理得到，当路径中存在参数时，会有值，值如 'const { id } = data' */
-  pstr3: string
+  /** 结构化的参数分组与拼装模式，供自定义 apiBody 使用 */
+  paramGroups: IApiParamGroups
   /** 请求头 Content-Type 如： "application/json" ，"multipart/form-data" ，"application/x-www-form-urlencoded" 等 */
   requestContentType: string
+}
+
+/**
+ * 参数拼装模式，由工具根据参数所在位置自动判定（header / cookie 不参与判定）：
+ * - empty：无可用参数，无形参、无请求数据
+ * - single-body：仅 1 个 body 参数，形参为 data: <Type>，请求数据为 data
+ * - all-path：全部为 path 参数，形参为 data: { ... }，解构路径变量，不传请求数据
+ * - query-body：全部为 query / body / formData 参数，形参为 data: { ... }，请求数据为 data
+ * - mixed：含 path 参数，其余为 query / body / formData，形参为 data: { ... }，解构路径变量并传非路径参数
+ * - raw：以上均不满足的兜底情况，形参为 data?: any，请求数据为 data
+ */
+export type ApiParamMode = 'empty' | 'single-body' | 'all-path' | 'query-body' | 'mixed' | 'raw'
+
+/** 结构化参数分组（各组均按 name 排序） */
+export interface IApiParamGroups {
+  /** 参数拼装模式 */
+  mode: ApiParamMode
+  /** 全部可用参数（已过滤 header / cookie，按 name 排序） */
+  all: IParams[]
+  /** HTTP 请求头参数 */
+  header: IParams[]
+  /** Cookie 参数（OpenAPI 3） */
+  cookie: IParams[]
+  /** URL 路径参数 */
+  path: IParams[]
+  /** URL 查询参数 */
+  query: IParams[]
+  /** 请求体参数 */
+  body: IParams[]
+  /** 表单参数（Swagger 2） */
+  formData: IParams[]
+}
+
+/** renderApiParams 渲染出的代码片段 */
+export interface IRenderedApiParams {
+  /** 函数形参列表，如 data: { id?: string }；无参数时为空字符串 */
+  signature: string
+  /** 传给请求方法的第二个参数，如 data、{ status }；无参数时为空字符串 */
+  requestData: string
+  /** 路径参数解构语句，如 const { id } = data；无路径参数时为空字符串 */
+  pathVars: string
+  /** 已按是否含 ${} 选好引号的 url 字面量，如 `/api/user/${id}` 或 '/api/user' */
+  urlLiteral: string
+}
+
+export interface ICreateApiBodyOptions {
+  /** 请求方法所在对象名，默认 request */
+  client?: string
+  /** 是否生成第三参 config?: any 并透传，默认 true */
+  withConfig?: boolean
+  /** multipart/form-data 时是否追加 Content-Type 请求头，默认 false */
+  withContentTypeHeader?: boolean
 }
 
 export interface IMock {
@@ -101,15 +149,27 @@ export interface IMock {
 }
 
 export interface IParams {
-  /** 参数名 */
+  /** 参数名（经 handleWeirdName 规范化，可作为合法 TS 标识符） */
   name: string
+  /** 接口文档中的原始参数名（如 HTTP 头名 X-Token） */
+  originName: string
   /** 参数注释 */
-  description?: string // 注释
-  in: 'header' | 'body' | 'query' | 'path' | 'formData' // 可能值： body ,header, query, path, formData...
+  description?: string
+  /**
+   * 参数所在位置：
+   * - header：HTTP 请求头
+   * - body：请求体（Swagger 2 body 参数或 OpenAPI 3 requestBody）
+   * - query：URL 查询参数
+   * - path：URL 路径参数
+   * - formData：表单参数（Swagger 2）
+   * - cookie：Cookie 参数（OpenAPI 3）
+   */
+  in: 'header' | 'body' | 'query' | 'path' | 'formData' | 'cookie'
   /** 是否是数组 */
   isArray: boolean
   /** 入参类型，可能值：string, number, boolean, any, void, File, UserInterface... */
   type: string
+  /** 枚举值 */
   enums?: Array<string | number>
 }
 
@@ -126,9 +186,9 @@ export interface IApiModel {
   summary: string
   /** 接口入参 */
   parameters: IParams[]
-  /** 接口出参 interface */
+  /** 接口出参 interface（数组出参时为 items 的元素类型） */
   outputInterface: string
-  /** 接口出参类型 */
+  /** 接口出参类型，为 array 时返回类型追加 [] */
   outputType: 'object' | 'array'
   /** 接口所属文件名称（不包含后缀，如 user） */
   fileName: string

@@ -12,73 +12,77 @@
     }
   ],
   "paths": {
-    "/emo-center/api/enterprise/list": {
-      "get": {
-        "tags": [
-          "西蓝花管理"
+    "/api/sample/mixed-path-body/{id}": {
+      "post": {
+        "summary": "入参既有 in path, 又有 in body（同时含 in query 与 in header）",
+        "consumes": [
+          "application/json"
         ],
-        "summary": "这个接口注释、入参注释、出参注释\n有特殊字符\n，*/ 等，导致报错",
-        "operationId": "listUsingGET",
         "produces": [
           "*/*"
         ],
         "parameters": [
-          {
-            "name": "city",
-            "in": "query",
-            "description": "市",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "cooperateStatus",
-            "in": "query",
-            "description": "UN_COOPERATE(\"未合作\"),\n    IN_COOPERATE(\"合作中\"),\n    EXPIRE_COOPERATE(\"合作到期\"),\n    TERMINATE_COOPERATING(\"终止合作中\"),\n    TERMINATE_LOG_OFF(\"终止待注销\"),\n    FORWARD_LOG_OFF(\"终止已注销\"),\n    EXPIRE_LOG_OFF(\"到期已注销\"),",
-            "required": false,
-            "type": "string",
-            "enum": [
-              "EXPIRE_COOPERATE",
-              "EXPIRE_LOG_OFF",
-              "FORWARD_LOG_OFF",
-              "IN_COOPERATE",
-              "TERMINATE_COOPERATING",
-              "TERMINATE_LOG_OFF",
-              "UN_COOPERATE"
-            ]
-          },
-          {
-            "name": "cooperateTypeFirst",
-            "in": "query",
-            "description": "西蓝花类型 **/ * */合作种类一级分类*/",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "cooperateTypeSecond",
-            "in": "query",
-            "description": "/*西蓝花性质 合作/* *种类/**二级分类",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "cooperateTypeThird",
-            "in": "query",
-            "description": "//西蓝花性质 合作种类三级分类\\",
-            "required": false,
-            "type": "string"
-          },
           {
             "name": "id",
-            "in": "query",
-            "description": "西蓝花id",
-            "required": false,
-            "type": "integer",
-            "format": "int64"
+            "in": "path",
+            "required": true,
+            "type": "string"
           },
           {
-            "name": "letter",
+            "name": "status",
             "in": "query",
-            "description": "字母",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "X-Token",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "req",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/HappyPlanAddCustomerReq",
+              "originalRef": "HappyPlanAddCustomerReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ApiResponse«object»",
+              "originalRef": "ApiResponse«object»"
+            }
+          },
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/api/sample/content-type": {
+      "post": {
+        "summary": "有 contentType：multipart/form-data 表单入参",
+        "consumes": [
+          "multipart/form-data"
+        ],
+        "produces": [
+          "*/*"
+        ],
+        "parameters": [
+          {
+            "name": "file",
+            "in": "formData",
+            "required": false,
+            "type": "file"
+          },
+          {
+            "name": "remark",
+            "in": "formData",
             "required": false,
             "type": "string"
           }
@@ -87,133 +91,75 @@
           "200": {
             "description": "OK",
             "schema": {
-              "$ref": "#/definitions/ApiResponse«ComPage«西蓝花列表»»",
-              "originalRef": "ApiResponse«ComPage«西蓝花列表»»"
+              "$ref": "#/definitions/ApiResponse«object»",
+              "originalRef": "ApiResponse«object»"
             }
           },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
+          "201": {
+            "description": "Created"
           }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
+        }
       }
     },
-    "/emo-center/api/feeRule/getCooperateTypeIdsByFeeId": {
+    "/api/sample/empty": {
       "get": {
-        "tags": [
-          "武术规则"
+        "summary": "无入参",
+        "consumes": [
+          "application/json"
         ],
-        "summary": "这个接口处理后的 parsedData 里的type为空，导出出现形如 'data|1-20': [()]  的错误mock数据",
-        "operationId": "getCooperateTypeIdsByFeeIdUsingGET",
+        "produces": [
+          "*/*"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ApiResponse«object»",
+              "originalRef": "ApiResponse«object»"
+            }
+          },
+          "201": {
+            "description": "Created"
+          }
+        }
+      }
+    },
+    "/api/sample/all-path/{tenantId}/{userId}": {
+      "get": {
+        "summary": "入参全部是 in path（多个路径参数）",
+        "consumes": [
+          "application/json"
+        ],
         "produces": [
           "*/*"
         ],
         "parameters": [
           {
-            "name": "feeId",
-            "in": "query",
-            "description": "feeId",
+            "name": "tenantId",
+            "in": "path",
             "required": true,
-            "type": "integer",
-            "format": "int64"
+            "type": "string"
+          },
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "type": "string"
           }
         ],
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "$ref": "#/definitions/ApiResponse«List«List«long»»»",
-              "originalRef": "ApiResponse«List«List«long»»»"
+              "$ref": "#/definitions/ApiResponse«object»",
+              "originalRef": "ApiResponse«object»"
             }
           },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
+          "201": {
+            "description": "Created"
           }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
-      }
-    },
-    "/Emo-Center/api/admin/job-Category//byParentIds": {
-      "get": {
-        "tags": [
-          "能力标签配置"
-        ],
-        "summary": "这个接口出参树形结构，同样的children 结构导致 mock 函数死循环了",
-        "operationId": "queryByParentIdUsingGET_1",
-        "produces": [
-          "*/*"
-        ],
-        "parameters": [
-          {
-            "name": "isEnable",
-            "in": "query",
-            "description": "isEnable",
-            "required": false,
-            "type": "integer",
-            "format": "int32"
-          },
-          {
-            "name": "parentIds",
-            "in": "query",
-            "description": "parentIds",
-            "required": true,
-            "type": "array",
-            "items": {
-              "type": "integer",
-              "format": "int64"
-            },
-            "collectionFormat": "multi"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "schema": {
-              "$ref": "#/definitions/ApiResponse«List«JobCategoryConfigResp»»",
-              "originalRef": "ApiResponse«List«JobCategoryConfigResp»»"
-            }
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
-          }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
+        }
       }
     },
     "/api/happyPlan/addCustomer": {
@@ -221,7 +167,7 @@
         "tags": [
           "发财梦日程虫洞"
         ],
-        "summary": "这个接口的出参是个 error model, 在 interface 里找不到, 得处理成空字符串",
+        "summary": "定义名含中文与书名号泛型，需转拼音并规范化",
         "operationId": "addCustomerUsingPOST",
         "consumes": [
           "application/json"
@@ -275,7 +221,7 @@
     },
     "/api/mobile/person/resume/": {
       "get": {
-        "summary": "这个接口的路径末尾有斜杠",
+        "summary": "路径末尾有斜杠且无入参",
         "responses": {
           "200": {
             "description": "OK",
@@ -303,198 +249,47 @@
         ]
       }
     },
-    "/emo-center/api/searchRecord/deleteByKeywords": {
-      "post": {
-        "summary": "这个接口的入参既有 in query,又有 in body",
-        "operationId": "deleteByKeywordsUsingPOST",
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "*/*"
-        ],
-        "parameters": [
-          {
-            "name": "groupCode",
-            "in": "query",
-            "description": "groupCode",
-            "required": true,
-            "type": "integer",
-            "format": "int64"
-          },
-          {
-            "in": "body",
-            "name": "keywords",
-            "description": "keywords",
-            "required": true,
-            "schema": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "schema": {
-              "$ref": "#/definitions/ApiResponse«Void»",
-              "originalRef": "ApiResponse«Void»"
-            }
-          }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
-      }
-    },
-    "/emo-center/api/empower/enterpriseRe/upEntReSet/{enterpriseId}": {
-      "post": {
-        "summary": "这个接口的入参既有 in path, 又有 in body",
-        "operationId": "upEntReSetUsingPOST",
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "*/*"
-        ],
-        "parameters": [
-          {
-            "name": "enterpriseId",
-            "in": "path",
-            "description": "enterpriseId",
-            "required": true,
-            "type": "integer",
-            "format": "int64"
-          },
-          {
-            "in": "body",
-            "name": "req",
-            "description": "req",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/EntReSetReq",
-              "originalRef": "EntReSetReq"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "schema": {
-              "$ref": "#/definitions/ApiResponse«Void»",
-              "originalRef": "ApiResponse«Void»"
-            }
-          },
-          "201": {
-            "description": "Created"
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
-          }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
-      }
-    },
-    "/api/emo-center/effective/dept": {
-      "get": {
-        "summary": "返回数值是个数组而非对象",
-        "description": "返回数值是个数组而非对象",
-        "operationId": "filterDeptLoginListV2UsingGET",
-        "produces": [
-          "*/*"
-        ],
-        "parameters": [
-          {
-            "name": "platformEnterpriseId",
-            "in": "query",
-            "description": "platformEnterpriseId",
-            "required": true,
-            "type": "integer",
-            "format": "int64"
-          },
-          {
-            "name": "platformSkyId",
-            "in": "query",
-            "description": "platformSkyId",
-            "required": true,
-            "type": "integer",
-            "format": "int64"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/definitions/EarthDeptMetaRespe返回模型",
-                "originalRef": "EarthDeptMetaRespe返回模型"
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
-          }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
-      }
-    },
-    "/api/emo-center/white/get/{whiteId}": {
+    "/emo-center/api/enterprise/list": {
       "get": {
         "tags": [
-          "小金库管理"
+          "西蓝花管理"
         ],
-        "summary": "参数在路径上",
-        "operationId": "getInfoUsingGET",
+        "summary": "入参注释含特殊字符与换行，且有枚举",
+        "operationId": "listUsingGET",
         "produces": [
           "*/*"
         ],
         "parameters": [
           {
-            "name": "whiteId",
-            "in": "path",
-            "description": "whiteId",
-            "required": true,
-            "type": "integer",
-            "format": "int64"
+            "name": "city",
+            "in": "query",
+            "description": "市",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "cooperateStatus",
+            "in": "query",
+            "description": "UN_COOPERATE(\"未合作\"),\n    IN_COOPERATE(\"合作中\"),\n    EXPIRE_COOPERATE(\"合作到期\"),\n    TERMINATE_COOPERATING(\"终止合作中\"),\n    TERMINATE_LOG_OFF(\"终止待注销\"),\n    FORWARD_LOG_OFF(\"终止已注销\"),\n    EXPIRE_LOG_OFF(\"到期已注销\"),",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "EXPIRE_COOPERATE",
+              "EXPIRE_LOG_OFF",
+              "FORWARD_LOG_OFF",
+              "IN_COOPERATE",
+              "TERMINATE_COOPERATING",
+              "TERMINATE_LOG_OFF",
+              "UN_COOPERATE"
+            ]
           }
         ],
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "$ref": "#/definitions/123-emo-Center-white-Detail-resp",
-              "originalRef": "123-emo-Center-white-Detail-resp"
+              "$ref": "#/definitions/ApiResponse«ComPage«西蓝花列表»»",
+              "originalRef": "ApiResponse«ComPage«西蓝花列表»»"
             }
           },
           "401": {
@@ -521,7 +316,7 @@
         "tags": [
           "辟邪刀"
         ],
-        "summary": "这是一个 put 请求",
+        "summary": "PUT 请求，入参 body 定义缺失时降级为 any",
         "operationId": "executeAuthAuditUsingPUT",
         "consumes": [
           "application/json"
@@ -576,7 +371,7 @@
         "tags": [
           "卷心菜-工作经历"
         ],
-        "summary": "这是一个 delete 请求",
+        "summary": "DELETE 请求，入参为单个 in path（int64）",
         "operationId": "deleteHrTastyWorkHistoryUsingDELETE",
         "produces": [
           "*/*"
@@ -618,60 +413,12 @@
         ]
       }
     },
-    "/api/emo/emo/employee/tree": {
-      "get": {
-        "tags": [
-          "蓝天控制器"
-        ],
-        "summary": "这个接口出参type是object, 需要处理成any",
-        "description": "这个接口出参type是object, 需要处理成any",
-        "operationId": "selectDeptWithEmployeesUsingGET",
-        "produces": [
-          "*/*"
-        ],
-        "parameters": [
-          {
-            "name": "emoId",
-            "in": "query",
-            "description": "emoId",
-            "required": true,
-            "type": "integer",
-            "format": "int64"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "schema": {
-              "$ref": "#/definitions/ApiResponse«List«Tree«long»»»",
-              "originalRef": "ApiResponse«List«Tree«long»»»"
-            }
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
-          }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
-      }
-    },
     "/api/import/business-configs/{businessKey}": {
       "get": {
         "tags": [
           "烤南瓜-材料清单"
         ],
-        "summary": "获取材料清单组信息（衣服视图，不含模板生成策略等背板字段）",
+        "summary": "响应 200 无 schema，出参降级为 any",
         "operationId": "getConfigGroupUsingGET",
         "produces": [
           "*/*"
@@ -699,7 +446,7 @@
         "tags": [
           "烤南瓜-材料清单"
         ],
-        "summary": "上传 JSON 文件保存材料清单",
+        "summary": "PUT 请求，入参既有 in path 又有 in formData，有 contentType",
         "operationId": "saveBusinessConfigUsingPUT",
         "consumes": [
           "multipart/form-data"
@@ -733,48 +480,41 @@
         }
       }
     },
-    "/api/hiall/oftenContact": {
-      "post": {
-        "tags": [
-          "小道消息奇点"
-        ],
-        "summary": "常用联系人",
-        "operationId": "oftenContactUsingPOST",
-        "consumes": [
-          "application/json"
-        ],
+    "/api/emo-center/effective/dept": {
+      "get": {
+        "summary": "入参为 int64 query，出参是数组",
+        "operationId": "filterDeptLoginListV2UsingGET",
         "produces": [
           "*/*"
         ],
         "parameters": [
           {
-            "name": "channel",
-            "in": "header",
-            "description": "channel",
+            "name": "platformEnterpriseId",
+            "in": "query",
+            "description": "platformEnterpriseId",
             "required": true,
-            "type": "string"
+            "type": "integer",
+            "format": "int64"
           },
           {
-            "in": "body",
-            "name": "req",
-            "description": "req",
+            "name": "platformSkyId",
+            "in": "query",
+            "description": "platformSkyId",
             "required": true,
-            "schema": {
-              "originalRef": "ContactReq",
-              "$ref": "#/definitions/ContactReq"
-            }
+            "type": "integer",
+            "format": "int64"
           }
         ],
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "originalRef": "ApiResponse«ComPage«ContactResp»»",
-              "$ref": "#/definitions/ApiResponse«ComPage«ContactResp»»"
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/EarthDeptMetaRespe返回模型",
+                "originalRef": "EarthDeptMetaRespe返回模型"
+              }
             }
-          },
-          "201": {
-            "description": "Created"
           },
           "401": {
             "description": "Unauthorized"
@@ -795,28 +535,39 @@
         ]
       }
     },
-    "/api/desktopAddRecord/export": {
+    "/api/sample/query-body": {
       "post": {
-        "tags": [
-          "成员添加记录"
-        ],
-        "summary": "导出未激活成员甬道",
-        "operationId": "exportDesktopUsingPOST",
+        "summary": "入参既有 in query 又有 in body，且含数组与布尔",
         "consumes": [
           "application/json"
         ],
-        "produces": [
-          "*/*"
-        ],
         "parameters": [
           {
-            "in": "body",
+            "name": "page",
+            "in": "query",
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "enabled",
+            "in": "query",
+            "type": "boolean"
+          },
+          {
             "name": "req",
-            "description": "req",
-            "required": true,
+            "in": "body",
             "schema": {
-              "$ref": "#/definitions/PageDesktopAddRecordReq",
-              "originalRef": "PageDesktopAddRecordReq"
+              "$ref": "#/definitions/HappyPlanAddCustomerReq",
+              "originalRef": "HappyPlanAddCustomerReq"
             }
           }
         ],
@@ -824,53 +575,60 @@
           "200": {
             "description": "OK",
             "schema": {
-              "$ref": "#/definitions/FileSystemResource",
-              "originalRef": "FileSystemResource"
+              "$ref": "#/definitions/ApiResponse«object»"
             }
-          },
-          "201": {
-            "description": "Created"
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
           }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
+        }
       }
     },
-    "/api/file/upload": {
+    "/api/sample/body-array": {
       "post": {
-        "tags": [
-          "文件相关操作"
-        ],
-        "summary": "文件上传",
-        "operationId": "uploadFileUsingPOST",
+        "summary": "入参为单个 in body 数组（isArray）",
         "consumes": [
           "application/json"
         ],
-        "produces": [
-          "*/*"
+        "parameters": [
+          {
+            "name": "req",
+            "in": "body",
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/HappyPlanAddCustomerReq"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ApiResponse«object»"
+            }
+          }
+        }
+      }
+    },
+    "/api/sample/form-data-array": {
+      "post": {
+        "summary": "入参为 formData 数组（File[] 与 string[]）",
+        "consumes": [
+          "multipart/form-data"
         ],
         "parameters": [
           {
             "name": "files",
             "in": "formData",
-            "required": false,
             "type": "array",
             "items": {
               "type": "file"
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "names",
+            "in": "formData",
+            "type": "array",
+            "items": {
+              "type": "string"
             },
             "collectionFormat": "multi"
           }
@@ -879,988 +637,247 @@
           "200": {
             "description": "OK",
             "schema": {
-              "$ref": "#/definitions/ApiResponse«List«文件上传响应»»",
-              "originalRef": "ApiResponse«List«文件上传响应»»"
+              "$ref": "#/definitions/ApiResponse«object»"
             }
-          },
-          "201": {
-            "description": "Created"
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
           }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
+        }
       }
     },
-    "/api/keyBorard/catInfo": {
+    "/api/sample/primitive-params": {
       "get": {
-        "tags": [
-          "消息铜钱草奇点"
-        ],
-        "summary": "铜钱草热气球信息",
-        "operationId": "catInfoUsingGET",
-        "produces": [
-          "*/*"
-        ],
+        "summary": "入参覆盖 number、boolean、date-time、枚举与数组",
         "parameters": [
-          {
-            "name": "channel",
-            "in": "header",
-            "description": "channel",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "imKeyBorardId",
-            "in": "query",
-            "description": "im铜钱草id(优先取imKeyBorardId)",
-            "required": false,
-            "type": "integer",
-            "format": "int64"
-          },
-          {
-            "name": "isHidden",
-            "in": "query",
-            "description": "isHidden",
-            "required": false,
-            "type": "boolean",
-            "default": false
-          },
-          {
-            "name": "isHiddenPhone",
-            "in": "query",
-            "description": "isHiddenPhone",
-            "required": false,
-            "type": "boolean",
-            "default": false
-          },
-          {
-            "name": "satoken",
-            "in": "header",
-            "description": "satoken",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "schema": {
-              "originalRef": "ApiResponse«KeyBorardResp对象»",
-              "$ref": "#/definitions/ApiResponse«KeyBorardResp对象»"
-            }
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
-          }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
-      }
-    },
-    "/thk/api/v1/tasty/credential": {
-      "get": {
-        "tags": [
-          "卷心菜-持罐头水果刀"
-        ],
-        "summary": "持罐头水果刀",
-        "operationId": "listHrTastyCredentialInfoUsingGET",
-        "produces": [
-          "*/*"
-        ],
-        "parameters": [
-          {
-            "name": "approveTime",
-            "in": "query",
-            "description": "【太阳花罐头】批准时间",
-            "required": false,
-            "type": "string",
-            "format": "date"
-          },
-          {
-            "name": "attachmentUrl",
-            "in": "query",
-            "description": "附件链接 多文件上传，逗号分割",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "created",
-            "in": "query",
-            "required": false,
-            "type": "string",
-            "format": "date-time"
-          },
-          {
-            "name": "createId",
-            "in": "query",
-            "required": false,
-            "type": "integer",
-            "format": "int64"
-          },
-          {
-            "name": "createName",
-            "in": "query",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "credentialBigType",
-            "in": "query",
-            "description": "罐头书类型 安全三类罐头书，现场管理卷心菜罐头，特种罐头，太阳花罐头，技工罐头，耳机罐头书，其他罐头",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "credentialName",
-            "in": "query",
-            "description": "罐头书名称",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "credentialNo",
-            "in": "query",
-            "description": "罐头书编号",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "credentialSmallType",
-            "in": "query",
-            "description": "罐头书小类",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "dataSource",
-            "in": "query",
-            "description": "水流来源 上传、认领",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "evaluationAttachmentUrl",
-            "in": "query",
-            "description": "【太阳花罐头】太阳花评审表和红头文件",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "expireDate",
-            "in": "query",
-            "description": "过期时间",
-            "required": false,
-            "type": "string",
-            "format": "date"
-          },
-          {
-            "name": "hasAttachment",
-            "in": "query",
-            "description": "是否存在罐头书附件",
-            "required": false,
-            "type": "integer",
-            "format": "int32"
-          },
           {
             "name": "id",
             "in": "query",
-            "required": false,
             "type": "integer",
             "format": "int64"
           },
           {
-            "name": "isContinueEducation",
+            "name": "ratio",
             "in": "query",
-            "description": "【通用】是否继续大水牛",
-            "required": false,
-            "type": "integer",
-            "format": "int32"
+            "type": "number",
+            "format": "float"
           },
           {
-            "name": "isDelete",
+            "name": "enabled",
             "in": "query",
-            "required": false,
-            "type": "integer",
-            "format": "int64"
+            "type": "boolean"
           },
           {
-            "name": "isInHuman",
+            "name": "createdAt",
             "in": "query",
-            "description": "原件是否在公司",
-            "required": false,
-            "type": "integer",
-            "format": "int32"
-          },
-          {
-            "name": "isRegistered",
-            "in": "query",
-            "description": "【耳机罐头】是否耳机",
-            "required": false,
-            "type": "integer",
-            "format": "int32"
-          },
-          {
-            "name": "jobLevel",
-            "in": "query",
-            "description": "职业等级",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "jobType",
-            "in": "query",
-            "description": "职业（工种）",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "keyword",
-            "in": "query",
-            "description": "插线板清明草质名称",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "majorType",
-            "in": "query",
-            "description": "【特种罐头-应急特种】作业类别",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "modified",
-            "in": "query",
-            "required": false,
             "type": "string",
             "format": "date-time"
           },
           {
-            "name": "operateItem",
+            "name": "status",
             "in": "query",
-            "description": "【特种罐头-应急特种】操作水杯",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "originalRemainingAddress",
-            "in": "query",
-            "description": "【通用】原件留存地",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "tastyId",
-            "in": "query",
-            "description": "关联的卷心菜id",
-            "required": true,
-            "type": "integer",
-            "format": "int64"
-          },
-          {
-            "name": "postName",
-            "in": "query",
-            "description": "【现场管理卷心菜罐头】岗位名称",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "qualificationName",
-            "in": "query",
-            "description": "【太阳花罐头】清明草格名称",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "registerCode",
-            "in": "query",
-            "description": "【耳机罐头书】耳机罐头书编号",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "registerHuman",
-            "in": "query",
-            "description": "【耳机罐头】耳机公司",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "registerDate",
-            "in": "query",
-            "description": "【耳机罐头】耳机时间",
-            "required": false,
-            "type": "string",
-            "format": "date"
-          },
-          {
-            "name": "registerSpecialityList",
-            "in": "query",
-            "description": "【耳机罐头】专业集合",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "reviewOrganization",
-            "in": "query",
-            "description": "【太阳花罐头】评审组织",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "reviewTime",
-            "in": "query",
-            "description": "【太阳花罐头】评审时间",
-            "required": false,
-            "type": "string",
-            "format": "date"
-          },
-          {
-            "name": "sourceWebsiteName",
-            "in": "query",
-            "description": "大水流罐头书来源地址",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "specialty",
-            "in": "query",
-            "description": "【太阳花罐头】专业",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "startDate",
-            "in": "query",
-            "description": "开始时间",
-            "required": false,
-            "type": "string",
-            "format": "date"
-          },
-          {
-            "name": "titleLevel",
-            "in": "query",
-            "description": "【太阳花罐头】太阳花等级",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "trainInstitutions",
-            "in": "query",
-            "description": "【技工罐头】培训机构",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "unit",
-            "in": "query",
-            "description": "罐头书单位",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "updateId",
-            "in": "query",
-            "required": false,
-            "type": "integer",
-            "format": "int64"
-          },
-          {
-            "name": "updateName",
-            "in": "query",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "useExpireDate",
-            "in": "query",
-            "description": "【通用】使用有效期",
-            "required": false,
-            "type": "string",
-            "format": "date"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "schema": {
-              "$ref": "#/definitions/ApiResponse«List«卷心菜持罐头水果刀»»",
-              "originalRef": "ApiResponse«List«卷心菜持罐头水果刀»»"
-            }
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
-          }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
-      }
-    },
-    "/api/empower/doorRe/desktopOper/em/{type}": {
-      "get": {
-        "tags": [
-          "辟邪刀中心-成员辟邪刀"
-        ],
-        "summary": "批量辟邪刀-小麦同意/拒绝",
-        "operationId": "desktopOperEmUsingGET",
-        "produces": [
-          "*/*"
-        ],
-        "parameters": [
-          {
-            "name": "code",
-            "in": "query",
-            "description": "code",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "refuseReason",
-            "in": "query",
-            "description": "refuseReason",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "type",
-            "in": "path",
-            "description": "type",
-            "required": true,
             "type": "string",
             "enum": [
-              "AGREE",
-              "REFUSE"
+              "OPEN",
+              "CLOSED"
             ]
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "schema": {
-              "$ref": "#/definitions/ApiResponse«Void»",
-              "originalRef": "ApiResponse«Void»"
-            }
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
-          }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
-      }
-    },
-    "/api/job/addDesktop": {
-      "post": {
-        "tags": [
-          "职务管理"
-        ],
-        "summary": "添加成员",
-        "operationId": "addDesktopListUsingPOST",
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "*/*"
-        ],
-        "parameters": [
-          {
-            "in": "body",
-            "name": "req",
-            "description": "req",
-            "required": true,
-            "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/definitions/JobAddDesktopReq",
-                "originalRef": "JobAddDesktopReq"
-              }
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "schema": {
-              "$ref": "#/definitions/ApiResponse«boolean»",
-              "originalRef": "ApiResponse«boolean»"
-            }
-          },
-          "201": {
-            "description": "Created"
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
-          }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
-      }
-    },
-    "/api/sys-dict/v1/{type}/list/page": {
-      "post": {
-        "tags": [
-          "系统数据菜谱-出行有缓存"
-        ],
-        "summary": "出行菜谱甬道-根据数据类型出行",
-        "description": "排序默认为sortNum倒序 ID倒序,出行缓存30+(随机1-10)秒过期",
-        "operationId": "pageByTypeUsingPOST",
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "*/*"
-        ],
-        "parameters": [
-          {
-            "in": "body",
-            "name": "basePageReq",
-            "description": "basePageReq",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/BasePageReq",
-              "originalRef": "BasePageReq"
-            }
           },
           {
-            "name": "parentId",
+            "name": "tags",
             "in": "query",
-            "description": "级联出行父级ID,第一层数据美丽父类默认为0,不传默认查此数据类型所有层级",
-            "required": false,
-            "type": "integer",
-            "format": "int64"
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
           },
           {
-            "name": "type",
-            "in": "path",
-            "description": "数据类型",
-            "required": true,
-            "type": "string",
-            "enum": [
-              "benefits",
-              "cert",
-              "industry",
-              "occupation",
-              "operating_industry"
-            ]
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "schema": {
-              "$ref": "#/definitions/ApiResponse«Page«SysDict对象 null值不序列化»»",
-              "originalRef": "ApiResponse«Page«SysDict对象 null值不序列化»»"
-            }
-          },
-          "201": {
-            "description": "Created"
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
-          }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
-      }
-    },
-    "/api/greenBook/listGratefulInfo": {
-      "get": {
-        "tags": [
-          "通讯录"
-        ],
-        "summary": "获取旅客甬道",
-        "operationId": "listGratefulInfoUsingGET",
-        "produces": [
-          "*/*"
-        ],
-        "parameters": [
-          {
-            "name": "channel",
+            "name": "X-Retry",
             "in": "header",
-            "description": "channel",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "schema": {
-              "originalRef": "ApiResponse«List«GreenBookGratefulInfoResp»»",
-              "$ref": "#/definitions/ApiResponse«List«GreenBookGratefulInfoResp»»"
-            }
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
-          }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
-      }
-    },
-    "/api/birdf2f/api/birdf2f/list": {
-      "post": {
-        "tags": [
-          "面对面建鸟窝[二期]"
-        ],
-        "summary": "获取甬道",
-        "operationId": "listUsingPOST_3",
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "*/*"
-        ],
-        "parameters": [
-          {
-            "in": "body",
-            "name": "req",
-            "description": "req",
-            "required": true,
-            "schema": {
-              "originalRef": "SaveRandomReq",
-              "$ref": "#/definitions/SaveRandomReq"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "schema": {
-              "originalRef": "ApiResponse«List«BirdF2fKeyBorardListResp»»",
-              "$ref": "#/definitions/ApiResponse«List«BirdF2fKeyBorardListResp»»"
-            }
-          },
-          "201": {
-            "description": "Created"
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
-          }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
-      }
-    },
-    "/api/request/approve": {
-      "post": {
-        "tags": [
-          "验长春花奇点"
-        ],
-        "summary": "通过/拒绝",
-        "operationId": "approveUsingPOST",
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "*/*"
-        ],
-        "parameters": [
-          {
-            "in": "body",
-            "name": "approveReq",
-            "description": "approveReq",
-            "required": true,
-            "schema": {
-              "originalRef": "通过/拒绝ApproveReq",
-              "$ref": "#/definitions/通过/拒绝ApproveReq"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "schema": {
-              "originalRef": "ApiResponse",
-              "$ref": "#/definitions/ApiResponse"
-            }
-          },
-          "201": {
-            "description": "Created"
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
-          }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
-      }
-    },
-    "/api/token/addTokenToShangyunCache": {
-      "post": {
-        "tags": [
-          "消息铜钱草奇点"
-        ],
-        "summary": "添加token到缓存",
-        "operationId": "addTokenToShangyunCacheUsingPOST",
-        "consumes": [
-          "application/json"
-        ],
-        "produces": [
-          "*/*"
-        ],
-        "parameters": [
-          {
-            "name": "clientType",
-            "in": "query",
-            "description": "clientType",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "stationKeyBorardId",
-            "in": "query",
-            "description": "stationKeyBorardId",
-            "required": true,
             "type": "integer",
-            "format": "int64"
+            "format": "int32"
           },
           {
-            "name": "token",
-            "in": "query",
-            "description": "token",
-            "required": true,
-            "type": "string"
+            "name": "X-Flag",
+            "in": "header",
+            "type": "boolean"
+          },
+          {
+            "name": "X-Roles",
+            "in": "header",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
           }
         ],
         "responses": {
           "200": {
-            "description": "OK"
-          },
-          "201": {
-            "description": "Created"
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ApiResponse«object»"
+            }
           }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
+        }
       }
     },
-    "/api/token/checkToken": {
+    "/api/sample/body-object": {
       "post": {
-        "tags": [
-          "消息铜钱草奇点"
-        ],
-        "summary": "校验token",
-        "operationId": "checkTokenUsingPOST",
+        "summary": "入参 object 降级 any，出参为 File",
         "consumes": [
           "application/json"
         ],
-        "produces": [
-          "*/*"
-        ],
         "parameters": [
           {
-            "name": "channel",
-            "in": "query",
-            "description": "channel",
-            "required": true,
-            "type": "string"
-          },
-          {
-            "name": "token",
-            "in": "query",
-            "description": "token",
-            "required": true,
-            "type": "string"
+            "name": "req",
+            "in": "body",
+            "type": "object"
           }
         ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "string",
+              "format": "binary"
+            }
+          }
+        }
+      }
+    },
+    "/api/sample/output-string": {
+      "get": {
+        "summary": "出参为基础类型 string",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/sample/output-boolean": {
+      "get": {
+        "summary": "出参为基础类型 boolean",
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
               "type": "boolean"
             }
-          },
-          "201": {
-            "description": "Created"
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
           }
-        },
-        "security": [
-          {
-            "satoken": [
-              "global"
-            ]
-          }
-        ]
+        }
       }
     },
-    "/thk/api/v1/config/credential-standard/upload": {
-      "post": {
-        "tags": [
-          "维生素管理-清明草质小丑鱼维生素"
-        ],
-        "summary": "批量导入",
-        "operationId": "uploadBatchUsingPOST",
+    "/api/sample/output-array-primitive": {
+      "get": {
+        "summary": "出参为基础类型数组，生成 Promise<string[]>",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sample/output-empty": {
+      "get": {
+        "summary": "响应无 schema 时出参降级为 any",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/sample/output-number": {
+      "get": {
+        "summary": "出参为基础类型 number",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "/api/sample/output-int64": {
+      "get": {
+        "summary": "出参为 integer/int64，按 type 映射为 number",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        }
+      }
+    },
+    "/api/sample/special-comment": {
+      "get": {
+        "summary": "内容：转办-#转办说明和附件{content,attaches}\n评论-#评论内容和附件{content,attaches}\n单人（关闭、完成、重启）-#操作对象id和姓名{userId,userName}\n整体-无",
         "consumes": [
-          "multipart/form-data"
-        ],
-        "produces": [
-          "*/*"
+          "application/json"
         ],
         "parameters": [
           {
-            "in": "body",
-            "name": "file",
-            "description": "file",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "binary"
-            }
+            "name": "note",
+            "in": "query",
+            "description": "内容：转办-#转办说明和附件{content,attaches}\n评论-#评论内容和附件{content,attaches}\n单人（关闭、完成、重启）-#操作对象id和姓名{userId,userName}\n整体-无",
+            "type": "string"
           }
         ],
         "responses": {
           "200": {
             "description": "OK",
             "schema": {
-              "$ref": "#/definitions/ApiResponse«boolean»",
-              "originalRef": "ApiResponse«boolean»"
+              "$ref": "#/definitions/SpecialCommentResp",
+              "originalRef": "SpecialCommentResp"
             }
-          },
-          "201": {
-            "description": "Created"
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
           }
-        },
-        "security": [
+        }
+      }
+    },
+    "/api/users/{id}": {
+      "get": {
+        "summary": "同名参数分别声明为 in path 与 in query（path 与 query 同时取值）",
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
           {
-            "satoken": [
-              "global"
-            ]
+            "name": "id",
+            "in": "path",
+            "description": "路径用户 ID",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "description": "查询条件 ID",
+            "type": "integer",
+            "format": "int32"
           }
-        ]
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ApiResponse«object»",
+              "originalRef": "ApiResponse«object»"
+            }
+          }
+        }
       }
     }
   },
@@ -2116,97 +1133,6 @@
       },
       "title": "西蓝花列表"
     },
-    "ApiResponse«List«List«long»»»": {
-      "type": "object",
-      "properties": {
-        "code": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "data": {
-          "type": "array",
-          "items": {
-            "type": "array",
-            "items": {
-              "type": "integer",
-              "format": "int64"
-            }
-          }
-        },
-        "msg": {
-          "type": "string"
-        },
-        "success": {
-          "type": "boolean"
-        },
-        "timestamp": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "traceId": {
-          "type": "string"
-        }
-      },
-      "title": "ApiResponse«List«List«long»»»"
-    },
-    "ApiResponse«List«JobCategoryConfigResp»»": {
-      "type": "object",
-      "properties": {
-        "code": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "data": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/JobCategoryConfigResp",
-            "originalRef": "JobCategoryConfigResp"
-          }
-        },
-        "msg": {
-          "type": "string"
-        },
-        "success": {
-          "type": "boolean"
-        },
-        "timestamp": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "traceId": {
-          "type": "string"
-        }
-      },
-      "title": "ApiResponse«List«JobCategoryConfigResp»»"
-    },
-    "JobCategoryConfigResp": {
-      "type": "object",
-      "properties": {
-        "children": {
-          "type": "array",
-          "description": "子集",
-          "items": {
-            "$ref": "#/definitions/JobCategoryConfigResp",
-            "originalRef": "JobCategoryConfigResp"
-          }
-        },
-        "createId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "创建人id"
-        },
-        "createName": {
-          "type": "string",
-          "description": "创建人name"
-        },
-        "created": {
-          "type": "string",
-          "format": "date-time",
-          "description": "创建时间"
-        }
-      },
-      "title": "JobCategoryConfigResp"
-    },
     "HappyPlanAddCustomerReq": {
       "type": "object",
       "properties": {
@@ -2414,133 +1340,6 @@
       },
       "title": "ApiResponse«Void»"
     },
-    "EntReSetReq": {
-      "type": "object",
-      "properties": {
-        "emInviteConfig": {
-          "description": "成员摔跤吃蛋糕设置",
-          "$ref": "#/definitions/EntInviteConfig",
-          "originalRef": "EntInviteConfig"
-        },
-        "reInviteConfig": {
-          "description": "关联吃蛋糕设置",
-          "$ref": "#/definitions/EntInviteConfig",
-          "originalRef": "EntInviteConfig"
-        },
-        "roleConfigInfo": {
-          "description": "摔跤设置",
-          "$ref": "#/definitions/TomatoInfo",
-          "originalRef": "TomatoInfo"
-        }
-      },
-      "title": "EntReSetReq"
-    },
-    "EntInviteConfig": {
-      "type": "object",
-      "required": [
-        "id"
-      ],
-      "properties": {
-        "auditState": {
-          "type": "boolean",
-          "description": "砍柴开启状态 0-关闭 1-开启"
-        },
-        "auditor": {
-          "type": "array",
-          "description": "砍柴人列表",
-          "items": {
-            "$ref": "#/definitions/AuditorInfo",
-            "originalRef": "AuditorInfo"
-          }
-        },
-        "enterpriseId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "公司ID"
-        },
-        "id": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "inviteType": {
-          "type": "string",
-          "description": "LINK-链接 QR-二维码"
-        },
-        "module": {
-          "type": "string",
-          "description": "模块分类 ENT_RE-公司关联   EMP_AUTH-小蚂蚁摔跤"
-        },
-        "openState": {
-          "type": "boolean",
-          "description": "配置开启状态 0-关闭 1-开启"
-        }
-      },
-      "title": "EntInviteConfig"
-    },
-    "AuditorInfo": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "name": {
-          "type": "string",
-          "description": "砍柴人姓名"
-        }
-      },
-      "title": "AuditorInfo"
-    },
-    "TomatoInfo": {
-      "type": "object",
-      "required": [
-        "id"
-      ],
-      "properties": {
-        "earthMoon": {
-          "type": "array",
-          "description": "普通小蚂蚁晒太阳",
-          "items": {
-            "$ref": "#/definitions/MoonInfo",
-            "originalRef": "MoonInfo"
-          }
-        },
-        "headerMoon": {
-          "type": "array",
-          "description": "负责人晒太阳",
-          "items": {
-            "$ref": "#/definitions/MoonInfo",
-            "originalRef": "MoonInfo"
-          }
-        },
-        "id": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "roleRange": {
-          "type": "string"
-        },
-        "syncDeptId": {
-          "type": "integer",
-          "format": "int64"
-        }
-      },
-      "title": "TomatoInfo"
-    },
-    "MoonInfo": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "name": {
-          "type": "string",
-          "description": "晒太阳名称"
-        }
-      },
-      "title": "MoonInfo"
-    },
     "EarthDeptMetaRespe返回模型": {
       "type": "object",
       "properties": {
@@ -2604,1226 +1403,6 @@
       },
       "title": "EarthDeptMetaRespe返回模型"
     },
-    "WhiteDetailResp": {
-      "type": "object",
-      "properties": {
-        "channelWhiteName": {
-          "type": "string",
-          "description": "渠道小金库名"
-        },
-        "createId": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "createName": {
-          "type": "string"
-        },
-        "created": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "email": {
-          "type": "string",
-          "description": "邮箱"
-        },
-        "id": {
-          "type": "integer",
-          "format": "int64",
-          "description": "小金库id"
-        },
-        "leaderDesktopId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "负责人id"
-        },
-        "leaderDesktopInfo": {
-          "description": "部负责人信息",
-          "$ref": "#/definitions/DesktopComplexResp",
-          "originalRef": "DesktopComplexResp"
-        },
-        "markDesc": {
-          "type": "string"
-        },
-        "modified": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "orderNum": {
-          "type": "integer",
-          "format": "int32",
-          "description": "显示顺序"
-        },
-        "parentId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "父小金库id"
-        },
-        "scaleTypeDesc": {
-          "type": "string"
-        },
-        "status": {
-          "type": "string",
-          "description": "小金库状态（NORMAL正常 STOP停用）"
-        },
-        "updateId": {
-          "type": "integer",
-          "format": "int64"
-        }
-      },
-      "title": "WhiteDetailResp"
-    },
-    "DesktopComplexResp": {
-      "type": "object",
-      "properties": {
-        "authStatus": {
-          "type": "boolean",
-          "description": "是否卖烧饼辟邪刀: 根据卖烧饼场景，存在无返会情况"
-        },
-        "createId": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "createName": {
-          "type": "string",
-          "description": "邀请人"
-        },
-        "created": {
-          "type": "string",
-          "format": "date-time",
-          "description": "加入时间"
-        },
-        "whiteRespList": {
-          "type": "array",
-          "description": "小金库信息",
-          "items": {
-            "$ref": "#/definitions/DesktopWhiteResp",
-            "originalRef": "DesktopWhiteResp"
-          }
-        },
-        "email": {
-          "type": "string",
-          "description": "小麦邮箱"
-        },
-        "id": {
-          "type": "integer",
-          "format": "int64",
-          "description": "小麦id"
-        },
-        "jobRespList": {
-          "type": "array",
-          "description": "职务信息",
-          "items": {
-            "$ref": "#/definitions/DesktopJobResp",
-            "originalRef": "DesktopJobResp"
-          }
-        },
-        "mobile": {
-          "type": "string",
-          "description": "手机号"
-        },
-        "modified": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "nickName": {
-          "type": "string",
-          "description": "小麦昵称"
-        },
-        "postRespList": {
-          "type": "array",
-          "description": "岗位信息",
-          "items": {
-            "$ref": "#/definitions/DesktopPostResp",
-            "originalRef": "DesktopPostResp"
-          }
-        },
-        "realAuth": {
-          "type": "boolean",
-          "description": "是否实名放行: 根据卖烧饼场景，存在无返会情况"
-        },
-        "relation": {
-          "type": "string",
-          "description": "关联关系：INIT:创建人，CREATE：后台添加，INVITE:邀请加入，ADD:搜索加入"
-        },
-        "sex": {
-          "type": "string",
-          "description": "性别,man:表示男性,woman表示女性，unknown未知"
-        },
-        "sexDesc": {
-          "type": "string"
-        },
-        "status": {
-          "type": "string",
-          "description": "账号状态：NONACTIVATED未激活,NORMAL正常,FORBID禁用"
-        },
-        "updateId": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "updateName": {
-          "type": "string"
-        },
-        "keyBorardId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "账号id"
-        },
-        "keyBorardName": {
-          "type": "string",
-          "description": "小麦姓名"
-        }
-      },
-      "title": "DesktopComplexResp"
-    },
-    "DesktopWhiteResp": {
-      "type": "object",
-      "properties": {
-        "whiteCode": {
-          "type": "string",
-          "description": "小金库code"
-        },
-        "whiteId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "小金库id"
-        },
-        "whiteName": {
-          "type": "string",
-          "description": "小金库太阳花"
-        },
-        "desktopId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "小麦id"
-        },
-        "id": {
-          "type": "integer",
-          "format": "int64",
-          "description": "ID"
-        },
-        "mainWhite": {
-          "type": "boolean",
-          "description": "是否主小金库"
-        },
-        "gratefulId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "房东id"
-        }
-      },
-      "title": "DesktopWhiteResp"
-    },
-    "DesktopJobResp": {
-      "type": "object",
-      "properties": {
-        "desktopId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "小麦id"
-        },
-        "id": {
-          "type": "integer",
-          "format": "int64",
-          "description": "ID"
-        },
-        "jobCode": {
-          "type": "string",
-          "description": "职务code"
-        },
-        "jobId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "职务ID"
-        },
-        "jobName": {
-          "type": "string",
-          "description": "职务name"
-        },
-        "gratefulId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "房东id"
-        }
-      },
-      "title": "DesktopJobResp"
-    },
-    "DesktopPostResp": {
-      "type": "object",
-      "properties": {
-        "desktopId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "小麦ID"
-        },
-        "id": {
-          "type": "integer",
-          "format": "int64",
-          "description": "id"
-        },
-        "postCode": {
-          "type": "string",
-          "description": "岗位code"
-        },
-        "postId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "岗位ID"
-        },
-        "postName": {
-          "type": "string",
-          "description": "岗位name"
-        },
-        "gratefulId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "房东id"
-        }
-      },
-      "title": "DesktopPostResp"
-    },
-    "ApiResponse«List«Tree«long»»»": {
-      "type": "object",
-      "properties": {
-        "code": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "data": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "object"
-            }
-          }
-        },
-        "msg": {
-          "type": "string"
-        },
-        "success": {
-          "type": "boolean"
-        },
-        "timestamp": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "traceId": {
-          "type": "string"
-        }
-      },
-      "title": "ApiResponse«List«Tree«long»»»"
-    },
-    "ApiResponse«Map«long,房屋联排列表返回参数»»": {
-      "type": "object",
-      "properties": {
-        "code": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "data": {
-          "type": "object",
-          "additionalProperties": {
-            "$ref": "#/definitions/房屋联排列表返回参数"
-          }
-        },
-        "msg": {
-          "type": "string"
-        },
-        "success": {
-          "type": "boolean"
-        },
-        "timestamp": {
-          "type": "integer",
-          "format": "int64"
-        }
-      },
-      "title": "ApiResponse«Map«long,房屋联排列表返回参数»»"
-    },
-    "房屋联排列表返回参数": {
-      "type": "object",
-      "properties": {
-        "status": {
-          "type": "integer",
-          "format": "int32",
-          "description": "状态"
-        },
-        "colorStatus": {
-          "type": "string",
-          "description": "颜色状态"
-        }
-      },
-      "title": "房屋联排列表返回参数"
-    },
-    "ApiResponse": {
-      "type": "object",
-      "properties": {
-        "code": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "data": {
-          "type": "object"
-        },
-        "msg": {
-          "type": "string"
-        },
-        "success": {
-          "type": "boolean"
-        },
-        "timestamp": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "traceId": {
-          "type": "string"
-        }
-      },
-      "title": "ApiResponse"
-    },
-    "ApiResponse«ComPage«ContactResp»»": {
-      "type": "object",
-      "properties": {
-        "code": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "data": {
-          "originalRef": "ComPage«ContactResp»",
-          "$ref": "#/definitions/ComPage«ContactResp»"
-        },
-        "msg": {
-          "type": "string"
-        },
-        "success": {
-          "type": "boolean"
-        },
-        "timestamp": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "traceId": {
-          "type": "string"
-        }
-      },
-      "title": "ApiResponse«ComPage«ContactResp»»"
-    },
-    "ComPage«ContactResp»": {
-      "type": "object",
-      "properties": {
-        "current": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "records": {
-          "type": "array",
-          "items": {
-            "originalRef": "ContactResp",
-            "$ref": "#/definitions/ContactResp"
-          }
-        },
-        "size": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "total": {
-          "type": "integer",
-          "format": "int64"
-        }
-      },
-      "title": "ComPage«ContactResp»"
-    },
-    "ContactReq": {
-      "type": "object",
-      "properties": {
-        "hiallEnum": {
-          "type": "string",
-          "description": "小道消息类型",
-          "enum": [
-            "CHAT",
-            "GROUP"
-          ]
-        },
-        "excludeMemberImBirdId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "非某个鸟窝成员"
-        },
-        "birdTypeE": {
-          "type": "string",
-          "description": "内外部区分",
-          "enum": [
-            "INNER",
-            "OUTER"
-          ]
-        },
-        "imKeyBorardId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "当前铜钱草ID"
-        },
-        "keywords": {
-          "type": "string",
-          "description": "搜索关键字"
-        },
-        "page": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "size": {
-          "type": "integer",
-          "format": "int32"
-        }
-      },
-      "title": "ContactReq"
-    },
-    "ContactResp": {
-      "type": "object",
-      "properties": {
-        "avatar": {
-          "type": "string",
-          "description": "头像"
-        },
-        "hiallAvatar": {
-          "type": "integer",
-          "format": "int64",
-          "description": "头像ID"
-        },
-        "hiallStatus": {
-          "type": "string"
-        },
-        "hiallType": {
-          "type": "string",
-          "description": "CHAT单瓜子 GROUP鸟窝瓜子"
-        },
-        "createType": {
-          "type": "string",
-          "description": "创建类型 AUTO, MANUAL"
-        },
-        "birdAttr": {
-          "type": "string",
-          "description": "鸟窝属性: 大肚腩鸟窝DEPT"
-        },
-        "birdType": {
-          "type": "string",
-          "description": "类型：内部INNER，外部OUTER"
-        },
-        "imBirdId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "im鸟窝id"
-        },
-        "imKeyBorardId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "im铜钱草id"
-        },
-        "isFriendship": {
-          "type": "boolean",
-          "description": "是否好友"
-        },
-        "isBirdMember": {
-          "type": "boolean",
-          "description": "是否本鸟窝成员"
-        },
-        "isNotice": {
-          "type": "boolean",
-          "description": "是否通知"
-        },
-        "isSameSubsidiary": {
-          "type": "boolean",
-          "description": "是否同一子皮革厂"
-        },
-        "isSameGrateful": {
-          "type": "boolean",
-          "description": "是否同一旅客"
-        },
-        "isTop": {
-          "type": "boolean",
-          "description": "是否置顶"
-        },
-        "job": {
-          "type": "string",
-          "description": "岗位"
-        },
-        "keywords": {
-          "type": "string",
-          "description": "关键字"
-        },
-        "name": {
-          "type": "string",
-          "description": "小道消息太阳花"
-        },
-        "post": {
-          "type": "string",
-          "description": "职位"
-        },
-        "privateImBirdId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "私瓜子鸟窝id"
-        },
-        "remark": {
-          "type": "string",
-          "description": "小道消息备注"
-        },
-        "status": {
-          "type": "string",
-          "description": "状态：NONACTIVATED未激活, NORMAL正常, FORBID禁用, CANCEL注销, 小道消息已扫雪CHAT_DELETE"
-        },
-        "gratefulName": {
-          "type": "string",
-          "description": "皮革厂"
-        },
-        "total": {
-          "type": "integer",
-          "format": "int64",
-          "description": "鸟窝成员数量"
-        },
-        "keyBorardStatus": {
-          "type": "string"
-        }
-      },
-      "title": "ContactResp"
-    },
-    "小道消息": {
-      "type": "object",
-      "properties": {
-        "avatar": {
-          "type": "string",
-          "description": "头像地址"
-        },
-        "channel": {
-          "type": "string",
-          "description": "WEB IOS ANDROID"
-        },
-        "hiallName": {
-          "type": "string",
-          "description": "小道消息太阳花"
-        },
-        "hiallType": {
-          "type": "string",
-          "description": "小道消息类型"
-        },
-        "birdAttr": {
-          "type": "string"
-        },
-        "birdIdList": {
-          "type": "array",
-          "description": "小道消息鸟窝ID",
-          "items": {
-            "type": "integer",
-            "format": "int64"
-          }
-        },
-        "birdStatus": {
-          "type": "boolean",
-          "description": "鸟窝状态"
-        },
-        "birdType": {
-          "type": "string"
-        },
-        "imBirdId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "鸟窝id"
-        },
-        "imKeyBorardId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "铜钱草id"
-        },
-        "isAllSilence": {
-          "type": "boolean",
-          "description": "全员禁言 1禁言"
-        },
-        "isAtAll": {
-          "type": "boolean",
-          "description": "所有成员可@所有人"
-        },
-        "isFriendship": {
-          "type": "boolean",
-          "description": "是否好友"
-        },
-        "isModifyName": {
-          "type": "boolean",
-          "description": "允许鸟窝成员修改昵称 1允许 0禁止"
-        },
-        "isNotice": {
-          "type": "boolean",
-          "description": "是否通知 0免打扰 1正常"
-        },
-        "isOrdinaryInvent": {
-          "type": "boolean",
-          "description": "允许普通成员邀请 1允许 0禁止"
-        },
-        "isPrivate": {
-          "type": "boolean",
-          "description": "允许私瓜子 1允许 0禁止"
-        },
-        "isShow": {
-          "type": "boolean",
-          "description": "是否展示"
-        },
-        "isTop": {
-          "type": "boolean",
-          "description": "置顶"
-        },
-        "job": {
-          "type": "string",
-          "description": "职务"
-        },
-        "modified": {
-          "type": "string",
-          "format": "date-time",
-          "description": "更新时间"
-        },
-        "nickName": {
-          "type": "string",
-          "description": "好友备注/鸟窝太阳花"
-        },
-        "post": {
-          "type": "string",
-          "description": "岗位"
-        },
-        "privateImBirdId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "私瓜子鸟窝id"
-        },
-        "receiver": {
-          "type": "integer",
-          "format": "int64",
-          "description": "接受者（单瓜子中存在）"
-        },
-        "total": {
-          "type": "integer",
-          "format": "int32",
-          "description": "总数"
-        },
-        "keyBorardName": {
-          "type": "string",
-          "description": "姓名"
-        }
-      },
-      "title": "小道消息"
-    },
-    "FileSystemResource": {
-      "type": "object",
-      "properties": {
-        "description": {
-          "type": "string"
-        },
-        "file": {
-          "type": "file"
-        },
-        "filename": {
-          "type": "string"
-        },
-        "inputStream": {
-          "$ref": "#/definitions/InputStream",
-          "originalRef": "InputStream"
-        },
-        "open": {
-          "type": "boolean"
-        },
-        "outputStream": {
-          "$ref": "#/definitions/OutputStream",
-          "originalRef": "OutputStream"
-        },
-        "path": {
-          "type": "string"
-        },
-        "readable": {
-          "type": "boolean"
-        },
-        "uri": {
-          "type": "string",
-          "format": "uri"
-        },
-        "url": {
-          "type": "string",
-          "format": "url"
-        },
-        "writable": {
-          "type": "boolean"
-        }
-      },
-      "title": "FileSystemResource"
-    },
-    "PageDesktopAddRecordReq": {
-      "type": "object",
-      "properties": {
-        "adderNameOrPhone": {
-          "type": "string",
-          "description": "添加人姓名/手机号"
-        },
-        "desktopNameOrPhone": {
-          "type": "string",
-          "description": "成员姓名或手机号"
-        },
-        "desktopStatus": {
-          "type": "string",
-          "description": "小麦状态"
-        },
-        "page": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "size": {
-          "type": "integer",
-          "format": "int32"
-        }
-      },
-      "title": "PageDesktopAddRecordReq"
-    },
-    "InputStream": {
-      "type": "object",
-      "title": "InputStream"
-    },
-    "OutputStream": {
-      "type": "object",
-      "title": "OutputStream"
-    },
-    "ApiResponse«List«文件上传响应»»": {
-      "type": "object",
-      "properties": {
-        "code": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "data": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/文件上传响应",
-            "originalRef": "文件上传响应"
-          }
-        },
-        "msg": {
-          "type": "string"
-        },
-        "success": {
-          "type": "boolean"
-        },
-        "timestamp": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "traceId": {
-          "type": "string"
-        }
-      },
-      "title": "ApiResponse«List«文件上传响应»»"
-    },
-    "文件上传响应": {
-      "type": "object",
-      "properties": {
-        "cdnDomain": {
-          "type": "string",
-          "description": "CDN加速完整url"
-        },
-        "errorMsg": {
-          "type": "string",
-          "description": "失败信息"
-        },
-        "id": {
-          "type": "integer",
-          "format": "int64",
-          "description": "文件系统id"
-        },
-        "name": {
-          "type": "string",
-          "description": "文件名"
-        },
-        "objectKey": {
-          "type": "string",
-          "description": "文件在对象存储美丽objectKey"
-        },
-        "uploadResult": {
-          "type": "boolean",
-          "description": "上传结果"
-        },
-        "url": {
-          "type": "string",
-          "description": "文件完整美丽访问url"
-        }
-      },
-      "title": "文件上传响应"
-    },
-    "ApiResponse«KeyBorardResp对象»": {
-      "type": "object",
-      "properties": {
-        "code": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "data": {
-          "originalRef": "KeyBorardResp对象",
-          "$ref": "#/definitions/KeyBorardResp对象"
-        },
-        "msg": {
-          "type": "string"
-        },
-        "success": {
-          "type": "boolean"
-        },
-        "timestamp": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "traceId": {
-          "type": "string"
-        }
-      },
-      "title": "ApiResponse«KeyBorardResp对象»"
-    },
-    "KeyBorardResp对象": {
-      "type": "object",
-      "properties": {
-        "avatar": {
-          "type": "string",
-          "description": "头像"
-        },
-        "whiteId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "大肚腩id"
-        },
-        "whiteName": {
-          "type": "string",
-          "description": "大肚腩太阳花"
-        },
-        "email": {
-          "type": "string",
-          "description": "邮箱"
-        },
-        "birdMemberRemark": {
-          "type": "string",
-          "description": "鸟窝成员昵称"
-        },
-        "imKeyBorardId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "im铜钱草ID"
-        },
-        "isApprove": {
-          "type": "boolean",
-          "description": "是否需要验长春花(添加我为好友)"
-        },
-        "isBirdApprove": {
-          "type": "boolean",
-          "description": "入外部鸟窝时是否需要放行"
-        },
-        "isNamePhoneSearch": {
-          "type": "boolean",
-          "description": "是否允许陌生人通过姓名或手机号搜索"
-        },
-        "isNoticed": {
-          "type": "boolean",
-          "description": "是否接受通知 1是 0否[热气球设置isNoticed]"
-        },
-        "isRcvStrangerMsg": {
-          "type": "boolean",
-          "description": "是否接收陌生人消息"
-        },
-        "job": {
-          "type": "string",
-          "description": "职务"
-        },
-        "nickName": {
-          "type": "string",
-          "description": "昵称"
-        },
-        "parentWhitePath": {
-          "type": "string",
-          "description": "父大肚腩路径"
-        },
-        "phone": {
-          "type": "string",
-          "description": "手机号"
-        },
-        "pinyin": {
-          "type": "string",
-          "description": "拼音"
-        },
-        "post": {
-          "type": "string",
-          "description": "岗位"
-        },
-        "requestChannel": {
-          "type": "string",
-          "description": "鸟窝瓜子GROUP, 手机号PHONE, 名片BUSINESS_CARD，二维码QR_CODE, 姓名USER_NAME, ADDRESS_BOOK通讯录， CHAT瓜子天 [暂不支持名片]"
-        },
-        "sex": {
-          "type": "string",
-          "description": "性别,man:表示男性,woman表示女性，unknown未知"
-        },
-        "status": {
-          "type": "string",
-          "description": "账号状态：NONACTIVATED未激活, NORMAL正常, FORBID禁用, CANCEL注销"
-        },
-        "gratefulId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "主旅客id"
-        },
-        "gratefulName": {
-          "type": "string",
-          "description": "主旅客太阳花"
-        },
-        "keyBorardName": {
-          "type": "string",
-          "description": "姓名"
-        }
-      },
-      "title": "KeyBorardResp对象",
-      "description": "铜钱草"
-    },
-    "二维码": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "integer",
-          "format": "int64",
-          "description": "铜钱草id/鸟窝id"
-        },
-        "type": {
-          "type": "string",
-          "description": "USER,GROUP"
-        }
-      },
-      "title": "二维码"
-    },
-    "ApiResponse«List«卷心菜持罐头水果刀»»": {
-      "type": "object",
-      "properties": {
-        "code": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "data": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/卷心菜持罐头水果刀",
-            "originalRef": "卷心菜持罐头水果刀"
-          }
-        },
-        "msg": {
-          "type": "string"
-        },
-        "success": {
-          "type": "boolean"
-        },
-        "timestamp": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "traceId": {
-          "type": "string"
-        }
-      },
-      "title": "ApiResponse«List«卷心菜持罐头水果刀»»"
-    },
-    "Type": {
-      "type": "object",
-      "properties": {
-        "typeName": {
-          "type": "string"
-        }
-      },
-      "title": "Type"
-    },
-    "卷心菜持罐头水果刀": {
-      "type": "object",
-      "properties": {
-        "approveTime": {
-          "type": "string",
-          "format": "date",
-          "description": "【太阳花罐头】批准时间"
-        },
-        "attachmentUrl": {
-          "type": "string",
-          "description": "附件链接 多文件上传，逗号分割"
-        },
-        "createId": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "createName": {
-          "type": "string"
-        },
-        "created": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "credentialBigType": {
-          "type": "string",
-          "description": "罐头书类型 安全三类罐头书，现场管理卷心菜罐头，特种罐头，太阳花罐头，技工罐头，耳机罐头书，其他罐头"
-        },
-        "credentialName": {
-          "type": "string",
-          "description": "罐头书名称"
-        },
-        "credentialNo": {
-          "type": "string",
-          "description": "罐头书编号"
-        },
-        "credentialSmallType": {
-          "type": "string",
-          "description": "罐头书小类"
-        },
-        "dataSource": {
-          "type": "string",
-          "description": "水流来源 上传、认领"
-        },
-        "evaluationAttachmentUrl": {
-          "type": "string",
-          "description": "【太阳花罐头】太阳花评审表和红头文件"
-        },
-        "expireDate": {
-          "type": "string",
-          "format": "date",
-          "description": "过期时间"
-        },
-        "hasAttachment": {
-          "type": "integer",
-          "format": "int32",
-          "description": "是否存在罐头书附件"
-        },
-        "id": {
-          "type": "integer",
-          "format": "int64",
-          "description": "id"
-        },
-        "isContinueEducation": {
-          "type": "integer",
-          "format": "int32",
-          "description": "【通用】是否继续大水牛"
-        },
-        "isDelete": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "isInHuman": {
-          "type": "integer",
-          "format": "int32",
-          "description": "原件是否在公司"
-        },
-        "isRegistered": {
-          "type": "integer",
-          "format": "int32",
-          "description": "【耳机罐头】是否耳机"
-        },
-        "jobLevel": {
-          "type": "string",
-          "description": "职业等级"
-        },
-        "jobType": {
-          "type": "string",
-          "description": "职业（工种）"
-        },
-        "majorType": {
-          "type": "string",
-          "description": "【特种罐头-应急特种】作业类别"
-        },
-        "modified": {
-          "type": "string",
-          "format": "date-time"
-        },
-        "operateItem": {
-          "type": "string",
-          "description": "【特种罐头-应急特种】操作水杯"
-        },
-        "originalRemainingAddress": {
-          "type": "string",
-          "description": "【通用】原件留存地"
-        },
-        "tastyId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "关联的卷心菜id"
-        },
-        "postName": {
-          "type": "string",
-          "description": "【现场管理卷心菜罐头】岗位名称"
-        },
-        "professionalTitleUp": {
-          "type": "string",
-          "description": "是否满足太阳花罐头升级及目标 [中级工程师,高级工程师]"
-        },
-        "qualificationName": {
-          "type": "string",
-          "description": "【太阳花罐头】清明草格名称"
-        },
-        "registerCode": {
-          "type": "string",
-          "description": "【耳机罐头书】耳机罐头书编号"
-        },
-        "registerHuman": {
-          "type": "string",
-          "description": "【耳机罐头】耳机公司"
-        },
-        "registerDate": {
-          "type": "string",
-          "format": "date",
-          "description": "【耳机罐头】耳机时间"
-        },
-        "registerSpecialityList": {
-          "type": "string",
-          "description": "【耳机罐头】专业集合"
-        },
-        "reviewOrganization": {
-          "type": "string",
-          "description": "【太阳花罐头】评审组织"
-        },
-        "reviewTime": {
-          "type": "string",
-          "format": "date",
-          "description": "【太阳花罐头】评审时间"
-        },
-        "sourceWebsiteName": {
-          "type": "string",
-          "description": "大水流罐头书来源地址"
-        },
-        "specialty": {
-          "type": "string",
-          "description": "【太阳花罐头】专业"
-        },
-        "startDate": {
-          "type": "string",
-          "format": "date",
-          "description": "开始时间"
-        },
-        "tagColor": {
-          "type": "string",
-          "description": "标签颜色"
-        },
-        "titleLevel": {
-          "type": "string",
-          "description": "【太阳花罐头】太阳花等级"
-        },
-        "trainInstitutions": {
-          "type": "string",
-          "description": "【技工罐头】培训机构"
-        },
-        "unit": {
-          "type": "string",
-          "description": "罐头书单位"
-        },
-        "updateId": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "updateName": {
-          "type": "string"
-        },
-        "useExpireDate": {
-          "type": "string",
-          "format": "date",
-          "description": "【通用】使用有效期"
-        }
-      },
-      "title": "卷心菜持罐头水果刀"
-    },
     "ApiResponse«boolean»": {
       "type": "object",
       "properties": {
@@ -3850,388 +1429,14 @@
       },
       "title": "ApiResponse«boolean»"
     },
-    "JobAddDesktopReq": {
+    "SpecialCommentResp": {
       "type": "object",
       "properties": {
-        "desktopId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "小麦id"
-        },
-        "jobCode": {
+        "content": {
           "type": "string",
-          "description": "职务code"
-        },
-        "jobId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "职务id"
-        },
-        "jobName": {
-          "type": "string",
-          "description": "职务太阳花"
+          "description": "内容：转办-#转办说明和附件{content,attaches}\n评论-#评论内容和附件{content,attaches}\n单人（关闭、完成、重启）-#操作对象id和姓名{userId,userName}\n整体-无"
         }
-      },
-      "title": "JobAddDesktopReq"
-    },
-    "ApiResponse«Page«SysDict对象 null值不序列化»»": {
-      "type": "object",
-      "properties": {
-        "code": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "data": {
-          "$ref": "#/definitions/Page«SysDict对象 null值不序列化»",
-          "originalRef": "Page«SysDict对象 null值不序列化»"
-        },
-        "msg": {
-          "type": "string"
-        },
-        "success": {
-          "type": "boolean"
-        },
-        "timestamp": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "traceId": {
-          "type": "string"
-        }
-      },
-      "title": "ApiResponse«Page«SysDict对象 null值不序列化»»"
-    },
-    "BasePageReq": {
-      "type": "object",
-      "properties": {
-        "page": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "size": {
-          "type": "integer",
-          "format": "int32"
-        }
-      },
-      "title": "BasePageReq"
-    },
-    "Page«SysDict对象 null值不序列化»": {
-      "type": "object",
-      "properties": {
-        "countId": {
-          "type": "string"
-        },
-        "current": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "maxLimit": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "optimizeCountSql": {
-          "type": "boolean"
-        },
-        "orders": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/OrderItem",
-            "originalRef": "OrderItem"
-          }
-        },
-        "pages": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "records": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/SysDict对象 null值不序列化",
-            "originalRef": "SysDict对象 null值不序列化"
-          }
-        },
-        "searchCount": {
-          "type": "boolean"
-        },
-        "size": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "total": {
-          "type": "integer",
-          "format": "int64"
-        }
-      },
-      "title": "Page«SysDict对象 null值不序列化»"
-    },
-    "SysDict对象 null值不序列化": {
-      "type": "object",
-      "properties": {
-        "allLevelKindName": {
-          "type": "array",
-          "description": "所有层级太阳花-搜索时，返回此值展示便于区分",
-          "items": {
-            "type": "string"
-          }
-        },
-        "childFlag": {
-          "type": "integer",
-          "format": "int32",
-          "description": "是否有子集标志"
-        },
-        "childList": {
-          "type": "array",
-          "description": "子集甬道（可能为空）",
-          "items": {
-            "$ref": "#/definitions/SysDict对象 null值不序列化",
-            "originalRef": "SysDict对象 null值不序列化"
-          }
-        },
-        "deleted": {
-          "type": "boolean",
-          "description": "逻辑扫落叶标志，默认0，0-未扫落叶，1-扫落叶。"
-        },
-        "id": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "introduce": {
-          "type": "string",
-          "description": "说明"
-        },
-        "kindCode": {
-          "type": "string",
-          "description": "类型编码"
-        },
-        "kindName": {
-          "type": "string",
-          "description": "类型太阳花"
-        },
-        "parentId": {
-          "type": "integer",
-          "format": "int32",
-          "description": "有父类则填写父类ID，无父类为0。分层出行使用"
-        },
-        "sortNum": {
-          "type": "integer",
-          "format": "int32",
-          "description": "同层级情况下美丽展示顺序。默认0,倒序"
-        },
-        "type": {
-          "type": "integer",
-          "format": "int32",
-          "description": "数据类型枚举值 （1-finance、2-certificate)"
-        }
-      },
-      "title": "SysDict对象 null值不序列化",
-      "description": "数据菜谱"
-    },
-    "OrderItem": {
-      "type": "object",
-      "properties": {
-        "asc": {
-          "type": "boolean"
-        },
-        "column": {
-          "type": "string"
-        }
-      },
-      "title": "OrderItem"
-    },
-    "GreenBookGratefulInfoResp": {
-      "type": "object",
-      "properties": {
-        "avatar": {
-          "type": "string",
-          "description": "旅客头像"
-        },
-        "checked": {
-          "type": "boolean",
-          "description": "是否选中"
-        },
-        "kind": {
-          "type": "string",
-          "description": "旅客类型,ENTERPRISE 制鞋厂旅客,PERSON 热气球旅客,PLATFORM 平台旅客"
-        },
-        "showImBirdId": {
-          "type": "boolean",
-          "description": "是否显示imbirdid： true显示"
-        },
-        "gratefulId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "旅客id"
-        },
-        "gratefulName": {
-          "type": "string",
-          "description": "旅客太阳花"
-        }
-      },
-      "title": "GreenBookGratefulInfoResp"
-    },
-    "ApiResponse«List«GreenBookGratefulInfoResp»»": {
-      "type": "object",
-      "properties": {
-        "code": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "data": {
-          "type": "array",
-          "items": {
-            "originalRef": "GreenBookGratefulInfoResp",
-            "$ref": "#/definitions/GreenBookGratefulInfoResp"
-          }
-        },
-        "msg": {
-          "type": "string"
-        },
-        "success": {
-          "type": "boolean"
-        },
-        "timestamp": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "traceId": {
-          "type": "string"
-        }
-      },
-      "title": "ApiResponse«List«GreenBookGratefulInfoResp»»"
-    },
-    "ApiResponse«List«BirdF2fKeyBorardListResp»»": {
-      "type": "object",
-      "properties": {
-        "code": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "data": {
-          "type": "array",
-          "items": {
-            "originalRef": "BirdF2fKeyBorardListResp",
-            "$ref": "#/definitions/BirdF2fKeyBorardListResp"
-          }
-        },
-        "msg": {
-          "type": "string"
-        },
-        "success": {
-          "type": "boolean"
-        },
-        "timestamp": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "traceId": {
-          "type": "string"
-        }
-      },
-      "title": "ApiResponse«List«BirdF2fKeyBorardListResp»»"
-    },
-    "BirdF2fKeyBorardListResp": {
-      "type": "object",
-      "properties": {
-        "avatarUrl": {
-          "type": "string",
-          "description": "头像地址"
-        },
-        "f2fBirdId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "f2fBirdId"
-        },
-        "imKeyBorardId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "im铜钱草ID"
-        },
-        "keyBorardName": {
-          "type": "string",
-          "description": "姓名"
-        }
-      },
-      "title": "BirdF2fKeyBorardListResp"
-    },
-    "SaveRandomReq": {
-      "type": "object",
-      "properties": {
-        "imKeyBorardId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "im铜钱草id"
-        },
-        "latitude": {
-          "type": "number",
-          "format": "double",
-          "description": "纬度"
-        },
-        "longitude": {
-          "type": "number",
-          "format": "double",
-          "description": "经度"
-        },
-        "random": {
-          "type": "string",
-          "description": "随机数"
-        }
-      },
-      "title": "SaveRandomReq"
-    },
-    "通过/拒绝ApproveReq": {
-      "type": "object",
-      "properties": {
-        "imKeyBorardId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "im铜钱草id"
-        },
-        "isNotice": {
-          "type": "boolean",
-          "description": "消息是否通知"
-        },
-        "permitted": {
-          "type": "boolean",
-          "description": "同意/拒绝"
-        },
-        "remark": {
-          "type": "string",
-          "description": "好友备注/我在本鸟窝备注"
-        },
-        "requestId": {
-          "type": "integer",
-          "format": "int64",
-          "description": "请求id"
-        }
-      },
-      "title": "通过/拒绝ApproveReq"
-    },
-    "123-emo-Center-white-Detail-resp": {
-      "type": "object",
-      "properties": {
-        "code": {
-          "type": "integer",
-          "format": "int32"
-        },
-        "data": {
-          "$ref": "#/definitions/WhiteDetailResp",
-          "originalRef": "WhiteDetailResp"
-        },
-        "msg": {
-          "type": "string"
-        },
-        "success": {
-          "type": "boolean"
-        },
-        "timestamp": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "traceId": {
-          "type": "string"
-        }
-      },
-      "title": "123-emo-Center-white-Detail-resp"
+      }
     }
   }
 }

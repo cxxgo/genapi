@@ -1,0 +1,115 @@
+const request: any = () => {}
+import type { ApiResponseObject, HappyPlanAddCustomerReq, SpecialCommentResp } from './_interfaces.ts'
+
+/** 入参全部是 in path（多个路径参数） */
+export function sampleAllPathTenantIdUserIdGet(
+  data: { tenantId?: string; userId?: string },
+  config?: any
+): Promise<ApiResponseObject> {
+  const { tenantId, userId } = data
+  return request.get(`/api/sample/all-path/${tenantId}/${userId}`, undefined, config)
+}
+
+/** 入参为单个 in body 数组（isArray） */
+export function sampleBodyArrayPost(data: HappyPlanAddCustomerReq[], config?: any): Promise<ApiResponseObject> {
+  return request.post('/api/sample/body-array', data, config)
+}
+
+/** 入参 object 降级 any，出参为 File */
+export function sampleBodyObjectPost(data: any, config?: any): Promise<File> {
+  return request.post('/api/sample/body-object', data, config)
+}
+
+/** 有 contentType：multipart/form-data 表单入参 */
+export function sampleContentTypePost(
+  data: { file?: File; remark?: string },
+  config?: any
+): Promise<ApiResponseObject> {
+  return request.post('/api/sample/content-type', data, config)
+}
+
+/** 无入参 */
+export function sampleEmptyGet(config?: any): Promise<ApiResponseObject> {
+  return request.get('/api/sample/empty', undefined, config)
+}
+
+/** 入参为 formData 数组（File[] 与 string[]） */
+export function sampleFormDataArrayPost(
+  data: { files?: File[]; names?: string[] },
+  config?: any
+): Promise<ApiResponseObject> {
+  return request.post('/api/sample/form-data-array', data, config)
+}
+
+/** 入参既有 in path, 又有 in body（同时含 in query 与 in header） */
+export function sampleMixedPathBodyIdPost(
+  data: { id?: string; req?: HappyPlanAddCustomerReq; status?: string },
+  config?: any
+): Promise<ApiResponseObject> {
+  const { id, req, status } = data
+  return request.post(`/api/sample/mixed-path-body/${id}`, { req, status }, config)
+}
+
+/** 出参为基础类型数组，生成 Promise<string[]> */
+export function sampleOutputArrayPrimitiveGet(config?: any): Promise<string[]> {
+  return request.get('/api/sample/output-array-primitive', undefined, config)
+}
+
+/** 出参为基础类型 boolean */
+export function sampleOutputBooleanGet(config?: any): Promise<boolean> {
+  return request.get('/api/sample/output-boolean', undefined, config)
+}
+
+/** 响应无 schema 时出参降级为 any */
+export function sampleOutputEmptyGet(config?: any): Promise<any> {
+  return request.get('/api/sample/output-empty', undefined, config)
+}
+
+/** 出参为 integer/int64，按 type 映射为 number */
+export function sampleOutputInt64Get(config?: any): Promise<number> {
+  return request.get('/api/sample/output-int64', undefined, config)
+}
+
+/** 出参为基础类型 number */
+export function sampleOutputNumberGet(config?: any): Promise<number> {
+  return request.get('/api/sample/output-number', undefined, config)
+}
+
+/** 出参为基础类型 string */
+export function sampleOutputStringGet(config?: any): Promise<string> {
+  return request.get('/api/sample/output-string', undefined, config)
+}
+
+/** 入参覆盖 number、boolean、date-time、枚举与数组 */
+export function samplePrimitiveParamsGet(
+  data: {
+    createdAt?: string
+    enabled?: boolean
+    id?: string
+    ratio?: number
+    status?: 'CLOSED' | 'OPEN'
+    tags?: string[]
+  },
+  config?: any
+): Promise<ApiResponseObject> {
+  return request.get('/api/sample/primitive-params', data, config)
+}
+
+/** 入参既有 in query 又有 in body，且含数组与布尔 */
+export function sampleQueryBodyPost(
+  data: { enabled?: boolean; page?: number; req?: HappyPlanAddCustomerReq; tags?: string[] },
+  config?: any
+): Promise<ApiResponseObject> {
+  return request.post('/api/sample/query-body', data, config)
+}
+
+/** 内容：转办-#转办说明和附件{content,attaches} 评论-#评论内容和附件{content,attaches} 单人（关闭、完成、重启）-#操作对象id和姓名{userId,userName} 整体-无 */
+export function sampleSpecialCommentGet(
+  data: {
+    // 内容：转办-#转办说明和附件{content,attaches} 评论-#评论内容和附件{content,attaches} 单人（关闭、完成、重启）-#操作对象id和姓名{userId,userName} 整体-无
+    note?: string
+  },
+  config?: any
+): Promise<SpecialCommentResp> {
+  return request.get('/api/sample/special-comment', data, config)
+}

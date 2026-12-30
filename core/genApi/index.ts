@@ -4,7 +4,7 @@ import log from 'npmlog'
 import { STATION_CONCURRENCY } from '../constant'
 import { execAsync, groupApiByFileName, mapWithConcurrency } from '../utils'
 import { finishStatus, initStatus, updateStatus } from '../utils/status'
-import { writeApi } from './writeApi'
+import { defaultApiBody, writeApi } from './writeApi'
 import { writeInterface } from './writeInterface'
 
 const CWD = process.cwd()
@@ -30,7 +30,7 @@ async function genStation(data: IParsered): Promise<string[]> {
   const apiCount = (data.apis || []).length
 
   try {
-    const apiFiles = await writeApi(apiGroup, data.interfaces, { outputDir, apiBody: data.apiBody!, httpTpl: data.httpTpl || '' })
+    const apiFiles = await writeApi(apiGroup, data.interfaces, { outputDir, apiBody: data.apiBody || defaultApiBody, httpTpl: data.httpTpl || '' })
     const interfaceFiles = await writeInterface(data.interfaces, { outputDir })
     updateStatus(data.outputDir, 'success', `${apiCount} 个接口生成完成`, data.swaggerUrl)
     return [...apiFiles, ...interfaceFiles]

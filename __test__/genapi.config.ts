@@ -1,117 +1,83 @@
-import { defineConfig } from '../index'
+import { createApiBody, defineConfig, renderApiParams } from '../index'
+import type { IApiBodyParam, UserConfig } from '../index'
+
+/** 完全自定义 apiBody：用 paramGroups.header + originName 还原 HTTP 头名 */
+function customApiBody({ url, method, summary, name, outputInterface, outputType, paramGroups }: IApiBodyParam) {
+  const { urlLiteral } = renderApiParams(paramGroups, url)
+  const destructure = [...paramGroups.path, ...paramGroups.header].map(p => p.name)
+  const headerConfig = paramGroups.header.length
+    ? `{ ...config, headers: { ${paramGroups.header.map(p => `'${p.originName}': ${p.name}`).join(', ')}, ...config?.headers } }`
+    : 'config'
+  const returnType = `${outputInterface || 'any'}${outputType === 'array' ? '[]' : ''}`
+  return `
+    ${summary ? `/** ${summary} */` : ''}
+    export function ${name}(data: any, config?: any): Promise<${returnType}> {
+      ${destructure.length ? `const { ${destructure.join(', ')} } = data` : ''}
+      return myRequest.${method}(${urlLiteral}, data, ${headerConfig})
+    }`
+}
+
+/** 每种配置组合都会分别用 swagger2 与 openapi3 生成一份对照输出 */
+const combos: { dirName: string, apiBody?: UserConfig['apiBody'], httpTpl?: string, fileName?: string }[] = [
+  // 1. 默认 apiBody：client=request, withConfig=true, withContentTypeHeader=false（保留默认 fileName）
+  { dirName: 'default' },
+  // 2. withConfig=true + withContentTypeHeader=true
+  { dirName: 'with-content-type', fileName: 'index', apiBody: createApiBody({ withContentTypeHeader: true }) },
+  // 3. withConfig=false + withContentTypeHeader=false
+  { dirName: 'no-config', fileName: 'index', apiBody: createApiBody({ withConfig: false }) },
+  // 4. withConfig=false + withContentTypeHeader=true + 自定义 client
+  {
+    dirName: 'no-config-with-content-type',
+    fileName: 'index',
+    httpTpl: 'const myRequest:any=()=>{}',
+    apiBody: createApiBody({ client: 'myRequest', withConfig: false, withContentTypeHeader: true }),
+  },
+  // 5. 仅自定义 client，默认 withConfig=true
+  {
+    dirName: 'custom-client',
+    fileName: 'index',
+    httpTpl: 'const myRequest:any=()=>{}',
+    apiBody: createApiBody({ client: 'myRequest' }),
+  },
+  // 6. 完全自定义 apiBody：header / originName / paramGroups
+  {
+    dirName: 'custom-api-body',
+    fileName: 'index',
+    httpTpl: 'const myRequest:any=()=>{}',
+    apiBody: customApiBody,
+  },
+]
+
+const docs = {
+  swagger2: './__test__/json/swagger2.json',
+  openapi3: './__test__/json/openapi3.json',
+}
 
 export default defineConfig(({ version }) => {
   return {
     httpTpl: 'const request:any=()=>{}',
-    apiList: [
-      // 默认测试
-      {
-        swaggerUrl: './__test__/json/swagger2.json',
-        outputDir: './__test__/output/swagger2',
+    apiList: combos.flatMap(combo => (Object.keys(docs) as Array<keyof typeof docs>).map((docKey) => {
+      const station: UserConfig['apiList'][number] = {
+        swaggerUrl: docs[docKey],
+        outputDir: `./__test__/output/${combo.dirName}/${docKey}`,
         gen: true,
-      },
-      {
-        swaggerUrl: './__test__/json/openapi3.json',
-        outputDir: './__test__/output/openapi3',
-        gen: true,
-      },
-      // 自定义测试
-      {
-        swaggerUrl: './__test__/json/swagger2.json',
-        outputDir: './__test__/output/swagger2-custom',
-        httpTpl: 'const myRequest=()=>{}',       
-        // exclude: [/credential-standard/],
-        gen: true,
-        fileName: () => {
-          return 'swagger2CustomApi'
-        },
-        // 添加前缀
-        pathRewrite: ({ url }) => {
-          return `/prefix${url}`
-        },
-        // 自定义接口名称生成规则
-        apiName: ({ url, method, defaultApiName }) => {
-          return defaultApiName.replace('thkApi', '').replace(/^\S/, s => s.toLowerCase())
-        },
-        typeMap: {
-          int64: 'number',
-          'date-time': 'Date',
-        },
-        apiBody: ({ url, method, summary, name, parameters, pstr3 }) => {
-          const quotationMark = pstr3 ? '`' : '\''
-          const data = parameters.length ? 'data' : ''
-          return `
-        /** ${summary || '后端没写注释'} */
-        export function ${name}  (${data}){
-          ${pstr3 || ''}
-          return myRequest.${method}(${quotationMark}${url}${quotationMark}, ${data})
-        }`
-        },
-      },
-      {
-        swaggerUrl: './__test__/json/openapi3.json',
-        outputDir: './__test__/output/openapi3-custom',
-        httpTpl: 'const myRequest=()=>{}',
-        exclude: [/^\/api\/test\//],
-        gen: true,
-        fileName: () => {
-          return 'openapi3CustomApi'
-        },
-        // 添加前缀
-        pathRewrite: ({ url }) => {
-          return `/prefix${url}`
-        },
-        // 自定义接口名称生成规则
-        apiName: ({ url, method, defaultApiName }) => {
-          return defaultApiName.replace(/^\S/, s => s.toLowerCase())
-        },
-        typeMap: {
-          int64: 'number',
-          'date-time': 'Date',
-        },
-        apiBody: ({ url, method, summary, name, parameters, pstr3 }) => {
-          const quotationMark = pstr3 ? '`' : '\''
-          const data = parameters.length ? 'data' : ''
-          return `
-        /** ${summary || '后端没写注释'} */
-        export function ${name}  (${data}){
-          ${pstr3 || ''}
-          return myRequest.${method}(${quotationMark}${url}${quotationMark}, ${data})
-        }`
-        },
-      },
-    ],
-    apiBody: ({ url, method, summary, name, parameters, outputInterface, outputType, pstr1, pstr2, pstr3 ,requestContentType}) => {
-      const quotationMark = pstr3 ? '`' : '\''
-      const output = outputType === 'array' ? `${outputInterface}[]` : outputInterface
-      const header = requestContentType === 'multipart/form-data' ? `,{headers:{ 'Content-Type': '${requestContentType}' }}`:''
-      return `
-        /** ${summary || '无注释'} */
-        export function ${name}  (${pstr1}) :Promise<${output}>{
-          ${pstr3 || ''}
-          return request.${method}(${quotationMark}${url}${quotationMark}, ${pstr2}${header})
-        }`
-    },
-    // 是否生成 mock 数据
-    // mock: false,
+        ...(combo.httpTpl ? { httpTpl: combo.httpTpl } : {}),
+        ...(combo.fileName ? { fileName: combo.fileName } : {}),
+        ...(combo.apiBody ? { apiBody: combo.apiBody } : {}),
+      }
+      return station
+    })),
     mock: {
       port: 8088,
-      // rewrite: (path) => `/event-center${path}`,
       /** 自定义 mock 生成规则 */
       fieldRules: {
-      // 完全匹配，值为数字
         'code': 200,
-        // 完全匹配，值为字符串
         'size': '20',
-        // 完全匹配，值为mock字符串
         'created': '@datetime',
-        // 完全匹配，值为函数
         'total': () => {
-          return +this.size * 10 || 100
+          return +(this as any)?.size * 10 || 100
         },
-        // 正则匹配，值为mock字符串
         '/url/': '@url',
-        // 正则匹配，值为正则, 若不期望生成空字符串，去除末尾的竖线即可
         '/ApplyType|applyType/': /FORWARD|REPLY|/,
       },
     },

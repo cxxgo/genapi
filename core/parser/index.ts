@@ -1,6 +1,7 @@
 import type { IApiModel, IApiStation, IInterface, IParsered, UserConfig } from '../types'
 import log from 'npmlog'
 import { STATION_CONCURRENCY } from '../constant'
+import { defaultApiBody } from '../genApi/writeApi'
 import { handleWeirdName, mapWithConcurrency, registerBasicTypes, typeIsInterface } from '../utils/index'
 import { initStatus, updateStatus } from '../utils/status'
 import { handleApiModel } from './handleApiModel'
@@ -28,7 +29,7 @@ export async function parser(apiConfig: UserConfig, options?: {
       return {
         ...item,
         httpTpl: item.httpTpl ?? apiConfig.httpTpl ?? '',
-        apiBody: item.apiBody || apiConfig.apiBody,
+        apiBody: item.apiBody || apiConfig.apiBody || defaultApiBody,
         fileName: item.fileName || apiConfig.fileName,
         apiName: item.apiName || apiConfig.apiName,
         pathRewrite: item.pathRewrite || apiConfig.pathRewrite,
@@ -119,9 +120,6 @@ function loopInterface(data: { type: string, interfaceMap: Map<string, IInterfac
 /** 校验 apiConfig  */
 function validateApiConfig(apiConfig: UserConfig) {
   const apiList = apiConfig.apiList.filter(item => item.gen !== false)
-  if (!apiConfig.apiBody && apiList.some(item => !item.apiBody)) {
-    throw new Error('请配置 apiBody , 必须是一个函数')
-  }
   if (apiList.some(item => !item.outputDir)) {
     throw new Error('请配置输出路径 outputDir')
   }

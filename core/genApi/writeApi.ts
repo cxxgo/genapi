@@ -1,7 +1,17 @@
-import type { IApiGroup, IInterface, IParams, IParsered } from '../types'
+import type {
+  ApiParamMode,
+  IApiBodyParam,
+  IApiGroup,
+  IApiParamGroups,
+  ICreateApiBodyOptions,
+  IInterface,
+  IParams,
+  IParsered,
+  IRenderedApiParams,
+} from '../types'
 
 import path from 'node:path'
-import { handleDescription, handleEnum, isExistInterface, sortByName, typeIsInterface, writeAndPrettify } from '../utils'
+import { handleDescription, handleEnum, isExistInterface, sortByName, typeIsInterface, upperCaseFirstLetter, writeAndPrettify } from '../utils'
 
 /** api 写入 */
 export async function writeApi(
@@ -35,19 +45,17 @@ export async function writeApi(
           && fileUsedInterface.push(item.type),
       )
 
-      const { p1, p2, p3 } = getParamStr(parameters)
+      const paramGroups = buildParamGroups(parameters)
       const apiBodyStr = apiBody({
         name,
         url,
         originUrl,
         method,
         summary,
-        parameters,
+        parameters: sortByName([...(parameters || [])], 'name'),
         outputInterface: isInvalidInterface || !outputInterface ? 'any' : outputInterface, // 出参不存在，处理成any
         outputType,
-        pstr1: p1,
-        pstr2: p2,
-        pstr3: p3,
+        paramGroups,
         requestContentType,
       })
       apiStr += `${apiBodyStr}\n`
@@ -71,78 +79,143 @@ export async function writeApi(
   return files
 }
 
-/**
- * 处理入参
- * @param {*} parameters 数据格式如下
- * [{
- *  name: 'name',
- *  in: 'query',
- *  isArray: false,  // 是否是数组
- *  type: 'string',
- *  description: 'name',
- * }]
- */
-function getParamStr(parameters: IParams[]) {
-  // 过滤掉 in header 的参数
-  const avaliableParam = sortByName((parameters || []).filter(item => item.in !== 'header'), 'name')
-  // 无参数
-  if (!avaliableParam.length) {
-    return { p1: '', p2: '' }
+/** 按参数位置分组并判定拼装模式（各组按 name 排序，header / cookie 不参与默认签名） */
+export function buildParamGroups(parameters: IParams[]): IApiParamGroups {
+  const sorted = dedupeParamNames(sortByName([...(parameters || [])], 'name'))
+  const header = sorted.filter(p => p.in === 'header')
+  const cookie = sorted.filter(p => p.in === 'cookie')
+  const all = sorted.filter(p => p.in !== 'header' && p.in !== 'cookie')
+  const path = all.filter(p => p.in === 'path')
+  const query = all.filter(p => p.in === 'query')
+  const body = all.filter(p => p.in === 'body')
+  const formData = all.filter(p => p.in === 'formData')
+
+  let mode: ApiParamMode
+  if (!all.length) {
+    mode = 'empty'
+  }
+  else if (all.length === 1 && all[0].in === 'body') {
+    mode = 'single-body'
+  }
+  else if (all.every(p => p.in === 'path')) {
+    mode = 'all-path'
+  }
+  else if (all.every(p => p.in === 'query' || p.in === 'body' || p.in === 'formData')) {
+    mode = 'query-body'
+  }
+  else if (path.length && all.filter(p => p.in !== 'path').every(p => p.in === 'query' || p.in === 'body' || p.in === 'formData')) {
+    mode = 'mixed'
+  }
+  else {
+    mode = 'raw'
   }
 
-  let p1 = ''
-  let p2 = ''
-  let p3 = ''
-  // 只有一个参数，且 in body
-  if (avaliableParam.length === 1 && avaliableParam[0].in === 'body') {
-    const onlyParam = avaliableParam[0]
-    p1 = `data:${onlyParam.type}${onlyParam.isArray ? '[]' : ''}`
-    p2 = 'data'
-    p3 = ''
-  }
-  // 所有的参数都 in path
-  else if (avaliableParam.every(p => p.in === 'path')) {
-    const p1Str = getP1Str(avaliableParam)
-    p1 = `data:{${p1Str}}`
-    p2 = ''
-    p3 = `const {${avaliableParam.map(p => p.name).join(',')}} =data`
-  }
-  // 所有的参数都 in query 或 in body
-  else if (avaliableParam.every(p => p.in === 'query' || p.in === 'body')) {
-    const p1Str = getP1Str(avaliableParam)
-    p1 = `data:{${p1Str}}`
-    p2 = 'data'
-    p3 = ''
-  }
-  // 存在 in path 的参数，且其它都 in query、body 或 formData
-  else if (
-    avaliableParam.some(p => p.in === 'path')
-    && avaliableParam.filter(p => p.in !== 'path').every(p => p.in === 'query' || p.in === 'body' || p.in === 'formData')
-  ) {
-    const notInPathParam = avaliableParam.filter(p => p.in !== 'path')
-    const p1Str = getP1Str(avaliableParam)
-    p1 = `data:{${p1Str}}`
-    // 除去 in path 的参数外，只有一个 in body 的参数, 且这个参数是个 interface
-    if (notInPathParam.length === 1 && notInPathParam[0].in === 'body' && typeIsInterface(notInPathParam[0].type)) {
-      p2 = notInPathParam[0].name
+  return { mode, all, header, cookie, path, query, body, formData }
+}
+
+/** 同名参数跨位置出现时，path 保留原名（URL 模板依赖它），其余位置追加位置后缀避免重复声明 */
+function dedupeParamNames(sorted: IParams[]): IParams[] {
+  const used = new Set<string>()
+  const pathParams = sorted.filter(p => p.in === 'path')
+  const otherParams = sorted.filter(p => p.in !== 'path')
+  return sortByName([...pathParams, ...otherParams].map((param) => {
+    if (!used.has(param.name)) {
+      used.add(param.name)
+      return param
     }
-    else {
-      p2 = ` {${notInPathParam.map(p => p.name).join(',')}} `
+    const suffix = upperCaseFirstLetter(param.in || 'param')
+    let name = `${param.name}${suffix}`
+    let index = 2
+    while (used.has(name))
+      name = `${param.name}${suffix}${index++}`
+    used.add(name)
+    return { ...param, name }
+  }), 'name')
+}
+
+/** 将结构化参数分组渲染为默认 apiBody 所需的代码片段 */
+export function renderApiParams(paramGroups: IApiParamGroups, url: string): IRenderedApiParams {
+  const { mode, all } = paramGroups
+  const p1Str = getP1Str(all)
+  let signature = ''
+  let requestData = ''
+  let pathVars = ''
+
+  switch (mode) {
+    case 'single-body': {
+      const onlyBody = all[0]
+      signature = `data:${onlyBody.type}${onlyBody.isArray ? '[]' : ''}`
+      requestData = 'data'
+      break
     }
-    p3 = `const {${avaliableParam.map(p => p.name).join(',')}} =data`
+    case 'all-path': {
+      signature = `data:{${p1Str}}`
+      pathVars = `const {${all.map(p => p.name).join(',')}} =data`
+      break
+    }
+    case 'query-body': {
+      signature = `data:{${p1Str}}`
+      requestData = 'data'
+      break
+    }
+    case 'mixed': {
+      const notInPath = all.filter(p => p.in !== 'path')
+      signature = `data:{${p1Str}}`
+      // 除去 in path 的参数外，只有一个 in body 的参数且是 interface 时，直接传该对象
+      if (notInPath.length === 1 && notInPath[0].in === 'body' && typeIsInterface(notInPath[0].type)) {
+        requestData = notInPath[0].name
+      }
+      else {
+        requestData = ` {${notInPath.map(p => p.name === p.originName ? p.name : `${JSON.stringify(p.originName)}:${p.name}`).join(',')}} `
+      }
+      pathVars = `const {${all.map(p => p.name).join(',')}} =data`
+      break
+    }
+    case 'raw': {
+      signature = 'data?:any'
+      requestData = 'data'
+      break
+    }
+    default:
+      break
   }
-  // 其他奇怪的或未知的情况
-  else {
-    p1 = 'data?:any'
-    p2 = 'data'
-    p3 = ''
-  }
-  return {
-    p1,
-    p2,
-    p3,
+
+  const urlLiteral = url.includes('${')
+    ? `\`${url.replace(/`/g, '\\`')}\``
+    : `'${url.replace(/'/g, '\\\'')}'`
+
+  return { signature, requestData, pathVars, urlLiteral }
+}
+
+/** 创建 apiBody 生成函数 */
+export function createApiBody(options: ICreateApiBodyOptions = {}) {
+  const { client = 'request', withConfig = true, withContentTypeHeader = false } = options
+  return (data: IApiBodyParam) => {
+    const { url, method, summary, name, outputInterface, outputType, paramGroups, requestContentType } = data
+    const { signature, requestData, pathVars, urlLiteral } = renderApiParams(paramGroups, url)
+    const returnType = `${outputInterface || 'any'}${outputType === 'array' ? '[]' : ''}`
+
+    const params = [signature, withConfig ? 'config?: any' : ''].filter(Boolean).join(', ')
+    const hasContentTypeHeader = withContentTypeHeader && requestContentType === 'multipart/form-data'
+    const configArg = hasContentTypeHeader
+      ? (withConfig
+          ? `{ ...config, headers: { 'Content-Type': '${requestContentType}', ...config?.headers } }`
+          : `{ headers: { 'Content-Type': '${requestContentType}' } }`)
+      : (withConfig ? 'config' : '')
+    const dataArg = requestData || (configArg ? 'undefined' : '')
+    const callArgs = [urlLiteral, dataArg, configArg].filter(Boolean).join(', ')
+
+    return `
+      /** ${summary || '无注释'} */
+      export function ${name}(${params}): Promise<${returnType}> {
+        ${pathVars}
+        return ${client}.${method}(${callArgs})
+      }`
   }
 }
+
+/** 默认 apiBody 实现（使用 request 作为请求客户端） */
+export const defaultApiBody = createApiBody()
 
 function getP1Str(avaliableParam: IParams[]) {
   return avaliableParam.reduce((pre, cur) => {

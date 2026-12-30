@@ -25,16 +25,7 @@ function getCommonTpl(needComment = false) {
           outputDir: '/src/api', ${needComment ? '// 输出到哪个目录中' : ''}
         },
       ],
-      httpTpl: "import request from './request/index'", ${needComment ? '// 文件头部引入内容' : ''}
-      apiBody: ({ url, method, summary, name, outputInterface, pstr1, pstr2, pstr3 }) => {
-        const quotation = pstr3 ? '\`' : "'"; // 引号类型
-        return \`
-        /** \${summary || '无注释'} */
-        export function \${name}  (\${pstr1}) :Promise<\${outputInterface || undefined}>{
-          \${pstr3 ? pstr3 : ''}
-          return Http.\${method}(\${quotation}\${url}\${quotation}, \${pstr2})
-        }\`
-      },
+      httpTpl: "import request from '@/utils/request'", ${needComment ? '// 文件头部引入内容；默认 apiBody 使用 request.<method>(url, data, config) 生成接口，如需自定义可配置 apiBody 或使用 createApiBody' : ''}
       mock:{
         fieldRules:{
           code: 200,

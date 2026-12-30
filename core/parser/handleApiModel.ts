@@ -56,9 +56,12 @@ export function handleApiModel(
         // 如果出参是数组
         if (resScheme?.type === 'array') {
           outputType = 'array'
-          const itemRef = getSchemaRefName(resScheme.items)
+          const itemsObj = resScheme.items || {}
+          const itemRef = getSchemaRefName(itemsObj)
           if (itemRef)
             outputInterface = itemRef
+          else if (itemsObj.format || itemsObj.type)
+            outputInterface = simpleTypeMap(itemsObj.format || itemsObj.type, typeMap)
         }
         // 如果存在出参模型
         else {
@@ -195,6 +198,7 @@ function getParameters(parameters: any[], allInterfaces: IInterface[], customerT
         : (schema.enum && Array.isArray(schema.enum) ? schema.enum : undefined)
       return {
         name: handleWeirdName(item.name),
+        originName: item.name,
         description: item.description || schema.description || '', // 注释
         in: item.in, // 可能值： body ,header, query, path, formData...
         isArray,

@@ -52,7 +52,7 @@ genapi mock-server
 | 配置项      | 是否必传 | 类型                   | 默认值 | 说明                                                                       |
 | ----------- | -------- | ---------------------- | ------ | -------------------------------------------------------------------------- |
 | apiList     | Y        | Array                  | /      | 接口文档站点列表                                                           |
-| apiBody     | Y        | Function               | /      | 自定义 api 结构，顶层或站点级至少配置一处                                  |
+| apiBody     | N        | Function               | defaultApiBody | 自定义 api 结构，不配置时使用内置默认实现                          |
 | httpTpl     | N        | String                 | /      | 文件头部引入内容（通常用于引入封装的请求方法）                             |
 | pathRewrite | N        | Function               | /      | 接口路径重写                                                               |
 | apiName     | N        | Function               | /      | 自定义接口名称生成规则                                                     |
@@ -87,39 +87,68 @@ genapi mock-server
 
 #### `apiBody` 自定义 api 结构
 
-`httpTpl` 中引入的请求方法名（`request`）需要与 `apiBody` 中调用的方法名保持一致。
+`apiBody` 可省略，默认使用内置实现 `defaultApiBody`，按 `request.<method>(url, data, config)` 生成接口（带第三参 `config?: any`）；`httpTpl` 中引入的请求方法名需与之一致。
 
-配置示例：
+常用定制直接用 `createApiBody`，无需手写模板：
 
 ```ts
+import { createApiBody } from '@cxxgo/genapi'
+
 {
-  apiBody: ({ url, originUrl, method, summary, name, outputInterface, pstr1, pstr2, pstr3 }) => {
-    const quotation = pstr3 ? '`' : "'" // 引号类型
+  apiBody: createApiBody({ client: 'myRequest', withConfig: true, withContentTypeHeader: true }),
+}
+```
+
+| 选项 | 类型 | 默认值 | 说明 |
+| ---- | ---- | ------ | ---- |
+| client | string | `request` | 请求方法所在对象名 |
+| withConfig | boolean | `true` | 是否生成第三参 `config?: any` 并透传 |
+| withContentTypeHeader | boolean | `false` | `multipart/form-data` 时是否追加 `Content-Type` 请求头，且用户传入的 `config.headers` 优先生效 |
+
+需要完全自定义函数签名时，基于结构化的 `paramGroups` 与 `renderApiParams` 拼接：
+
+```ts
+import { renderApiParams } from '@cxxgo/genapi'
+
+{
+  apiBody: ({ url, method, summary, name, outputInterface, outputType, paramGroups }) => {
+    const { signature, requestData, pathVars, urlLiteral } = renderApiParams(paramGroups, url)
+    const returnType = `${outputInterface || 'any'}${outputType === 'array' ? '[]' : ''}`
     return `
       /** ${summary || '无注释'} */
-      export function ${name}(${pstr1}): Promise<${outputInterface}> {
-        ${pstr3 || ''}
-        return request.${method}(${quotation}${url}${quotation}, ${pstr2})
+      export function ${name}(${signature ? `${signature}, ` : ''}config?: any): Promise<${returnType}> {
+        ${pathVars}
+        return request.${method}(${urlLiteral}, ${requestData || 'undefined'}, config)
       }`
   },
 }
 ```
 
-回调参数：
+`paramGroups` 由工具按参数所在位置分组并判定拼装模式（各组均按 `name` 排序）：
 
-| 参数             | 说明                                                                 |
-| ---------------- | -------------------------------------------------------------------- |
-| url              | 接口路径（`pathRewrite` 处理后的路径）                               |
-| originUrl        | 接口原始路径（接口文档上的路径）                                     |
-| method           | 请求方法（小写，如 `get`、`post`）                                   |
-| summary          | 服务端写的接口注释，可能为空字符串                                   |
-| name             | 接口名称（`apiName` 规则生成的结果，默认带 method 后缀）             |
-| outputInterface  | 接口出参类型，无对应模型时为 `any`                                   |
-| outputType       | 出参类型：`object` 或 `array`                                        |
-| parameters       | 接口所有入参                                                         |
-| pstr1            | 由 `parameters` 处理得到的函数形参，如 `data: { id?: string }`，可能为空 |
-| pstr2            | 由 `parameters` 处理得到的请求参数，如 `data`，可能为空              |
-| pstr3            | 路径中存在参数时有值，如 `const { id } = data`                       |
+| 字段 | 类型 | 说明 |
+| ---- | ---- | ---- |
+| mode | `'empty' \| 'single-body' \| 'all-path' \| 'query-body' \| 'mixed' \| 'raw'` | 参数拼装模式：无参数 / 单个 body / 全 path / 全 query·body·formData / path 与其它混合 / 其它兜底 |
+| all | `IParams[]` | 参与默认签名渲染的全部参数（已过滤 `header` / `cookie`） |
+| header / cookie / path / query / body / formData | `IParams[]` | 按位置分组的参数列表；`header` 与 `cookie` 不参与默认签名，可在自定义 `apiBody` 中取用 |
+
+`IParams` 的 `name` 经 `handleWeirdName` 规范化为合法 TS 标识符，`originName` 保留文档原始参数名（如 HTTP 头名 `X-Token`）；`in` 支持 `header`、`body`、`query`、`path`、`formData`、`cookie`。当同名参数以不同 `in` 同时出现（如 `/users/{id}?id=xxx`）时，`path` 参数保留原名以匹配 URL 模板，其余同名参数自动追加位置后缀（如 `idQuery`）避免重复声明，请求数据中仍用 `originName` 还原原始键名。
+
+`renderApiParams(paramGroups, url)` 返回渲染好的代码片段：`signature`（函数形参）、`requestData`（请求数据参数）、`pathVars`（路径参数解构语句）、`urlLiteral`（已按是否含 `${}` 选好引号的 url 字面量）。
+
+回调参数（类型为 `IApiBodyParam`）：
+
+| 参数               | 说明                                                                 |
+| ------------------ | -------------------------------------------------------------------- |
+| url                | 接口路径（`pathRewrite` 处理后的路径）                               |
+| originUrl          | 接口原始路径（接口文档上的路径）                                     |
+| method             | 请求方法（小写，如 `get`、`post`）                                   |
+| summary            | 服务端写的接口注释，可能为空字符串                                   |
+| name               | 接口名称（`apiName` 规则生成的结果，默认带 method 后缀）             |
+| outputInterface    | 接口出参的元素类型（数组出参时为 `items` 类型），无对应模型时为 `any` |
+| outputType         | 出参类型：`object` 或 `array`；为 `array` 时返回类型追加 `[]`        |
+| parameters         | 接口所有入参（含 `header` / `cookie`，按 `name` 排序）               |
+| paramGroups        | 结构化参数分组与拼装模式，见上文                                     |
 | requestContentType | 请求头 `Content-Type`，如 `application/json`、`multipart/form-data` |
 
 #### `pathRewrite` 接口路径重写
@@ -235,16 +264,7 @@ const config: UserConfig = {
       outputDir: '/src/api', // 生成结果的输出路径，相对项目根目录
     },
   ],
-  httpTpl: "import request from '@/utils/request'", // 文件头部引入的内容
-  apiBody: ({ url, method, summary, name, outputInterface, pstr1, pstr2, pstr3 }) => {
-    const quotation = pstr3 ? '`' : "'"
-    return `
-      /** ${summary || '无注释'} */
-      export function ${name}(${pstr1}): Promise<${outputInterface}> {
-        ${pstr3 || ''}
-        return request.${method}(${quotation}${url}${quotation}, ${pstr2})
-      }`
-  },
+  httpTpl: "import request from '@/utils/request'", // 文件头部引入的内容；apiBody 省略时默认使用 request.<method>(url, data, config)
 }
 
 export default config
@@ -275,14 +295,14 @@ import request from '@/utils/request'
 import type { ExampleModel1, ExampleModel2 } from './_interfaces.ts'
 
 /** 获取用户信息 */
-export function userInfoIdGet(data: { id?: string }): Promise<ExampleModel1> {
+export function userInfoIdGet(data: { id?: string }, config?: any): Promise<ExampleModel1> {
   const { id } = data
-  return request.get(`/api/user/info/${id}`)
+  return request.get(`/api/user/info/${id}`, undefined, config)
 }
 
 /** 用户修改密码 */
-export function userChangePswdPost(data: ExampleModel2): Promise<any> {
-  return request.post('/api/user/changePswd', data)
+export function userChangePswdPost(data: ExampleModel2, config?: any): Promise<any> {
+  return request.post('/api/user/changePswd', data, config)
 }
 ```
 
@@ -293,8 +313,8 @@ import request from '@/utils/request'
 import type { ExampleModel4 } from './_interfaces.ts'
 
 /** 获取部门列表 */
-export function deptListGet(): Promise<ExampleModel4> {
-  return request.get('/api/dept/list')
+export function deptListGet(config?: any): Promise<ExampleModel4> {
+  return request.get('/api/dept/list', undefined, config)
 }
 ```
 
@@ -327,15 +347,7 @@ const config: UserConfig = {
     },
   ],
   httpTpl: "import request from '@/utils/request'",
-  apiBody: ({ url, method, summary, name, outputInterface, pstr1, pstr2, pstr3 }) => {
-    const quotation = pstr3 ? '`' : "'"
-    return `
-      /** ${summary || '无注释'} */
-      export function ${name}(${pstr1}): Promise<${outputInterface}> {
-        ${pstr3 || ''}
-        return request.${method}(${quotation}${url}${quotation}, ${pstr2})
-      }`
-  },
+  // apiBody: createApiBody({ client: 'myRequest', withContentTypeHeader: true }), // 需要换客户端名或开启 contentType 头时使用
   formatter: ({ filePaths }) => `eslint --fix ${filePaths.map(filePath => `"${filePath}"`).join(' ')}`,
   mock: {
     port: 8090, // mock 服务端口号，默认 8090

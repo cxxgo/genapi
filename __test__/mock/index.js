@@ -4,248 +4,589 @@ Mock.setup({
   timeout: '200-500',
 })
 
-import * as __test__outputswagger2emoCenter from './__test__outputswagger2/emoCenter.js'
-import * as __test__outputswagger2happyPlan from './__test__outputswagger2/happyPlan.js'
-import * as __test__outputswagger2mobile from './__test__outputswagger2/mobile.js'
-import * as __test__outputswagger2emo from './__test__outputswagger2/emo.js'
-import * as __test__outputswagger2import from './__test__outputswagger2/import.js'
-import * as __test__outputswagger2hiall from './__test__outputswagger2/hiall.js'
-import * as __test__outputswagger2desktopAddRecord from './__test__outputswagger2/desktopAddRecord.js'
-import * as __test__outputswagger2file from './__test__outputswagger2/file.js'
-import * as __test__outputswagger2keyBorard from './__test__outputswagger2/keyBorard.js'
-import * as __test__outputswagger2thk from './__test__outputswagger2/thk.js'
-import * as __test__outputswagger2empower from './__test__outputswagger2/empower.js'
-import * as __test__outputswagger2job from './__test__outputswagger2/job.js'
-import * as __test__outputswagger2sysDict from './__test__outputswagger2/sysDict.js'
-import * as __test__outputswagger2greenBook from './__test__outputswagger2/greenBook.js'
-import * as __test__outputswagger2birdf2f from './__test__outputswagger2/birdf2f.js'
-import * as __test__outputswagger2request from './__test__outputswagger2/request.js'
-import * as __test__outputswagger2token from './__test__outputswagger2/token.js'
-import * as __test__outputopenapi3user from './__test__outputopenapi3/user.js'
-import * as __test__outputopenapi3todo from './__test__outputopenapi3/todo.js'
-import * as __test__outputopenapi3test from './__test__outputopenapi3/test.js'
-import * as __test__outputopenapi3sms from './__test__outputopenapi3/sms.js'
-import * as __test__outputopenapi3businessSubscribe from './__test__outputopenapi3/businessSubscribe.js'
-import * as __test__outputopenapi3sso from './__test__outputopenapi3/sso.js'
-import * as __test__outputswagger2customswagger2CustomApi from './__test__outputswagger2custom/swagger2CustomApi.js'
-import * as __test__outputopenapi3customopenapi3CustomApi from './__test__outputopenapi3custom/openapi3CustomApi.js'
+import * as __test__outputdefaultswagger2sample from './__test__outputdefaultswagger2/sample.js'
+import * as __test__outputdefaultswagger2happyPlan from './__test__outputdefaultswagger2/happyPlan.js'
+import * as __test__outputdefaultswagger2mobile from './__test__outputdefaultswagger2/mobile.js'
+import * as __test__outputdefaultswagger2emoCenter from './__test__outputdefaultswagger2/emoCenter.js'
+import * as __test__outputdefaultswagger2import from './__test__outputdefaultswagger2/import.js'
+import * as __test__outputdefaultopenapi3sample from './__test__outputdefaultopenapi3/sample.js'
+import * as __test__outputdefaultopenapi3test from './__test__outputdefaultopenapi3/test.js'
+import * as __test__outputdefaultopenapi3user from './__test__outputdefaultopenapi3/user.js'
+import * as __test__outputdefaultopenapi3sms from './__test__outputdefaultopenapi3/sms.js'
+import * as __test__outputdefaultopenapi3todo from './__test__outputdefaultopenapi3/todo.js'
+import * as __test__outputwithcontenttypeswagger2index from './__test__outputwithcontenttypeswagger2/index.js'
+import * as __test__outputwithcontenttypeopenapi3index from './__test__outputwithcontenttypeopenapi3/index.js'
+import * as __test__outputnoconfigswagger2index from './__test__outputnoconfigswagger2/index.js'
+import * as __test__outputnoconfigopenapi3index from './__test__outputnoconfigopenapi3/index.js'
+import * as __test__outputnoconfigwithcontenttypeswagger2index from './__test__outputnoconfigwithcontenttypeswagger2/index.js'
+import * as __test__outputnoconfigwithcontenttypeopenapi3index from './__test__outputnoconfigwithcontenttypeopenapi3/index.js'
+import * as __test__outputcustomclientswagger2index from './__test__outputcustomclientswagger2/index.js'
+import * as __test__outputcustomclientopenapi3index from './__test__outputcustomclientopenapi3/index.js'
+import * as __test__outputcustomapibodyswagger2index from './__test__outputcustomapibodyswagger2/index.js'
+import * as __test__outputcustomapibodyopenapi3index from './__test__outputcustomapibodyopenapi3/index.js'
+Mock.mock(/\/api\/sample\/all-path\/.*\/.*/, 'get', __test__outputdefaultswagger2sample.sampleAllPathTenantIdUserIdGet)
+Mock.mock(/\/api\/sample\/body-array/, 'post', __test__outputdefaultswagger2sample.sampleBodyArrayPost)
+Mock.mock(/\/api\/sample\/body-object/, 'post', __test__outputdefaultswagger2sample.sampleBodyObjectPost)
+Mock.mock(/\/api\/sample\/content-type/, 'post', __test__outputdefaultswagger2sample.sampleContentTypePost)
+Mock.mock(/\/api\/sample\/empty/, 'get', __test__outputdefaultswagger2sample.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__outputdefaultswagger2sample.sampleFormDataArrayPost)
+Mock.mock(/\/api\/sample\/mixed-path-body\/.*/, 'post', __test__outputdefaultswagger2sample.sampleMixedPathBodyIdPost)
 Mock.mock(
-  /\/Emo-Center\/api\/admin\/job-Category\/\/byParentIds/,
+  /\/api\/sample\/output-array-primitive/,
   'get',
-  __test__outputswagger2emoCenter.emoCenterApiAdminJobCategoryByParentIdsGet
+  __test__outputdefaultswagger2sample.sampleOutputArrayPrimitiveGet
 )
+Mock.mock(/\/api\/sample\/output-boolean/, 'get', __test__outputdefaultswagger2sample.sampleOutputBooleanGet)
+Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__outputdefaultswagger2sample.sampleOutputEmptyGet)
+Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__outputdefaultswagger2sample.sampleOutputInt64Get)
+Mock.mock(/\/api\/sample\/output-number/, 'get', __test__outputdefaultswagger2sample.sampleOutputNumberGet)
+Mock.mock(/\/api\/sample\/output-string/, 'get', __test__outputdefaultswagger2sample.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__outputdefaultswagger2sample.samplePrimitiveParamsGet)
+Mock.mock(/\/api\/sample\/query-body/, 'post', __test__outputdefaultswagger2sample.sampleQueryBodyPost)
+Mock.mock(/\/api\/happyPlan\/addCustomer/, 'get', __test__outputdefaultswagger2happyPlan.happyPlanAddCustomerGet)
+Mock.mock(/\/api\/mobile\/person\/resume\//, 'get', __test__outputdefaultswagger2mobile.mobilePersonResumeGet)
 Mock.mock(
-  /\/emo-center\/api\/empower\/enterpriseRe\/upEntReSet\/.*/,
-  'post',
-  __test__outputswagger2emoCenter.emoCenterApiEmpowerEnterpriseReUpEntReSetEnterpriseIdPost
-)
-Mock.mock(/\/emo-center\/api\/enterprise\/list/, 'get', __test__outputswagger2emoCenter.emoCenterApiEnterpriseListGet)
-Mock.mock(
-  /\/emo-center\/api\/feeRule\/getCooperateTypeIdsByFeeId/,
+  /\/emo-center\/api\/enterprise\/list/,
   'get',
-  __test__outputswagger2emoCenter.emoCenterApiFeeRuleGetCooperateTypeIdsByFeeIdGet
-)
-Mock.mock(
-  /\/emo-center\/api\/searchRecord\/deleteByKeywords/,
-  'post',
-  __test__outputswagger2emoCenter.emoCenterApiSearchRecordDeleteByKeywordsPost
+  __test__outputdefaultswagger2emoCenter.emoCenterApiEnterpriseListGet
 )
 Mock.mock(
   /\/emo-center\/api\/v1\/tasty\/work-history\/.*/,
   'delete',
-  __test__outputswagger2emoCenter.emoCenterApiV1TastyWorkHistoryIdDelete
+  __test__outputdefaultswagger2emoCenter.emoCenterApiV1TastyWorkHistoryIdDelete
 )
-Mock.mock(/\/api\/emo-center\/auth\/execute/, 'put', __test__outputswagger2emoCenter.emoCenterAuthExecutePut)
-Mock.mock(/\/api\/emo-center\/effective\/dept/, 'get', __test__outputswagger2emoCenter.emoCenterEffectiveDeptGet)
-Mock.mock(/\/api\/emo-center\/white\/get\/.*/, 'get', __test__outputswagger2emoCenter.emoCenterWhiteGetWhiteIdGet)
-Mock.mock(/\/api\/happyPlan\/addCustomer/, 'get', __test__outputswagger2happyPlan.happyPlanAddCustomerGet)
-Mock.mock(/\/api\/mobile\/person\/resume\//, 'get', __test__outputswagger2mobile.mobilePersonResumeGet)
-Mock.mock(/\/api\/emo\/emo\/employee\/tree/, 'get', __test__outputswagger2emo.emoEmoEmployeeTreeGet)
+Mock.mock(/\/api\/emo-center\/auth\/execute/, 'put', __test__outputdefaultswagger2emoCenter.emoCenterAuthExecutePut)
+Mock.mock(/\/api\/emo-center\/effective\/dept/, 'get', __test__outputdefaultswagger2emoCenter.emoCenterEffectiveDeptGet)
 Mock.mock(
   /\/api\/import\/business-configs\/.*/,
   'get',
-  __test__outputswagger2import.importBusinessConfigsBusinessKeyGet
+  __test__outputdefaultswagger2import.importBusinessConfigsBusinessKeyGet
 )
 Mock.mock(
   /\/api\/import\/business-configs\/.*/,
   'put',
-  __test__outputswagger2import.importBusinessConfigsBusinessKeyPut
+  __test__outputdefaultswagger2import.importBusinessConfigsBusinessKeyPut
 )
-Mock.mock(/\/api\/hiall\/oftenContact/, 'post', __test__outputswagger2hiall.hiallOftenContactPost)
-Mock.mock(/\/api\/desktopAddRecord\/export/, 'post', __test__outputswagger2desktopAddRecord.desktopAddRecordExportPost)
-Mock.mock(/\/api\/file\/upload/, 'post', __test__outputswagger2file.fileUploadPost)
-Mock.mock(/\/api\/keyBorard\/catInfo/, 'get', __test__outputswagger2keyBorard.keyBorardCatInfoGet)
+Mock.mock(/\/api\/sample\/all-path\/.*\/.*/, 'get', __test__outputdefaultopenapi3sample.sampleAllPathTenantIdUserIdGet)
+Mock.mock(/\/api\/sample\/body-array/, 'post', __test__outputdefaultopenapi3sample.sampleBodyArrayPost)
+Mock.mock(/\/api\/sample\/body-object/, 'post', __test__outputdefaultopenapi3sample.sampleBodyObjectPost)
+Mock.mock(/\/api\/sample\/content-type/, 'post', __test__outputdefaultopenapi3sample.sampleContentTypePost)
+Mock.mock(/\/api\/sample\/cookie/, 'get', __test__outputdefaultopenapi3sample.sampleCookieGet)
+Mock.mock(/\/api\/sample\/empty/, 'get', __test__outputdefaultopenapi3sample.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__outputdefaultopenapi3sample.sampleFormDataArrayPost)
+Mock.mock(/\/api\/sample\/mixed-path-body\/.*/, 'post', __test__outputdefaultopenapi3sample.sampleMixedPathBodyIdPost)
 Mock.mock(
-  /\/thk\/api\/v1\/config\/credential-standard\/upload/,
-  'post',
-  __test__outputswagger2thk.thkApiV1ConfigCredentialStandardUploadPost
-)
-Mock.mock(/\/thk\/api\/v1\/tasty\/credential/, 'get', __test__outputswagger2thk.thkApiV1TastyCredentialGet)
-Mock.mock(
-  /\/api\/empower\/doorRe\/desktopOper\/em\/.*/,
+  /\/api\/sample\/output-array-primitive/,
   'get',
-  __test__outputswagger2empower.empowerDoorReDesktopOperEmTypeGet
+  __test__outputdefaultopenapi3sample.sampleOutputArrayPrimitiveGet
 )
-Mock.mock(/\/api\/job\/addDesktop/, 'post', __test__outputswagger2job.jobAddDesktopPost)
-Mock.mock(/\/api\/sys-dict\/v1\/.*\/list\/page/, 'post', __test__outputswagger2sysDict.sysDictV1TypeListPagePost)
-Mock.mock(/\/api\/greenBook\/listGratefulInfo/, 'get', __test__outputswagger2greenBook.greenBookListGratefulInfoGet)
-Mock.mock(/\/api\/birdf2f\/api\/birdf2f\/list/, 'post', __test__outputswagger2birdf2f.birdf2fApiBirdf2fListPost)
-Mock.mock(/\/api\/request\/approve/, 'post', __test__outputswagger2request.requestApprovePost)
-Mock.mock(/\/api\/token\/addTokenToShangyunCache/, 'post', __test__outputswagger2token.tokenAddTokenToShangyunCachePost)
-Mock.mock(/\/api\/token\/checkToken/, 'post', __test__outputswagger2token.tokenCheckTokenPost)
-Mock.mock(/\/api\/user\/list/, 'get', __test__outputopenapi3user.userListGet)
-Mock.mock(/\/api\/user\/upload/, 'post', __test__outputopenapi3user.userUploadPost)
-Mock.mock(/\/api\/user\/.*/, 'get', __test__outputopenapi3user.userUserIdGet)
-Mock.mock(/\/api\/user\/.*/, 'put', __test__outputopenapi3user.userUserIdPut)
-Mock.mock(/\/api\/todo\/event\/list/, 'get', __test__outputopenapi3todo.todoEventListGet)
-Mock.mock(/\/api\/test\/get/, 'get', __test__outputopenapi3test.testGetGet)
-Mock.mock(/\/api\/test\/recommendBusinessTest/, 'post', __test__outputopenapi3test.testRecommendBusinessTestPost)
+Mock.mock(/\/api\/sample\/output-boolean/, 'get', __test__outputdefaultopenapi3sample.sampleOutputBooleanGet)
+Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__outputdefaultopenapi3sample.sampleOutputEmptyGet)
+Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__outputdefaultopenapi3sample.sampleOutputInt64Get)
+Mock.mock(/\/api\/sample\/output-number/, 'get', __test__outputdefaultopenapi3sample.sampleOutputNumberGet)
+Mock.mock(/\/api\/sample\/output-string/, 'get', __test__outputdefaultopenapi3sample.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__outputdefaultopenapi3sample.samplePrimitiveParamsGet)
+Mock.mock(/\/api\/sample\/query-body/, 'post', __test__outputdefaultopenapi3sample.sampleQueryBodyPost)
+Mock.mock(/\/api\/test\/recommendBusinessTest/, 'post', __test__outputdefaultopenapi3test.testRecommendBusinessTestPost)
+Mock.mock(/\/api\/user\/list/, 'get', __test__outputdefaultopenapi3user.userListGet)
+Mock.mock(/\/api\/sms\/create\/.*/, 'get', __test__outputdefaultopenapi3sms.smsCreateVerificationEnumGet)
+Mock.mock(/\/api\/todo\/event\/list/, 'get', __test__outputdefaultopenapi3todo.todoEventListGet)
 Mock.mock(
-  /\/api\/test\/searchBusinessProjectDistince/,
+  /\/emo-center\/api\/enterprise\/list/,
   'get',
-  __test__outputopenapi3test.testSearchBusinessProjectDistinceGet
-)
-Mock.mock(/\/api\/test\/updateEsDataBatch/, 'get', __test__outputopenapi3test.testUpdateEsDataBatchGet)
-Mock.mock(/\/api\/sms\/create\/.*/, 'get', __test__outputopenapi3sms.smsCreateVerificationEnumGet)
-Mock.mock(
-  /\/api\/businessSubscribe\/pushList/,
-  'get',
-  __test__outputopenapi3businessSubscribe.businessSubscribePushListGet
-)
-Mock.mock(/\/sso\/logout/, 'get', __test__outputopenapi3sso.ssoLogoutGet)
-Mock.mock(
-  /\/prefix\/api\/birdf2f\/api\/birdf2f\/list/,
-  'post',
-  __test__outputswagger2customswagger2CustomApi.birdf2fApiBirdf2fListPost
+  __test__outputwithcontenttypeswagger2index.emoCenterApiEnterpriseListGet
 )
 Mock.mock(
-  /\/prefix\/api\/desktopAddRecord\/export/,
-  'post',
-  __test__outputswagger2customswagger2CustomApi.desktopAddRecordExportPost
-)
-Mock.mock(
-  /\/prefix\/Emo-Center\/api\/admin\/job-Category\/\/byParentIds/,
-  'get',
-  __test__outputswagger2customswagger2CustomApi.emoCenterApiAdminJobCategoryByParentIdsGet
-)
-Mock.mock(
-  /\/prefix\/emo-center\/api\/empower\/enterpriseRe\/upEntReSet\/.*/,
-  'post',
-  __test__outputswagger2customswagger2CustomApi.emoCenterApiEmpowerEnterpriseReUpEntReSetEnterpriseIdPost
-)
-Mock.mock(
-  /\/prefix\/emo-center\/api\/enterprise\/list/,
-  'get',
-  __test__outputswagger2customswagger2CustomApi.emoCenterApiEnterpriseListGet
-)
-Mock.mock(
-  /\/prefix\/emo-center\/api\/feeRule\/getCooperateTypeIdsByFeeId/,
-  'get',
-  __test__outputswagger2customswagger2CustomApi.emoCenterApiFeeRuleGetCooperateTypeIdsByFeeIdGet
-)
-Mock.mock(
-  /\/prefix\/emo-center\/api\/searchRecord\/deleteByKeywords/,
-  'post',
-  __test__outputswagger2customswagger2CustomApi.emoCenterApiSearchRecordDeleteByKeywordsPost
-)
-Mock.mock(
-  /\/prefix\/emo-center\/api\/v1\/tasty\/work-history\/.*/,
+  /\/emo-center\/api\/v1\/tasty\/work-history\/.*/,
   'delete',
-  __test__outputswagger2customswagger2CustomApi.emoCenterApiV1TastyWorkHistoryIdDelete
+  __test__outputwithcontenttypeswagger2index.emoCenterApiV1TastyWorkHistoryIdDelete
+)
+Mock.mock(/\/api\/emo-center\/auth\/execute/, 'put', __test__outputwithcontenttypeswagger2index.emoCenterAuthExecutePut)
+Mock.mock(
+  /\/api\/emo-center\/effective\/dept/,
+  'get',
+  __test__outputwithcontenttypeswagger2index.emoCenterEffectiveDeptGet
+)
+Mock.mock(/\/api\/happyPlan\/addCustomer/, 'get', __test__outputwithcontenttypeswagger2index.happyPlanAddCustomerGet)
+Mock.mock(
+  /\/api\/import\/business-configs\/.*/,
+  'get',
+  __test__outputwithcontenttypeswagger2index.importBusinessConfigsBusinessKeyGet
 )
 Mock.mock(
-  /\/prefix\/api\/emo-center\/auth\/execute/,
+  /\/api\/import\/business-configs\/.*/,
   'put',
-  __test__outputswagger2customswagger2CustomApi.emoCenterAuthExecutePut
+  __test__outputwithcontenttypeswagger2index.importBusinessConfigsBusinessKeyPut
 )
+Mock.mock(/\/api\/mobile\/person\/resume\//, 'get', __test__outputwithcontenttypeswagger2index.mobilePersonResumeGet)
 Mock.mock(
-  /\/prefix\/api\/emo-center\/effective\/dept/,
+  /\/api\/sample\/all-path\/.*\/.*/,
   'get',
-  __test__outputswagger2customswagger2CustomApi.emoCenterEffectiveDeptGet
+  __test__outputwithcontenttypeswagger2index.sampleAllPathTenantIdUserIdGet
 )
+Mock.mock(/\/api\/sample\/body-array/, 'post', __test__outputwithcontenttypeswagger2index.sampleBodyArrayPost)
+Mock.mock(/\/api\/sample\/body-object/, 'post', __test__outputwithcontenttypeswagger2index.sampleBodyObjectPost)
+Mock.mock(/\/api\/sample\/content-type/, 'post', __test__outputwithcontenttypeswagger2index.sampleContentTypePost)
+Mock.mock(/\/api\/sample\/empty/, 'get', __test__outputwithcontenttypeswagger2index.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__outputwithcontenttypeswagger2index.sampleFormDataArrayPost)
 Mock.mock(
-  /\/prefix\/api\/emo-center\/white\/get\/.*/,
-  'get',
-  __test__outputswagger2customswagger2CustomApi.emoCenterWhiteGetWhiteIdGet
-)
-Mock.mock(
-  /\/prefix\/api\/emo\/emo\/employee\/tree/,
-  'get',
-  __test__outputswagger2customswagger2CustomApi.emoEmoEmployeeTreeGet
-)
-Mock.mock(
-  /\/prefix\/api\/empower\/doorRe\/desktopOper\/em\/.*/,
-  'get',
-  __test__outputswagger2customswagger2CustomApi.empowerDoorReDesktopOperEmTypeGet
-)
-Mock.mock(/\/prefix\/api\/file\/upload/, 'post', __test__outputswagger2customswagger2CustomApi.fileUploadPost)
-Mock.mock(
-  /\/prefix\/api\/greenBook\/listGratefulInfo/,
-  'get',
-  __test__outputswagger2customswagger2CustomApi.greenBookListGratefulInfoGet
-)
-Mock.mock(
-  /\/prefix\/api\/happyPlan\/addCustomer/,
-  'get',
-  __test__outputswagger2customswagger2CustomApi.happyPlanAddCustomerGet
-)
-Mock.mock(
-  /\/prefix\/api\/hiall\/oftenContact/,
+  /\/api\/sample\/mixed-path-body\/.*/,
   'post',
-  __test__outputswagger2customswagger2CustomApi.hiallOftenContactPost
+  __test__outputwithcontenttypeswagger2index.sampleMixedPathBodyIdPost
 )
 Mock.mock(
-  /\/prefix\/api\/import\/business-configs\/.*/,
+  /\/api\/sample\/output-array-primitive/,
   'get',
-  __test__outputswagger2customswagger2CustomApi.importBusinessConfigsBusinessKeyGet
+  __test__outputwithcontenttypeswagger2index.sampleOutputArrayPrimitiveGet
+)
+Mock.mock(/\/api\/sample\/output-boolean/, 'get', __test__outputwithcontenttypeswagger2index.sampleOutputBooleanGet)
+Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__outputwithcontenttypeswagger2index.sampleOutputEmptyGet)
+Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__outputwithcontenttypeswagger2index.sampleOutputInt64Get)
+Mock.mock(/\/api\/sample\/output-number/, 'get', __test__outputwithcontenttypeswagger2index.sampleOutputNumberGet)
+Mock.mock(/\/api\/sample\/output-string/, 'get', __test__outputwithcontenttypeswagger2index.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__outputwithcontenttypeswagger2index.samplePrimitiveParamsGet)
+Mock.mock(/\/api\/sample\/query-body/, 'post', __test__outputwithcontenttypeswagger2index.sampleQueryBodyPost)
+Mock.mock(
+  /\/api\/sample\/all-path\/.*\/.*/,
+  'get',
+  __test__outputwithcontenttypeopenapi3index.sampleAllPathTenantIdUserIdGet
+)
+Mock.mock(/\/api\/sample\/body-array/, 'post', __test__outputwithcontenttypeopenapi3index.sampleBodyArrayPost)
+Mock.mock(/\/api\/sample\/body-object/, 'post', __test__outputwithcontenttypeopenapi3index.sampleBodyObjectPost)
+Mock.mock(/\/api\/sample\/content-type/, 'post', __test__outputwithcontenttypeopenapi3index.sampleContentTypePost)
+Mock.mock(/\/api\/sample\/cookie/, 'get', __test__outputwithcontenttypeopenapi3index.sampleCookieGet)
+Mock.mock(/\/api\/sample\/empty/, 'get', __test__outputwithcontenttypeopenapi3index.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__outputwithcontenttypeopenapi3index.sampleFormDataArrayPost)
+Mock.mock(
+  /\/api\/sample\/mixed-path-body\/.*/,
+  'post',
+  __test__outputwithcontenttypeopenapi3index.sampleMixedPathBodyIdPost
 )
 Mock.mock(
-  /\/prefix\/api\/import\/business-configs\/.*/,
+  /\/api\/sample\/output-array-primitive/,
+  'get',
+  __test__outputwithcontenttypeopenapi3index.sampleOutputArrayPrimitiveGet
+)
+Mock.mock(/\/api\/sample\/output-boolean/, 'get', __test__outputwithcontenttypeopenapi3index.sampleOutputBooleanGet)
+Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__outputwithcontenttypeopenapi3index.sampleOutputEmptyGet)
+Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__outputwithcontenttypeopenapi3index.sampleOutputInt64Get)
+Mock.mock(/\/api\/sample\/output-number/, 'get', __test__outputwithcontenttypeopenapi3index.sampleOutputNumberGet)
+Mock.mock(/\/api\/sample\/output-string/, 'get', __test__outputwithcontenttypeopenapi3index.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__outputwithcontenttypeopenapi3index.samplePrimitiveParamsGet)
+Mock.mock(/\/api\/sample\/query-body/, 'post', __test__outputwithcontenttypeopenapi3index.sampleQueryBodyPost)
+Mock.mock(/\/api\/sms\/create\/.*/, 'get', __test__outputwithcontenttypeopenapi3index.smsCreateVerificationEnumGet)
+Mock.mock(
+  /\/api\/test\/recommendBusinessTest/,
+  'post',
+  __test__outputwithcontenttypeopenapi3index.testRecommendBusinessTestPost
+)
+Mock.mock(/\/api\/todo\/event\/list/, 'get', __test__outputwithcontenttypeopenapi3index.todoEventListGet)
+Mock.mock(/\/api\/user\/list/, 'get', __test__outputwithcontenttypeopenapi3index.userListGet)
+Mock.mock(
+  /\/emo-center\/api\/enterprise\/list/,
+  'get',
+  __test__outputnoconfigswagger2index.emoCenterApiEnterpriseListGet
+)
+Mock.mock(
+  /\/emo-center\/api\/v1\/tasty\/work-history\/.*/,
+  'delete',
+  __test__outputnoconfigswagger2index.emoCenterApiV1TastyWorkHistoryIdDelete
+)
+Mock.mock(/\/api\/emo-center\/auth\/execute/, 'put', __test__outputnoconfigswagger2index.emoCenterAuthExecutePut)
+Mock.mock(/\/api\/emo-center\/effective\/dept/, 'get', __test__outputnoconfigswagger2index.emoCenterEffectiveDeptGet)
+Mock.mock(/\/api\/happyPlan\/addCustomer/, 'get', __test__outputnoconfigswagger2index.happyPlanAddCustomerGet)
+Mock.mock(
+  /\/api\/import\/business-configs\/.*/,
+  'get',
+  __test__outputnoconfigswagger2index.importBusinessConfigsBusinessKeyGet
+)
+Mock.mock(
+  /\/api\/import\/business-configs\/.*/,
   'put',
-  __test__outputswagger2customswagger2CustomApi.importBusinessConfigsBusinessKeyPut
+  __test__outputnoconfigswagger2index.importBusinessConfigsBusinessKeyPut
 )
-Mock.mock(/\/prefix\/api\/job\/addDesktop/, 'post', __test__outputswagger2customswagger2CustomApi.jobAddDesktopPost)
-Mock.mock(/\/prefix\/api\/keyBorard\/catInfo/, 'get', __test__outputswagger2customswagger2CustomApi.keyBorardCatInfoGet)
+Mock.mock(/\/api\/mobile\/person\/resume\//, 'get', __test__outputnoconfigswagger2index.mobilePersonResumeGet)
+Mock.mock(/\/api\/sample\/all-path\/.*\/.*/, 'get', __test__outputnoconfigswagger2index.sampleAllPathTenantIdUserIdGet)
+Mock.mock(/\/api\/sample\/body-array/, 'post', __test__outputnoconfigswagger2index.sampleBodyArrayPost)
+Mock.mock(/\/api\/sample\/body-object/, 'post', __test__outputnoconfigswagger2index.sampleBodyObjectPost)
+Mock.mock(/\/api\/sample\/content-type/, 'post', __test__outputnoconfigswagger2index.sampleContentTypePost)
+Mock.mock(/\/api\/sample\/empty/, 'get', __test__outputnoconfigswagger2index.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__outputnoconfigswagger2index.sampleFormDataArrayPost)
+Mock.mock(/\/api\/sample\/mixed-path-body\/.*/, 'post', __test__outputnoconfigswagger2index.sampleMixedPathBodyIdPost)
 Mock.mock(
-  /\/prefix\/api\/mobile\/person\/resume\//,
+  /\/api\/sample\/output-array-primitive/,
   'get',
-  __test__outputswagger2customswagger2CustomApi.mobilePersonResumeGet
+  __test__outputnoconfigswagger2index.sampleOutputArrayPrimitiveGet
 )
-Mock.mock(/\/prefix\/api\/request\/approve/, 'post', __test__outputswagger2customswagger2CustomApi.requestApprovePost)
+Mock.mock(/\/api\/sample\/output-boolean/, 'get', __test__outputnoconfigswagger2index.sampleOutputBooleanGet)
+Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__outputnoconfigswagger2index.sampleOutputEmptyGet)
+Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__outputnoconfigswagger2index.sampleOutputInt64Get)
+Mock.mock(/\/api\/sample\/output-number/, 'get', __test__outputnoconfigswagger2index.sampleOutputNumberGet)
+Mock.mock(/\/api\/sample\/output-string/, 'get', __test__outputnoconfigswagger2index.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__outputnoconfigswagger2index.samplePrimitiveParamsGet)
+Mock.mock(/\/api\/sample\/query-body/, 'post', __test__outputnoconfigswagger2index.sampleQueryBodyPost)
+Mock.mock(/\/api\/sample\/all-path\/.*\/.*/, 'get', __test__outputnoconfigopenapi3index.sampleAllPathTenantIdUserIdGet)
+Mock.mock(/\/api\/sample\/body-array/, 'post', __test__outputnoconfigopenapi3index.sampleBodyArrayPost)
+Mock.mock(/\/api\/sample\/body-object/, 'post', __test__outputnoconfigopenapi3index.sampleBodyObjectPost)
+Mock.mock(/\/api\/sample\/content-type/, 'post', __test__outputnoconfigopenapi3index.sampleContentTypePost)
+Mock.mock(/\/api\/sample\/cookie/, 'get', __test__outputnoconfigopenapi3index.sampleCookieGet)
+Mock.mock(/\/api\/sample\/empty/, 'get', __test__outputnoconfigopenapi3index.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__outputnoconfigopenapi3index.sampleFormDataArrayPost)
+Mock.mock(/\/api\/sample\/mixed-path-body\/.*/, 'post', __test__outputnoconfigopenapi3index.sampleMixedPathBodyIdPost)
 Mock.mock(
-  /\/prefix\/api\/sys-dict\/v1\/.*\/list\/page/,
+  /\/api\/sample\/output-array-primitive/,
+  'get',
+  __test__outputnoconfigopenapi3index.sampleOutputArrayPrimitiveGet
+)
+Mock.mock(/\/api\/sample\/output-boolean/, 'get', __test__outputnoconfigopenapi3index.sampleOutputBooleanGet)
+Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__outputnoconfigopenapi3index.sampleOutputEmptyGet)
+Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__outputnoconfigopenapi3index.sampleOutputInt64Get)
+Mock.mock(/\/api\/sample\/output-number/, 'get', __test__outputnoconfigopenapi3index.sampleOutputNumberGet)
+Mock.mock(/\/api\/sample\/output-string/, 'get', __test__outputnoconfigopenapi3index.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__outputnoconfigopenapi3index.samplePrimitiveParamsGet)
+Mock.mock(/\/api\/sample\/query-body/, 'post', __test__outputnoconfigopenapi3index.sampleQueryBodyPost)
+Mock.mock(/\/api\/sms\/create\/.*/, 'get', __test__outputnoconfigopenapi3index.smsCreateVerificationEnumGet)
+Mock.mock(
+  /\/api\/test\/recommendBusinessTest/,
   'post',
-  __test__outputswagger2customswagger2CustomApi.sysDictV1TypeListPagePost
+  __test__outputnoconfigopenapi3index.testRecommendBusinessTestPost
+)
+Mock.mock(/\/api\/todo\/event\/list/, 'get', __test__outputnoconfigopenapi3index.todoEventListGet)
+Mock.mock(/\/api\/user\/list/, 'get', __test__outputnoconfigopenapi3index.userListGet)
+Mock.mock(
+  /\/emo-center\/api\/enterprise\/list/,
+  'get',
+  __test__outputnoconfigwithcontenttypeswagger2index.emoCenterApiEnterpriseListGet
 )
 Mock.mock(
-  /\/prefix\/api\/token\/addTokenToShangyunCache/,
+  /\/emo-center\/api\/v1\/tasty\/work-history\/.*/,
+  'delete',
+  __test__outputnoconfigwithcontenttypeswagger2index.emoCenterApiV1TastyWorkHistoryIdDelete
+)
+Mock.mock(
+  /\/api\/emo-center\/auth\/execute/,
+  'put',
+  __test__outputnoconfigwithcontenttypeswagger2index.emoCenterAuthExecutePut
+)
+Mock.mock(
+  /\/api\/emo-center\/effective\/dept/,
+  'get',
+  __test__outputnoconfigwithcontenttypeswagger2index.emoCenterEffectiveDeptGet
+)
+Mock.mock(
+  /\/api\/happyPlan\/addCustomer/,
+  'get',
+  __test__outputnoconfigwithcontenttypeswagger2index.happyPlanAddCustomerGet
+)
+Mock.mock(
+  /\/api\/import\/business-configs\/.*/,
+  'get',
+  __test__outputnoconfigwithcontenttypeswagger2index.importBusinessConfigsBusinessKeyGet
+)
+Mock.mock(
+  /\/api\/import\/business-configs\/.*/,
+  'put',
+  __test__outputnoconfigwithcontenttypeswagger2index.importBusinessConfigsBusinessKeyPut
+)
+Mock.mock(
+  /\/api\/mobile\/person\/resume\//,
+  'get',
+  __test__outputnoconfigwithcontenttypeswagger2index.mobilePersonResumeGet
+)
+Mock.mock(
+  /\/api\/sample\/all-path\/.*\/.*/,
+  'get',
+  __test__outputnoconfigwithcontenttypeswagger2index.sampleAllPathTenantIdUserIdGet
+)
+Mock.mock(/\/api\/sample\/body-array/, 'post', __test__outputnoconfigwithcontenttypeswagger2index.sampleBodyArrayPost)
+Mock.mock(/\/api\/sample\/body-object/, 'post', __test__outputnoconfigwithcontenttypeswagger2index.sampleBodyObjectPost)
+Mock.mock(
+  /\/api\/sample\/content-type/,
   'post',
-  __test__outputswagger2customswagger2CustomApi.tokenAddTokenToShangyunCachePost
+  __test__outputnoconfigwithcontenttypeswagger2index.sampleContentTypePost
 )
-Mock.mock(/\/prefix\/api\/token\/checkToken/, 'post', __test__outputswagger2customswagger2CustomApi.tokenCheckTokenPost)
+Mock.mock(/\/api\/sample\/empty/, 'get', __test__outputnoconfigwithcontenttypeswagger2index.sampleEmptyGet)
 Mock.mock(
-  /\/prefix\/thk\/api\/v1\/config\/credential-standard\/upload/,
+  /\/api\/sample\/form-data-array/,
   'post',
-  __test__outputswagger2customswagger2CustomApi.v1ConfigCredentialStandardUploadPost
+  __test__outputnoconfigwithcontenttypeswagger2index.sampleFormDataArrayPost
 )
 Mock.mock(
-  /\/prefix\/thk\/api\/v1\/tasty\/credential/,
-  'get',
-  __test__outputswagger2customswagger2CustomApi.v1TastyCredentialGet
+  /\/api\/sample\/mixed-path-body\/.*/,
+  'post',
+  __test__outputnoconfigwithcontenttypeswagger2index.sampleMixedPathBodyIdPost
 )
 Mock.mock(
-  /\/prefix\/api\/businessSubscribe\/pushList/,
+  /\/api\/sample\/output-array-primitive/,
   'get',
-  __test__outputopenapi3customopenapi3CustomApi.businessSubscribePushListGet
+  __test__outputnoconfigwithcontenttypeswagger2index.sampleOutputArrayPrimitiveGet
 )
 Mock.mock(
-  /\/prefix\/api\/sms\/create\/.*/,
+  /\/api\/sample\/output-boolean/,
   'get',
-  __test__outputopenapi3customopenapi3CustomApi.smsCreateVerificationEnumGet
+  __test__outputnoconfigwithcontenttypeswagger2index.sampleOutputBooleanGet
 )
-Mock.mock(/\/prefix\/sso\/logout/, 'get', __test__outputopenapi3customopenapi3CustomApi.ssoLogoutGet)
-Mock.mock(/\/prefix\/api\/todo\/event\/list/, 'get', __test__outputopenapi3customopenapi3CustomApi.todoEventListGet)
-Mock.mock(/\/prefix\/api\/user\/list/, 'get', __test__outputopenapi3customopenapi3CustomApi.userListGet)
-Mock.mock(/\/prefix\/api\/user\/upload/, 'post', __test__outputopenapi3customopenapi3CustomApi.userUploadPost)
-Mock.mock(/\/prefix\/api\/user\/.*/, 'get', __test__outputopenapi3customopenapi3CustomApi.userUserIdGet)
-Mock.mock(/\/prefix\/api\/user\/.*/, 'put', __test__outputopenapi3customopenapi3CustomApi.userUserIdPut)
+Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__outputnoconfigwithcontenttypeswagger2index.sampleOutputEmptyGet)
+Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__outputnoconfigwithcontenttypeswagger2index.sampleOutputInt64Get)
+Mock.mock(
+  /\/api\/sample\/output-number/,
+  'get',
+  __test__outputnoconfigwithcontenttypeswagger2index.sampleOutputNumberGet
+)
+Mock.mock(
+  /\/api\/sample\/output-string/,
+  'get',
+  __test__outputnoconfigwithcontenttypeswagger2index.sampleOutputStringGet
+)
+Mock.mock(
+  /\/api\/sample\/primitive-params/,
+  'get',
+  __test__outputnoconfigwithcontenttypeswagger2index.samplePrimitiveParamsGet
+)
+Mock.mock(/\/api\/sample\/query-body/, 'post', __test__outputnoconfigwithcontenttypeswagger2index.sampleQueryBodyPost)
+Mock.mock(
+  /\/api\/sample\/all-path\/.*\/.*/,
+  'get',
+  __test__outputnoconfigwithcontenttypeopenapi3index.sampleAllPathTenantIdUserIdGet
+)
+Mock.mock(/\/api\/sample\/body-array/, 'post', __test__outputnoconfigwithcontenttypeopenapi3index.sampleBodyArrayPost)
+Mock.mock(/\/api\/sample\/body-object/, 'post', __test__outputnoconfigwithcontenttypeopenapi3index.sampleBodyObjectPost)
+Mock.mock(
+  /\/api\/sample\/content-type/,
+  'post',
+  __test__outputnoconfigwithcontenttypeopenapi3index.sampleContentTypePost
+)
+Mock.mock(/\/api\/sample\/cookie/, 'get', __test__outputnoconfigwithcontenttypeopenapi3index.sampleCookieGet)
+Mock.mock(/\/api\/sample\/empty/, 'get', __test__outputnoconfigwithcontenttypeopenapi3index.sampleEmptyGet)
+Mock.mock(
+  /\/api\/sample\/form-data-array/,
+  'post',
+  __test__outputnoconfigwithcontenttypeopenapi3index.sampleFormDataArrayPost
+)
+Mock.mock(
+  /\/api\/sample\/mixed-path-body\/.*/,
+  'post',
+  __test__outputnoconfigwithcontenttypeopenapi3index.sampleMixedPathBodyIdPost
+)
+Mock.mock(
+  /\/api\/sample\/output-array-primitive/,
+  'get',
+  __test__outputnoconfigwithcontenttypeopenapi3index.sampleOutputArrayPrimitiveGet
+)
+Mock.mock(
+  /\/api\/sample\/output-boolean/,
+  'get',
+  __test__outputnoconfigwithcontenttypeopenapi3index.sampleOutputBooleanGet
+)
+Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__outputnoconfigwithcontenttypeopenapi3index.sampleOutputEmptyGet)
+Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__outputnoconfigwithcontenttypeopenapi3index.sampleOutputInt64Get)
+Mock.mock(
+  /\/api\/sample\/output-number/,
+  'get',
+  __test__outputnoconfigwithcontenttypeopenapi3index.sampleOutputNumberGet
+)
+Mock.mock(
+  /\/api\/sample\/output-string/,
+  'get',
+  __test__outputnoconfigwithcontenttypeopenapi3index.sampleOutputStringGet
+)
+Mock.mock(
+  /\/api\/sample\/primitive-params/,
+  'get',
+  __test__outputnoconfigwithcontenttypeopenapi3index.samplePrimitiveParamsGet
+)
+Mock.mock(/\/api\/sample\/query-body/, 'post', __test__outputnoconfigwithcontenttypeopenapi3index.sampleQueryBodyPost)
+Mock.mock(
+  /\/api\/sms\/create\/.*/,
+  'get',
+  __test__outputnoconfigwithcontenttypeopenapi3index.smsCreateVerificationEnumGet
+)
+Mock.mock(
+  /\/api\/test\/recommendBusinessTest/,
+  'post',
+  __test__outputnoconfigwithcontenttypeopenapi3index.testRecommendBusinessTestPost
+)
+Mock.mock(/\/api\/todo\/event\/list/, 'get', __test__outputnoconfigwithcontenttypeopenapi3index.todoEventListGet)
+Mock.mock(/\/api\/user\/list/, 'get', __test__outputnoconfigwithcontenttypeopenapi3index.userListGet)
+Mock.mock(
+  /\/emo-center\/api\/enterprise\/list/,
+  'get',
+  __test__outputcustomclientswagger2index.emoCenterApiEnterpriseListGet
+)
+Mock.mock(
+  /\/emo-center\/api\/v1\/tasty\/work-history\/.*/,
+  'delete',
+  __test__outputcustomclientswagger2index.emoCenterApiV1TastyWorkHistoryIdDelete
+)
+Mock.mock(/\/api\/emo-center\/auth\/execute/, 'put', __test__outputcustomclientswagger2index.emoCenterAuthExecutePut)
+Mock.mock(
+  /\/api\/emo-center\/effective\/dept/,
+  'get',
+  __test__outputcustomclientswagger2index.emoCenterEffectiveDeptGet
+)
+Mock.mock(/\/api\/happyPlan\/addCustomer/, 'get', __test__outputcustomclientswagger2index.happyPlanAddCustomerGet)
+Mock.mock(
+  /\/api\/import\/business-configs\/.*/,
+  'get',
+  __test__outputcustomclientswagger2index.importBusinessConfigsBusinessKeyGet
+)
+Mock.mock(
+  /\/api\/import\/business-configs\/.*/,
+  'put',
+  __test__outputcustomclientswagger2index.importBusinessConfigsBusinessKeyPut
+)
+Mock.mock(/\/api\/mobile\/person\/resume\//, 'get', __test__outputcustomclientswagger2index.mobilePersonResumeGet)
+Mock.mock(
+  /\/api\/sample\/all-path\/.*\/.*/,
+  'get',
+  __test__outputcustomclientswagger2index.sampleAllPathTenantIdUserIdGet
+)
+Mock.mock(/\/api\/sample\/body-array/, 'post', __test__outputcustomclientswagger2index.sampleBodyArrayPost)
+Mock.mock(/\/api\/sample\/body-object/, 'post', __test__outputcustomclientswagger2index.sampleBodyObjectPost)
+Mock.mock(/\/api\/sample\/content-type/, 'post', __test__outputcustomclientswagger2index.sampleContentTypePost)
+Mock.mock(/\/api\/sample\/empty/, 'get', __test__outputcustomclientswagger2index.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__outputcustomclientswagger2index.sampleFormDataArrayPost)
+Mock.mock(
+  /\/api\/sample\/mixed-path-body\/.*/,
+  'post',
+  __test__outputcustomclientswagger2index.sampleMixedPathBodyIdPost
+)
+Mock.mock(
+  /\/api\/sample\/output-array-primitive/,
+  'get',
+  __test__outputcustomclientswagger2index.sampleOutputArrayPrimitiveGet
+)
+Mock.mock(/\/api\/sample\/output-boolean/, 'get', __test__outputcustomclientswagger2index.sampleOutputBooleanGet)
+Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__outputcustomclientswagger2index.sampleOutputEmptyGet)
+Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__outputcustomclientswagger2index.sampleOutputInt64Get)
+Mock.mock(/\/api\/sample\/output-number/, 'get', __test__outputcustomclientswagger2index.sampleOutputNumberGet)
+Mock.mock(/\/api\/sample\/output-string/, 'get', __test__outputcustomclientswagger2index.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__outputcustomclientswagger2index.samplePrimitiveParamsGet)
+Mock.mock(/\/api\/sample\/query-body/, 'post', __test__outputcustomclientswagger2index.sampleQueryBodyPost)
+Mock.mock(
+  /\/api\/sample\/all-path\/.*\/.*/,
+  'get',
+  __test__outputcustomclientopenapi3index.sampleAllPathTenantIdUserIdGet
+)
+Mock.mock(/\/api\/sample\/body-array/, 'post', __test__outputcustomclientopenapi3index.sampleBodyArrayPost)
+Mock.mock(/\/api\/sample\/body-object/, 'post', __test__outputcustomclientopenapi3index.sampleBodyObjectPost)
+Mock.mock(/\/api\/sample\/content-type/, 'post', __test__outputcustomclientopenapi3index.sampleContentTypePost)
+Mock.mock(/\/api\/sample\/cookie/, 'get', __test__outputcustomclientopenapi3index.sampleCookieGet)
+Mock.mock(/\/api\/sample\/empty/, 'get', __test__outputcustomclientopenapi3index.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__outputcustomclientopenapi3index.sampleFormDataArrayPost)
+Mock.mock(
+  /\/api\/sample\/mixed-path-body\/.*/,
+  'post',
+  __test__outputcustomclientopenapi3index.sampleMixedPathBodyIdPost
+)
+Mock.mock(
+  /\/api\/sample\/output-array-primitive/,
+  'get',
+  __test__outputcustomclientopenapi3index.sampleOutputArrayPrimitiveGet
+)
+Mock.mock(/\/api\/sample\/output-boolean/, 'get', __test__outputcustomclientopenapi3index.sampleOutputBooleanGet)
+Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__outputcustomclientopenapi3index.sampleOutputEmptyGet)
+Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__outputcustomclientopenapi3index.sampleOutputInt64Get)
+Mock.mock(/\/api\/sample\/output-number/, 'get', __test__outputcustomclientopenapi3index.sampleOutputNumberGet)
+Mock.mock(/\/api\/sample\/output-string/, 'get', __test__outputcustomclientopenapi3index.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__outputcustomclientopenapi3index.samplePrimitiveParamsGet)
+Mock.mock(/\/api\/sample\/query-body/, 'post', __test__outputcustomclientopenapi3index.sampleQueryBodyPost)
+Mock.mock(/\/api\/sms\/create\/.*/, 'get', __test__outputcustomclientopenapi3index.smsCreateVerificationEnumGet)
+Mock.mock(
+  /\/api\/test\/recommendBusinessTest/,
+  'post',
+  __test__outputcustomclientopenapi3index.testRecommendBusinessTestPost
+)
+Mock.mock(/\/api\/todo\/event\/list/, 'get', __test__outputcustomclientopenapi3index.todoEventListGet)
+Mock.mock(/\/api\/user\/list/, 'get', __test__outputcustomclientopenapi3index.userListGet)
+Mock.mock(
+  /\/emo-center\/api\/enterprise\/list/,
+  'get',
+  __test__outputcustomapibodyswagger2index.emoCenterApiEnterpriseListGet
+)
+Mock.mock(
+  /\/emo-center\/api\/v1\/tasty\/work-history\/.*/,
+  'delete',
+  __test__outputcustomapibodyswagger2index.emoCenterApiV1TastyWorkHistoryIdDelete
+)
+Mock.mock(/\/api\/emo-center\/auth\/execute/, 'put', __test__outputcustomapibodyswagger2index.emoCenterAuthExecutePut)
+Mock.mock(
+  /\/api\/emo-center\/effective\/dept/,
+  'get',
+  __test__outputcustomapibodyswagger2index.emoCenterEffectiveDeptGet
+)
+Mock.mock(/\/api\/happyPlan\/addCustomer/, 'get', __test__outputcustomapibodyswagger2index.happyPlanAddCustomerGet)
+Mock.mock(
+  /\/api\/import\/business-configs\/.*/,
+  'get',
+  __test__outputcustomapibodyswagger2index.importBusinessConfigsBusinessKeyGet
+)
+Mock.mock(
+  /\/api\/import\/business-configs\/.*/,
+  'put',
+  __test__outputcustomapibodyswagger2index.importBusinessConfigsBusinessKeyPut
+)
+Mock.mock(/\/api\/mobile\/person\/resume\//, 'get', __test__outputcustomapibodyswagger2index.mobilePersonResumeGet)
+Mock.mock(
+  /\/api\/sample\/all-path\/.*\/.*/,
+  'get',
+  __test__outputcustomapibodyswagger2index.sampleAllPathTenantIdUserIdGet
+)
+Mock.mock(/\/api\/sample\/body-array/, 'post', __test__outputcustomapibodyswagger2index.sampleBodyArrayPost)
+Mock.mock(/\/api\/sample\/body-object/, 'post', __test__outputcustomapibodyswagger2index.sampleBodyObjectPost)
+Mock.mock(/\/api\/sample\/content-type/, 'post', __test__outputcustomapibodyswagger2index.sampleContentTypePost)
+Mock.mock(/\/api\/sample\/empty/, 'get', __test__outputcustomapibodyswagger2index.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__outputcustomapibodyswagger2index.sampleFormDataArrayPost)
+Mock.mock(
+  /\/api\/sample\/mixed-path-body\/.*/,
+  'post',
+  __test__outputcustomapibodyswagger2index.sampleMixedPathBodyIdPost
+)
+Mock.mock(
+  /\/api\/sample\/output-array-primitive/,
+  'get',
+  __test__outputcustomapibodyswagger2index.sampleOutputArrayPrimitiveGet
+)
+Mock.mock(/\/api\/sample\/output-boolean/, 'get', __test__outputcustomapibodyswagger2index.sampleOutputBooleanGet)
+Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__outputcustomapibodyswagger2index.sampleOutputEmptyGet)
+Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__outputcustomapibodyswagger2index.sampleOutputInt64Get)
+Mock.mock(/\/api\/sample\/output-number/, 'get', __test__outputcustomapibodyswagger2index.sampleOutputNumberGet)
+Mock.mock(/\/api\/sample\/output-string/, 'get', __test__outputcustomapibodyswagger2index.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__outputcustomapibodyswagger2index.samplePrimitiveParamsGet)
+Mock.mock(/\/api\/sample\/query-body/, 'post', __test__outputcustomapibodyswagger2index.sampleQueryBodyPost)
+Mock.mock(
+  /\/api\/sample\/all-path\/.*\/.*/,
+  'get',
+  __test__outputcustomapibodyopenapi3index.sampleAllPathTenantIdUserIdGet
+)
+Mock.mock(/\/api\/sample\/body-array/, 'post', __test__outputcustomapibodyopenapi3index.sampleBodyArrayPost)
+Mock.mock(/\/api\/sample\/body-object/, 'post', __test__outputcustomapibodyopenapi3index.sampleBodyObjectPost)
+Mock.mock(/\/api\/sample\/content-type/, 'post', __test__outputcustomapibodyopenapi3index.sampleContentTypePost)
+Mock.mock(/\/api\/sample\/cookie/, 'get', __test__outputcustomapibodyopenapi3index.sampleCookieGet)
+Mock.mock(/\/api\/sample\/empty/, 'get', __test__outputcustomapibodyopenapi3index.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__outputcustomapibodyopenapi3index.sampleFormDataArrayPost)
+Mock.mock(
+  /\/api\/sample\/mixed-path-body\/.*/,
+  'post',
+  __test__outputcustomapibodyopenapi3index.sampleMixedPathBodyIdPost
+)
+Mock.mock(
+  /\/api\/sample\/output-array-primitive/,
+  'get',
+  __test__outputcustomapibodyopenapi3index.sampleOutputArrayPrimitiveGet
+)
+Mock.mock(/\/api\/sample\/output-boolean/, 'get', __test__outputcustomapibodyopenapi3index.sampleOutputBooleanGet)
+Mock.mock(/\/api\/sample\/output-empty/, 'get', __test__outputcustomapibodyopenapi3index.sampleOutputEmptyGet)
+Mock.mock(/\/api\/sample\/output-int64/, 'get', __test__outputcustomapibodyopenapi3index.sampleOutputInt64Get)
+Mock.mock(/\/api\/sample\/output-number/, 'get', __test__outputcustomapibodyopenapi3index.sampleOutputNumberGet)
+Mock.mock(/\/api\/sample\/output-string/, 'get', __test__outputcustomapibodyopenapi3index.sampleOutputStringGet)
+Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__outputcustomapibodyopenapi3index.samplePrimitiveParamsGet)
+Mock.mock(/\/api\/sample\/query-body/, 'post', __test__outputcustomapibodyopenapi3index.sampleQueryBodyPost)
+Mock.mock(/\/api\/sms\/create\/.*/, 'get', __test__outputcustomapibodyopenapi3index.smsCreateVerificationEnumGet)
+Mock.mock(
+  /\/api\/test\/recommendBusinessTest/,
+  'post',
+  __test__outputcustomapibodyopenapi3index.testRecommendBusinessTestPost
+)
+Mock.mock(/\/api\/todo\/event\/list/, 'get', __test__outputcustomapibodyopenapi3index.todoEventListGet)
+Mock.mock(/\/api\/user\/list/, 'get', __test__outputcustomapibodyopenapi3index.userListGet)
