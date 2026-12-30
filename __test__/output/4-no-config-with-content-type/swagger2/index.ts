@@ -15,14 +15,7 @@ export function emoCenterApiEnterpriseListGet(data: {
   // 市
   city?: string
   // UN_COOPERATE("未合作"), IN_COOPERATE("合作中"), EXPIRE_COOPERATE("合作到期"), TERMINATE_COOPERATING("终止合作中"), TERMINATE_LOG_OFF("终止待注销"), FORWARD_LOG_OFF("终止已注销"), EXPIRE_LOG_OFF("到期已注销"),
-  cooperateStatus?:
-    | 'EXPIRE_COOPERATE'
-    | 'EXPIRE_LOG_OFF'
-    | 'FORWARD_LOG_OFF'
-    | 'IN_COOPERATE'
-    | 'TERMINATE_COOPERATING'
-    | 'TERMINATE_LOG_OFF'
-    | 'UN_COOPERATE'
+  cooperateStatus?: 'EXPIRE_COOPERATE' | 'IN_COOPERATE' | 'UN_COOPERATE'
 }): Promise<ApiResponseComPageXiLanHuaLieBiao> {
   return myRequest.get('/emo-center/api/enterprise/list', data)
 }
@@ -41,7 +34,6 @@ export function emoCenterAuthExecutePut(data: any): Promise<ApiResponseVoid> {
 /** 入参为 int64 query，出参是数组 */
 export function emoCenterEffectiveDeptGet(data: {
   platformEnterpriseId?: string
-  platformSkyId?: string
 }): Promise<EarthDeptMetaRespeFanHuiMoXing[]> {
   return myRequest.get('/api/emo-center/effective/dept', data)
 }
@@ -159,13 +151,24 @@ export function samplePathBodyIdPost(data: { id?: string; req?: HappyPlanAddCust
   return myRequest.post(`/api/sample/path-body/${id}`, req)
 }
 
-/** 入参覆盖 number、boolean、date-time、枚举与数组 */
+/** 10 个入参，含 10 个枚举值；覆盖 number、boolean、date-time、枚举与数组 */
 export function samplePrimitiveParamsGet(data: {
   createdAt?: string
   enabled?: boolean
   id?: string
+  keyword?: string
   ratio?: number
-  status?: 'CLOSED' | 'OPEN'
+  status?:
+    | 'CANCELLED'
+    | 'CLOSED'
+    | 'COMPLETED'
+    | 'DRAFT'
+    | 'EXPIRED'
+    | 'FAILED'
+    | 'OPEN'
+    | 'PENDING'
+    | 'PROCESSING'
+    | 'REJECTED'
   tags?: string[]
 }): Promise<ApiResponseObject> {
   return myRequest.get('/api/sample/primitive-params', data)

@@ -101,13 +101,24 @@ export function samplePathBodyIdPost(data: { id?: string; req?: UpdateUserReq })
   return myRequest.post(`/api/sample/path-body/${id}`, req)
 }
 
-/** 入参覆盖 number、boolean、date-time、枚举与数组 */
+/** 10 个入参，含 10 个枚举值；覆盖 number、boolean、date-time、枚举与数组 */
 export function samplePrimitiveParamsGet(data: {
   createdAt?: string
   enabled?: boolean
   id?: string
+  keyword?: string
   ratio?: number
-  status?: 'CLOSED' | 'OPEN'
+  status?:
+    | 'CANCELLED'
+    | 'CLOSED'
+    | 'COMPLETED'
+    | 'DRAFT'
+    | 'EXPIRED'
+    | 'FAILED'
+    | 'OPEN'
+    | 'PENDING'
+    | 'PROCESSING'
+    | 'REJECTED'
   tags?: string[]
 }): Promise<ApiResponseObject> {
   return myRequest.get('/api/sample/primitive-params', data)
@@ -136,19 +147,7 @@ export function smsCreateVerificationEnumGet(data: {
   // 唯一标示uuid
   uuid?: string
   // 业务类型
-  verificationEnum?:
-    | 'ACTIVITY_BINDING'
-    | 'AUDIT_PASS'
-    | 'AUDIT_REFUSE'
-    | 'CHANNEL_LOGIN'
-    | 'INVITE_LOGIN'
-    | 'LOGIN'
-    | 'PHONE_VALIDATE'
-    | 'REGISTER'
-    | 'RETRIEVE_PASSWORD'
-    | 'SUPER_ACCEPT'
-    | 'SUPER_TRANSFER'
-    | 'UPDATE_PASSWORD'
+  verificationEnum?: 'AUDIT_PASS' | 'LOGIN' | 'REGISTER'
 }): Promise<ApiResponseMapStringObject> {
   const { uuid, verificationEnum } = data
   return myRequest.get(`/api/sms/create/${verificationEnum}`, { uuid })
@@ -160,11 +159,7 @@ export function testRecommendBusinessTestPost(data: RecommendBusinessPlanDTO): P
 }
 
 /** 入参含 int32 与 int64，且出参为嵌套模型 */
-export function todoEventListGet(data: {
-  id?: string
-  page?: number
-  size?: number
-}): Promise<ApiResponseComPageToDoEventResp> {
+export function todoEventListGet(data: { id?: string; page?: number }): Promise<ApiResponseComPageToDoEventResp> {
   return myRequest.get('/api/todo/event/list', data)
 }
 

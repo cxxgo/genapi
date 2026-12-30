@@ -3,10 +3,8 @@ export function ApiResponseObject() {
   return {
     code: 200,
     data: '',
-    msg: '@string(5,50)',
     success: '@boolean',
     timestamp: '@datetime',
-    traceId: '@guid',
   }
 }
 export function ApiResponseUserResp() {

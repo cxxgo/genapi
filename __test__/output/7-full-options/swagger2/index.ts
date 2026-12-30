@@ -64,14 +64,25 @@ export function apiSamplePathBodyIdPost(
   return request.post(`/prefix/api/sample/path-body/${id}`, req, config)
 }
 
-/** 入参覆盖 number、boolean、date-time、枚举与数组 */
+/** 10 个入参，含 10 个枚举值；覆盖 number、boolean、date-time、枚举与数组 */
 export function apiSamplePrimitiveParamsGet(
   data: {
     createdAt?: string
     enabled?: boolean
     id?: number
+    keyword?: string
     ratio?: number
-    status?: 'CLOSED' | 'OPEN'
+    status?:
+      | 'CANCELLED'
+      | 'CLOSED'
+      | 'COMPLETED'
+      | 'DRAFT'
+      | 'EXPIRED'
+      | 'FAILED'
+      | 'OPEN'
+      | 'PENDING'
+      | 'PROCESSING'
+      | 'REJECTED'
     tags?: string[]
   },
   config?: any

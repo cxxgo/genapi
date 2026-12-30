@@ -7,19 +7,7 @@ export function smsCreateVerificationEnumGet(
     // 唯一标示uuid
     uuid?: string
     // 业务类型
-    verificationEnum?:
-      | 'ACTIVITY_BINDING'
-      | 'AUDIT_PASS'
-      | 'AUDIT_REFUSE'
-      | 'CHANNEL_LOGIN'
-      | 'INVITE_LOGIN'
-      | 'LOGIN'
-      | 'PHONE_VALIDATE'
-      | 'REGISTER'
-      | 'RETRIEVE_PASSWORD'
-      | 'SUPER_ACCEPT'
-      | 'SUPER_TRANSFER'
-      | 'UPDATE_PASSWORD'
+    verificationEnum?: 'AUDIT_PASS' | 'LOGIN' | 'REGISTER'
   },
   config?: any
 ): Promise<ApiResponseMapStringObject> {

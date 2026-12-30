@@ -132,7 +132,8 @@
               }
             }
           }
-        }
+        },
+        "parameters": []
       }
     },
     "/api/sample/cookie": {
@@ -207,7 +208,8 @@
               }
             }
           }
-        }
+        },
+        "parameters": []
       }
     },
     "/api/sample/all-path/{tenantId}/{userId}": {
@@ -273,7 +275,8 @@
             }
           }
         },
-        "summary": "入参为单个 in body（定义引用），路径命中 exclude 规则"
+        "summary": "入参为单个 in body（定义引用），路径命中 exclude 规则",
+        "parameters": []
       }
     },
     "/api/user/list": {
@@ -293,7 +296,8 @@
               }
             }
           }
-        }
+        },
+        "parameters": []
       }
     },
     "/api/sms/create/{verificationEnum}": {
@@ -323,16 +327,7 @@
               "enum": [
                 "LOGIN",
                 "REGISTER",
-                "UPDATE_PASSWORD",
-                "RETRIEVE_PASSWORD",
-                "INVITE_LOGIN",
-                "PHONE_VALIDATE",
-                "SUPER_TRANSFER",
-                "SUPER_ACCEPT",
-                "AUDIT_PASS",
-                "AUDIT_REFUSE",
-                "CHANNEL_LOGIN",
-                "ACTIVITY_BINDING"
+                "AUDIT_PASS"
               ]
             }
           }
@@ -376,16 +371,6 @@
               "type": "integer",
               "format": "int32",
               "default": 1
-            }
-          },
-          {
-            "name": "size",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "integer",
-              "format": "int32",
-              "default": 10
             }
           }
         ],
@@ -484,7 +469,8 @@
               }
             }
           }
-        }
+        },
+        "parameters": []
       }
     },
     "/api/sample/form-data-array": {
@@ -525,12 +511,13 @@
               }
             }
           }
-        }
+        },
+        "parameters": []
       }
     },
     "/api/sample/primitive-params": {
       "get": {
-        "summary": "入参覆盖 number、boolean、date-time、枚举与数组",
+        "summary": "10 个入参，含 10 个枚举值；覆盖 number、boolean、date-time、枚举与数组",
         "parameters": [
           {
             "name": "id",
@@ -570,7 +557,15 @@
               "type": "string",
               "enum": [
                 "OPEN",
-                "CLOSED"
+                "CLOSED",
+                "PENDING",
+                "PROCESSING",
+                "REJECTED",
+                "CANCELLED",
+                "EXPIRED",
+                "FAILED",
+                "COMPLETED",
+                "DRAFT"
               ]
             }
           },
@@ -607,6 +602,13 @@
               "items": {
                 "type": "string"
               }
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -648,7 +650,8 @@
               }
             }
           }
-        }
+        },
+        "parameters": []
       }
     },
     "/api/sample/output-string": {
@@ -665,7 +668,8 @@
               }
             }
           }
-        }
+        },
+        "parameters": []
       }
     },
     "/api/sample/output-boolean": {
@@ -682,7 +686,8 @@
               }
             }
           }
-        }
+        },
+        "parameters": []
       }
     },
     "/api/sample/output-array-primitive": {
@@ -702,7 +707,8 @@
               }
             }
           }
-        }
+        },
+        "parameters": []
       }
     },
     "/api/sample/output-empty": {
@@ -712,7 +718,8 @@
           "204": {
             "description": "No Content"
           }
-        }
+        },
+        "parameters": []
       }
     },
     "/api/sample/output-number": {
@@ -729,7 +736,8 @@
               }
             }
           }
-        }
+        },
+        "parameters": []
       }
     },
     "/api/sample/output-int64": {
@@ -747,7 +755,8 @@
               }
             }
           }
-        }
+        },
+        "parameters": []
       }
     },
     "/api/sample/special-comment": {
@@ -902,18 +911,9 @@
       "ApiResponseComPageToDoEventResp": {
         "type": "object",
         "properties": {
-          "success": {
-            "type": "boolean"
-          },
-          "msg": {
-            "type": "string"
-          },
           "code": {
             "type": "integer",
             "format": "int32"
-          },
-          "traceId": {
-            "type": "string"
           },
           "data": {
             "$ref": "#/components/schemas/ComPageToDoEventResp"
@@ -940,10 +940,6 @@
           "size": {
             "type": "integer",
             "format": "int64"
-          },
-          "current": {
-            "type": "integer",
-            "format": "int64"
           }
         }
       },
@@ -955,23 +951,9 @@
             "description": "事件ID",
             "format": "int64"
           },
-          "operatorId": {
-            "type": "integer",
-            "description": "操作人ID",
-            "format": "int64"
-          },
           "operator": {
             "type": "string",
             "description": "操作人姓名"
-          },
-          "operatorAvatar": {
-            "type": "string",
-            "description": "操作人头像"
-          },
-          "toDoId": {
-            "type": "integer",
-            "description": "待办ID",
-            "format": "int64"
           },
           "payload": {
             "oneOf": [
@@ -991,13 +973,7 @@
             "description": "事件类型: CREATED-创建，CREATED_SUB-创建子待办，FORWARD-转办，UPDATED-更新，FINISHED-完成，REOPENED-重启，COMMENTED-评论，DELETED-删除，CLOSED-关闭",
             "enum": [
               "CREATED",
-              "CREATED_SUB",
-              "UPDATED",
-              "FINISHED",
-              "REOPENED",
               "FORWARDED",
-              "COMMENTED",
-              "DELETED",
               "CLOSED"
             ]
           },
@@ -1045,9 +1021,6 @@
                 "type": "integer",
                 "format": "int64"
               },
-              "userName": {
-                "type": "string"
-              },
               "owners": {
                 "type": "array",
                 "items": {
@@ -1094,9 +1067,6 @@
       "Attach": {
         "type": "object",
         "properties": {
-          "fileName": {
-            "type": "string"
-          },
           "fileUrl": {
             "type": "string"
           }
@@ -1129,90 +1099,15 @@
             "type": "string",
             "format": "date-time"
           },
-          "createId": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "createName": {
-            "type": "string"
-          },
-          "modified": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "updateId": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "updateName": {
-            "type": "string"
-          },
-          "isDelete": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "tenantId": {
-            "type": "integer",
-            "format": "int64"
-          },
           "tenantType": {
             "type": "string",
             "enum": [
               "ENTERPRISE",
-              "PLATFORM",
-              "PERSON",
-              "WORKROOM"
+              "PLATFORM"
             ]
-          },
-          "tenantName": {
-            "type": "string"
-          },
-          "entry": {
-            "type": "string"
-          },
-          "parentId": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "assignId": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "assignName": {
-            "type": "string"
           },
           "isNotice": {
             "type": "boolean"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "GENERAL",
-              "ENGINEERING",
-              "SCIENTIFIC",
-              "FINANCE",
-              "OA",
-              "MARKET",
-              "CA",
-              "DETECTION",
-              "BUSINESS",
-              "PSI",
-              "CDE",
-              "SIGN",
-              "FIR",
-              "QA",
-              "FDD",
-              "SYSTEM",
-              "AUDIT",
-              "ADMIN",
-              "OTHER"
-            ]
-          },
-          "relKey": {
-            "type": "string"
-          },
-          "content": {
-            "type": "string"
           },
           "deadline": {
             "type": "string",
@@ -1238,22 +1133,9 @@
           "workload": {
             "type": "number"
           },
-          "entryLimited": {
-            "type": "boolean"
-          },
           "priority": {
             "type": "integer",
             "format": "int32"
-          },
-          "hasSub": {
-            "type": "boolean"
-          },
-          "finishTrigger": {
-            "type": "string",
-            "enum": [
-              "ANY_OWNER",
-              "ALL_OWNER"
-            ]
           }
         }
       },
@@ -1280,14 +1162,6 @@
           "userName": {
             "type": "string",
             "description": "用户姓名"
-          },
-          "deptCode": {
-            "type": "string",
-            "description": "部门编号"
-          },
-          "deptName": {
-            "type": "string",
-            "description": "部门名称"
           },
           "toDoState": {
             "type": "string",
@@ -1326,15 +1200,9 @@
           "success": {
             "type": "boolean"
           },
-          "msg": {
-            "type": "string"
-          },
           "code": {
             "type": "integer",
             "format": "int32"
-          },
-          "traceId": {
-            "type": "string"
           },
           "data": {
             "type": "object"
@@ -1348,28 +1216,15 @@
       "ApiResponseMapStringObject": {
         "type": "object",
         "properties": {
-          "success": {
-            "type": "boolean"
-          },
-          "msg": {
-            "type": "string"
-          },
           "code": {
             "type": "integer",
             "format": "int32"
-          },
-          "traceId": {
-            "type": "string"
           },
           "data": {
             "type": "object",
             "additionalProperties": {
               "type": "object"
             }
-          },
-          "timestamp": {
-            "type": "integer",
-            "format": "int64"
           }
         }
       },
@@ -1377,10 +1232,6 @@
         "type": "object",
         "properties": {
           "tenantId": {
-            "type": "integer",
-            "format": "int64"
-          },
-          "handlerId": {
             "type": "integer",
             "format": "int64"
           },
@@ -1392,10 +1243,6 @@
             "format": "date"
           },
           "maxCount": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "currentCount": {
             "type": "integer",
             "format": "int32"
           },

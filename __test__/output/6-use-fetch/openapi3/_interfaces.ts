@@ -1,26 +1,17 @@
 export interface ApiResponseComPageToDoEventResp {
   code?: number
   data?: ComPageToDoEventResp
-  msg?: string
-  success?: boolean
   timestamp?: string
-  traceId?: string
 }
 export interface ApiResponseMapStringObject {
   code?: number
   data?: any
-  msg?: string
-  success?: boolean
-  timestamp?: string
-  traceId?: string
 }
 export interface ApiResponseObject {
   code?: number
   data?: any
-  msg?: string
   success?: boolean
   timestamp?: string
-  traceId?: string
 }
 export interface ApiResponseUserResp {
   code?: number
@@ -28,15 +19,12 @@ export interface ApiResponseUserResp {
   msg?: string
 }
 export interface ComPageToDoEventResp {
-  current?: string
   records?: ToDoEventResp[]
   size?: string
   total?: string
 }
 export interface RecommendBusinessPlanDTO {
-  currentCount?: number
   distance?: string
-  handlerId?: string
   handlerName?: string
   maxCount?: number
   planDate?: string
@@ -52,25 +40,10 @@ export interface ToDoEventResp {
   /** 事件ID */
   id?: string
   /** 事件类型: CREATED-创建，CREATED_SUB-创建子待办，FORWARD-转办，UPDATED-更新，FINISHED-完成，REOPENED-重启，COMMENTED-评论，DELETED-删除，CLOSED-关闭 */
-  identifier?:
-    | 'CLOSED'
-    | 'COMMENTED'
-    | 'CREATED'
-    | 'CREATED_SUB'
-    | 'DELETED'
-    | 'FINISHED'
-    | 'FORWARDED'
-    | 'REOPENED'
-    | 'UPDATED'
+  identifier?: 'CLOSED' | 'CREATED' | 'FORWARDED'
   /** 操作人姓名 */
   operator?: string
-  /** 操作人头像 */
-  operatorAvatar?: string
-  /** 操作人ID */
-  operatorId?: string
   payload?: any
-  /** 待办ID */
-  toDoId?: string
 }
 export interface UpdateUserReq {
   /** 姓名 */

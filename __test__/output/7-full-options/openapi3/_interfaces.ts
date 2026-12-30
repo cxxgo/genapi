@@ -1,10 +1,8 @@
 export interface ApiResponseObject {
   code?: string
   data?: any
-  msg?: string
   success?: boolean
   timestamp?: number
-  traceId?: string
 }
 export interface ApiResponseUserResp {
   code?: string

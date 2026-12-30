@@ -12,14 +12,7 @@ export function emoCenterApiEnterpriseListGet(
     // 市
     city?: string
     // UN_COOPERATE("未合作"), IN_COOPERATE("合作中"), EXPIRE_COOPERATE("合作到期"), TERMINATE_COOPERATING("终止合作中"), TERMINATE_LOG_OFF("终止待注销"), FORWARD_LOG_OFF("终止已注销"), EXPIRE_LOG_OFF("到期已注销"),
-    cooperateStatus?:
-      | 'EXPIRE_COOPERATE'
-      | 'EXPIRE_LOG_OFF'
-      | 'FORWARD_LOG_OFF'
-      | 'IN_COOPERATE'
-      | 'TERMINATE_COOPERATING'
-      | 'TERMINATE_LOG_OFF'
-      | 'UN_COOPERATE'
+    cooperateStatus?: 'EXPIRE_COOPERATE' | 'IN_COOPERATE' | 'UN_COOPERATE'
   },
   config?: any
 ): Promise<ApiResponseComPageXiLanHuaLieBiao> {
@@ -42,7 +35,7 @@ export function emoCenterAuthExecutePut(data: any, config?: any): Promise<ApiRes
 
 /** 入参为 int64 query，出参是数组 */
 export function emoCenterEffectiveDeptGet(
-  data: { platformEnterpriseId?: string; platformSkyId?: string },
+  data: { platformEnterpriseId?: string },
   config?: any
 ): Promise<EarthDeptMetaRespeFanHuiMoXing[]> {
   return request.get('/api/emo-center/effective/dept', data, config)
