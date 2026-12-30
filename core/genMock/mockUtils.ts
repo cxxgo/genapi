@@ -72,7 +72,7 @@ export function getFieldMockStr({ name, type, fieldRules }) {
   else if (type === 'boolean') {
     mockStr = '@boolean'
   }
-  else if (type === 'any' || type === 'unknown' || type === 'File') {
+  else if (type === 'any' || type === 'File') {
     mockStr = ''
   }
   else {

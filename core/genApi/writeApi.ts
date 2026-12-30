@@ -54,7 +54,7 @@ export async function writeApi(
         method,
         summary,
         parameters: sortByName([...(parameters || [])], 'name'),
-        outputInterface: isInvalidInterface || !outputInterface ? 'unknown' : outputInterface, // 出参不存在，处理成 unknown
+        outputInterface: isInvalidInterface || !outputInterface ? 'any' : outputInterface, // 出参不存在，处理成 any
         outputType,
         paramGroups,
         requestContentType,
@@ -173,7 +173,7 @@ export function renderApiParams(paramGroups: IApiParamGroups, url: string): IRen
       break
     }
     case 'raw': {
-      signature = 'data?:unknown'
+      signature = 'data?:any'
       requestData = 'data'
       break
     }
@@ -197,7 +197,7 @@ export function createApiBodyContext(
 ): IApiBodyContext {
   const { configParam = DEFAULT_CONFIG_PARAM, withContentTypeHeader = false } = options
   const rendered = renderApiParams(data.paramGroups, data.url)
-  const returnType = `${data.outputInterface || 'unknown'}${data.outputType === 'array' ? '[]' : ''}`
+  const returnType = `${data.outputInterface || 'any'}${data.outputType === 'array' ? '[]' : ''}`
   // 第三参需透传给用户的请求封装（如 AxiosRequestConfig）并支持展开，默认 any 作为透传位
   const configParamStr = configParam ? `${configParam.name}?: ${configParam.type}` : ''
   const hasContentTypeHeader = withContentTypeHeader && data.requestContentType === 'multipart/form-data'

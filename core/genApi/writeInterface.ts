@@ -17,11 +17,11 @@ export async function writeInterface(interfaces: IInterface[], config: { outputD
         }
         else {
           if (typeIsInterface(it.type)) {
-            // 没找到则处理成 unknown, 防止后端接口写了错误的 interface
-            theType = isExistInterface(it.type, interfaces) ? it.type : 'unknown'
+            // 没找到则处理成 any, 防止后端接口写了错误的 interface
+            theType = isExistInterface(it.type, interfaces) ? it.type : 'any'
           }
           else {
-            theType = it.type || 'unknown'
+            theType = it.type || 'any'
           }
         }
 

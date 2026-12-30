@@ -146,12 +146,12 @@ import { createApiBody } from '@cxxgo/genapi'
 | method             | 请求方法（小写，如 `get`、`post`）                                   |
 | summary            | 服务端写的接口注释，可能为空字符串                                   |
 | name               | 接口名称（`apiName` 规则生成的结果，默认带 method 后缀）             |
-| outputInterface    | 接口出参的元素类型（数组出参时为 `items` 类型），无对应模型时为 `unknown` |
+| outputInterface    | 接口出参的元素类型（数组出参时为 `items` 类型），无对应模型时为 `any` |
 | outputType         | 出参类型：`object` 或 `array`；为 `array` 时返回类型追加 `[]`        |
 | parameters         | 接口所有入参（含 `header` / `cookie`，按 `name` 排序）               |
 | paramGroups        | 结构化参数分组与拼装模式，见上文                                     |
 | requestContentType | 请求头 `Content-Type`，如 `application/json`、`multipart/form-data` |
-| returnType         | 已追加 `[]` 的出参类型，无对应模型时为 `unknown`                    |
+| returnType         | 已追加 `[]` 的出参类型，无对应模型时为 `any`                        |
 | rendered           | `renderApiParams(paramGroups, url)` 的结果，见上文                   |
 | configParam        | 第三参声明，如 `config?: CustomRequestConfig`；无第三参时为空字符串  |
 | configArg          | 第三参实参，如 `config` 或含 `Content-Type` 合并的对象               |
@@ -214,7 +214,7 @@ import { createApiBody } from '@cxxgo/genapi'
 | long、int64、Int64、double、string、String、byte、uuid、date、date-time、Date、uri、url | string |
 | boolean、Boolean | boolean |
 | file、binary | File |
-| object、Object | unknown |
+| object、Object | any |
 
 自定义示例（顶层或站点级均可配置）：
 
@@ -226,7 +226,7 @@ import { createApiBody } from '@cxxgo/genapi'
 }
 ```
 
-映射出的自定义类型会被视为基础类型，不会被误判成 interface 降级为 `unknown`。
+映射出的自定义类型会被视为基础类型，不会被误判成 interface 降级为 `any`。
 
 #### `formatter` 自定义格式化命令
 
@@ -306,7 +306,7 @@ export function userInfoIdGet(data: { id?: string }, config?: any): Promise<Exam
 }
 
 /** 用户修改密码 */
-export function userChangePswdPost(data: ExampleModel2, config?: any): Promise<unknown> {
+export function userChangePswdPost(data: ExampleModel2, config?: any): Promise<any> {
   return request.post('/api/user/changePswd', data, config)
 }
 ```

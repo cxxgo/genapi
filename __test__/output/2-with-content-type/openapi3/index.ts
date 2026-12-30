@@ -26,7 +26,7 @@ export function sampleBodyArrayPost(data: UpdateUserReq[], config?: any): Promis
 }
 
 /** 入参 object 降级 any，出参为 File */
-export function sampleBodyObjectPost(data: unknown, config?: any): Promise<File> {
+export function sampleBodyObjectPost(data: any, config?: any): Promise<File> {
   return request.post('/api/sample/body-object', data, config)
 }
 
@@ -87,7 +87,7 @@ export function sampleOutputBooleanGet(config?: any): Promise<boolean> {
 }
 
 /** 响应无 schema 时出参降级为 any */
-export function sampleOutputEmptyGet(config?: any): Promise<unknown> {
+export function sampleOutputEmptyGet(config?: any): Promise<any> {
   return request.get('/api/sample/output-empty', undefined, config)
 }
 

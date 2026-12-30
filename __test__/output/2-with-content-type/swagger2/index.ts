@@ -40,7 +40,7 @@ export function emoCenterApiV1TastyWorkHistoryIdDelete(
 }
 
 /** PUT 请求，入参 body 定义缺失时降级为 any */
-export function emoCenterAuthExecutePut(data: unknown, config?: any): Promise<ApiResponseVoid> {
+export function emoCenterAuthExecutePut(data: any, config?: any): Promise<ApiResponseVoid> {
   return request.put('/api/emo-center/auth/execute', data, config)
 }
 
@@ -64,7 +64,7 @@ export function importBusinessConfigsBusinessKeyGet(
     businessKey?: string
   },
   config?: any
-): Promise<unknown> {
+): Promise<any> {
   const { businessKey } = data
   return request.get(`/api/import/business-configs/${businessKey}`, undefined, config)
 }
@@ -106,7 +106,7 @@ export function sampleBodyArrayPost(data: HappyPlanAddCustomerReq[], config?: an
 }
 
 /** 入参 object 降级 any，出参为 File */
-export function sampleBodyObjectPost(data: unknown, config?: any): Promise<File> {
+export function sampleBodyObjectPost(data: any, config?: any): Promise<File> {
   return request.post('/api/sample/body-object', data, config)
 }
 
@@ -157,7 +157,7 @@ export function sampleOutputBooleanGet(config?: any): Promise<boolean> {
 }
 
 /** 响应无 schema 时出参降级为 any */
-export function sampleOutputEmptyGet(config?: any): Promise<unknown> {
+export function sampleOutputEmptyGet(config?: any): Promise<any> {
   return request.get('/api/sample/output-empty', undefined, config)
 }
 

@@ -1,6 +1,6 @@
 export interface ApiResponseObject {
   code?: string
-  data?: unknown
+  data?: any
   msg?: string
   success?: boolean
   timestamp?: number
@@ -19,7 +19,7 @@ export interface UploadResult {
   url?: string
 }
 export interface UserResp {
-  extra?: unknown
+  extra?: any
   /** 主键 */
   id?: number
   /** 姓名 */

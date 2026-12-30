@@ -79,7 +79,7 @@ export function handleApiModel(
           method,
           summary,
           parameters: allParameters,
-          outputInterface: outputInterface || 'unknown',
+          outputInterface: outputInterface || 'any',
           outputType,
           fileName: theFileName,
           requestContentType,
@@ -191,7 +191,7 @@ function getParameters(parameters: any[], allInterfaces: IInterface[], customerT
       }
       // 是 interface ，但是不存在于 interfaces.ts 中
       if (typeIsInterface(type)) {
-        type = isExistInterface(type, allInterfaces) ? type : 'unknown'
+        type = isExistInterface(type, allInterfaces) ? type : 'any'
       }
       const enums = item.enum && Array.isArray(item.enum)
         ? item.enum
@@ -202,7 +202,7 @@ function getParameters(parameters: any[], allInterfaces: IInterface[], customerT
         description: item.description || schema.description || '', // 注释
         in: item.in, // 可能值： body ,header, query, path, formData...
         isArray,
-        type: type || 'unknown',
+        type: type || 'any',
         enums,
       }
     })

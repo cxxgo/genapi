@@ -92,7 +92,7 @@ export interface IApiBodyParam {
  * - all-path：全部为 path 参数，形参为 data: { ... }，解构路径变量，不传请求数据
  * - query-body：全部为 query / body / formData 参数，形参为 data: { ... }，请求数据为 data
  * - mixed：含 path 参数，其余为 query / body / formData，形参为 data: { ... }，解构路径变量并传非路径参数
- * - raw：以上均不满足的兜底情况，形参为 data?: unknown，请求数据为 data
+ * - raw：以上均不满足的兜底情况，形参为 data?: any，请求数据为 data
  */
 export type ApiParamMode = 'empty' | 'single-body' | 'all-path' | 'query-body' | 'mixed' | 'raw'
 
@@ -130,7 +130,7 @@ export interface IRenderedApiParams {
 
 /** createApiBody / apiBody 回调可用的结构化上下文（IApiBodyParam 的超集） */
 export interface IApiBodyContext extends IApiBodyParam {
-  /** 已追加 [] 的出参类型，无对应模型时为 unknown */
+  /** 已追加 [] 的出参类型，无对应模型时为 any */
   returnType: string
   /** renderApiParams(paramGroups, url) 的渲染结果 */
   rendered: IRenderedApiParams
@@ -183,7 +183,7 @@ export interface IParams {
   in: 'header' | 'body' | 'query' | 'path' | 'formData' | 'cookie'
   /** 是否是数组 */
   isArray: boolean
-  /** 入参类型，可能值：string, number, boolean, unknown, void, File, UserInterface... */
+  /** 入参类型，可能值：string, number, boolean, any, void, File, UserInterface... */
   type: string
   /** 枚举值 */
   enums?: Array<string | number>

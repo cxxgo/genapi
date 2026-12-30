@@ -1,6 +1,6 @@
 export interface ApiResponseObject {
   code?: string
-  data?: unknown
+  data?: any
   msg?: string
   success?: boolean
   timestamp?: number
@@ -16,5 +16,5 @@ export interface HappyPlanAddCustomerReq {
   /** 待添加机器人数据 */
   addCustomerList?: HappyPlanAddCustomerListReq[]
   /** 日期 */
-  dateList?: unknown[]
+  dateList?: any[]
 }

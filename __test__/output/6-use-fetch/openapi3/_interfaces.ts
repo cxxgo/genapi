@@ -8,7 +8,7 @@ export interface ApiResponseComPageToDoEventResp {
 }
 export interface ApiResponseMapStringObject {
   code?: number
-  data?: unknown
+  data?: any
   msg?: string
   success?: boolean
   timestamp?: string
@@ -16,7 +16,7 @@ export interface ApiResponseMapStringObject {
 }
 export interface ApiResponseObject {
   code?: number
-  data?: unknown
+  data?: any
   msg?: string
   success?: boolean
   timestamp?: string
@@ -68,7 +68,7 @@ export interface ToDoEventResp {
   operatorAvatar?: string
   /** 操作人ID */
   operatorId?: string
-  payload?: unknown
+  payload?: any
   /** 待办ID */
   toDoId?: string
 }
@@ -80,7 +80,7 @@ export interface UploadResult {
   url?: string
 }
 export interface UserResp {
-  extra?: unknown
+  extra?: any
   /** 主键 */
   id?: string
   /** 姓名 */

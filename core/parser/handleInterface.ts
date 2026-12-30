@@ -87,13 +87,13 @@ function handleInterfaceModal(obj: any, typeMap: TypeMap): Omit<IInterface, 'nam
 
   return {
     isArray, // 是否是数组
-    type: theType || 'unknown',
+    type: theType || 'any',
     description: handleDescription(obj?.description),
     enums: obj?.enum && Array.isArray(obj.enum) ? obj.enum : undefined,
   }
 }
 
-/** 处理 items / $ref / 简单类型；oneOf、anyOf 暂降级为 unknown */
+/** 处理 items / $ref / 简单类型；oneOf、anyOf 暂降级为 any */
 function handleItemsType(obj: any, typeMap: TypeMap) {
   if (!obj || typeof obj !== 'object')
     return ''
@@ -105,7 +105,7 @@ function handleItemsType(obj: any, typeMap: TypeMap) {
     return getSchemaRefName(obj)
   }
   else if (obj.oneOf || obj.anyOf) {
-    return 'unknown'
+    return 'any'
   }
   else {
     return simpleTypeMap(obj.format || obj.type, typeMap)

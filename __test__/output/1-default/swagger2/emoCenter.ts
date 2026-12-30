@@ -36,7 +36,7 @@ export function emoCenterApiV1TastyWorkHistoryIdDelete(
 }
 
 /** PUT 请求，入参 body 定义缺失时降级为 any */
-export function emoCenterAuthExecutePut(data: unknown, config?: any): Promise<ApiResponseVoid> {
+export function emoCenterAuthExecutePut(data: any, config?: any): Promise<ApiResponseVoid> {
   return request.put('/api/emo-center/auth/execute', data, config)
 }
 

@@ -43,7 +43,7 @@ export function emoCenterApiV1TastyWorkHistoryIdDelete(data: { id?: string }, us
 }
 
 /** PUT 请求，入参 body 定义缺失时降级为 any */
-export function emoCenterAuthExecutePut(data?: MaybeRef<unknown>, useFetchOptions?: UseFetchOptions) {
+export function emoCenterAuthExecutePut(data?: MaybeRef<any>, useFetchOptions?: UseFetchOptions) {
   return usePut<ApiResponseVoid>(`/api/emo-center/auth/execute`, data, useFetchOptions)
 }
 
@@ -69,7 +69,7 @@ export function importBusinessConfigsBusinessKeyGet(
   useFetchOptions?: UseFetchOptions
 ) {
   const { businessKey } = data
-  return useGet<unknown>(`/api/import/business-configs/${businessKey}`, undefined, useFetchOptions)
+  return useGet<any>(`/api/import/business-configs/${businessKey}`, undefined, useFetchOptions)
 }
 
 /** PUT 请求，入参既有 in path 又有 in formData，有 contentType */
@@ -105,7 +105,7 @@ export function sampleBodyArrayPost(data?: MaybeRef<HappyPlanAddCustomerReq[]>, 
 }
 
 /** 入参 object 降级 any，出参为 File */
-export function sampleBodyObjectPost(data?: MaybeRef<unknown>, useFetchOptions?: UseFetchOptions) {
+export function sampleBodyObjectPost(data?: MaybeRef<any>, useFetchOptions?: UseFetchOptions) {
   return usePost<File>(`/api/sample/body-object`, data, useFetchOptions)
 }
 
@@ -145,7 +145,7 @@ export function sampleOutputBooleanGet(useFetchOptions?: UseFetchOptions) {
 
 /** 响应无 schema 时出参降级为 any */
 export function sampleOutputEmptyGet(useFetchOptions?: UseFetchOptions) {
-  return useGet<unknown>(`/api/sample/output-empty`, undefined, useFetchOptions)
+  return useGet<any>(`/api/sample/output-empty`, undefined, useFetchOptions)
 }
 
 /** 出参为 integer/int64，按 type 映射为 number */

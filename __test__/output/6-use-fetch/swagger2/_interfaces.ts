@@ -16,7 +16,7 @@ export interface ApiResponseComPageXiLanHuaLieBiao {
 }
 export interface ApiResponseObject {
   code?: number
-  data?: unknown
+  data?: any
   msg?: string
   success?: boolean
   timestamp?: string
@@ -72,7 +72,7 @@ export interface HappyPlanAddCustomerReq {
   /** 待添加机器人数据 */
   addCustomerList?: HappyPlanAddCustomerListReq[]
   /** 日期 */
-  dateList?: unknown[]
+  dateList?: any[]
 }
 export interface NvWaBuTianLaoBing {
   /** 补充说明 */

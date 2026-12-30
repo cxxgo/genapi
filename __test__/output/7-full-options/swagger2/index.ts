@@ -16,7 +16,7 @@ export function apiSampleBodyArrayPost(data: HappyPlanAddCustomerReq[], config?:
 }
 
 /** 入参 object 降级 any，出参为 File */
-export function apiSampleBodyObjectPost(data: unknown, config?: any): Promise<File> {
+export function apiSampleBodyObjectPost(data: any, config?: any): Promise<File> {
   return request.post('/prefix/api/sample/body-object', data, config)
 }
 

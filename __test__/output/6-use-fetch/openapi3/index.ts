@@ -32,7 +32,7 @@ export function sampleBodyArrayPost(data?: MaybeRef<UpdateUserReq[]>, useFetchOp
 }
 
 /** 入参 object 降级 any，出参为 File */
-export function sampleBodyObjectPost(data?: MaybeRef<unknown>, useFetchOptions?: UseFetchOptions) {
+export function sampleBodyObjectPost(data?: MaybeRef<any>, useFetchOptions?: UseFetchOptions) {
   return usePost<File>(`/api/sample/body-object`, data, useFetchOptions)
 }
 
@@ -85,7 +85,7 @@ export function sampleOutputBooleanGet(useFetchOptions?: UseFetchOptions) {
 
 /** 响应无 schema 时出参降级为 any */
 export function sampleOutputEmptyGet(useFetchOptions?: UseFetchOptions) {
-  return useGet<unknown>(`/api/sample/output-empty`, undefined, useFetchOptions)
+  return useGet<any>(`/api/sample/output-empty`, undefined, useFetchOptions)
 }
 
 /** 出参为 integer/int64，按 type 映射为 number */

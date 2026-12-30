@@ -8,7 +8,7 @@ export function importBusinessConfigsBusinessKeyGet(
     businessKey?: string
   },
   config?: any
-): Promise<unknown> {
+): Promise<any> {
   const { businessKey } = data
   return request.get(`/api/import/business-configs/${businessKey}`, undefined, config)
 }
