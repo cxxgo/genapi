@@ -32,7 +32,7 @@ Mock.mock(/\/api\/sample\/all-path\/.*\/.*/, 'get', __test__output1defaultswagge
 Mock.mock(/\/api\/sample\/body-array/, 'post', __test__output1defaultswagger2sample.sampleBodyArrayPost)
 Mock.mock(/\/api\/sample\/body-object/, 'post', __test__output1defaultswagger2sample.sampleBodyObjectPost)
 Mock.mock(/\/api\/sample\/content-type/, 'post', __test__output1defaultswagger2sample.sampleContentTypePost)
-Mock.mock(/\/api\/sample\/empty/, 'get', __test__output1defaultswagger2sample.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/__empty-path__/, 'get', __test__output1defaultswagger2sample.sampleEmptyPathGet)
 Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__output1defaultswagger2sample.sampleFormDataArrayPost)
 Mock.mock(/\/api\/sample\/mixed-path-body\/.*/, 'post', __test__output1defaultswagger2sample.sampleMixedPathBodyIdPost)
 Mock.mock(
@@ -82,7 +82,7 @@ Mock.mock(/\/api\/sample\/body-array/, 'post', __test__output1defaultopenapi3sam
 Mock.mock(/\/api\/sample\/body-object/, 'post', __test__output1defaultopenapi3sample.sampleBodyObjectPost)
 Mock.mock(/\/api\/sample\/content-type/, 'post', __test__output1defaultopenapi3sample.sampleContentTypePost)
 Mock.mock(/\/api\/sample\/cookie/, 'get', __test__output1defaultopenapi3sample.sampleCookieGet)
-Mock.mock(/\/api\/sample\/empty/, 'get', __test__output1defaultopenapi3sample.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/__empty-path__/, 'get', __test__output1defaultopenapi3sample.sampleEmptyPathGet)
 Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__output1defaultopenapi3sample.sampleFormDataArrayPost)
 Mock.mock(/\/api\/sample\/mixed-path-body\/.*/, 'post', __test__output1defaultopenapi3sample.sampleMixedPathBodyIdPost)
 Mock.mock(
@@ -147,7 +147,7 @@ Mock.mock(
 Mock.mock(/\/api\/sample\/body-array/, 'post', __test__output2withcontenttypeswagger2index.sampleBodyArrayPost)
 Mock.mock(/\/api\/sample\/body-object/, 'post', __test__output2withcontenttypeswagger2index.sampleBodyObjectPost)
 Mock.mock(/\/api\/sample\/content-type/, 'post', __test__output2withcontenttypeswagger2index.sampleContentTypePost)
-Mock.mock(/\/api\/sample\/empty/, 'get', __test__output2withcontenttypeswagger2index.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/__empty-path__/, 'get', __test__output2withcontenttypeswagger2index.sampleEmptyPathGet)
 Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__output2withcontenttypeswagger2index.sampleFormDataArrayPost)
 Mock.mock(
   /\/api\/sample\/mixed-path-body\/.*/,
@@ -181,7 +181,7 @@ Mock.mock(/\/api\/sample\/body-array/, 'post', __test__output2withcontenttypeope
 Mock.mock(/\/api\/sample\/body-object/, 'post', __test__output2withcontenttypeopenapi3index.sampleBodyObjectPost)
 Mock.mock(/\/api\/sample\/content-type/, 'post', __test__output2withcontenttypeopenapi3index.sampleContentTypePost)
 Mock.mock(/\/api\/sample\/cookie/, 'get', __test__output2withcontenttypeopenapi3index.sampleCookieGet)
-Mock.mock(/\/api\/sample\/empty/, 'get', __test__output2withcontenttypeopenapi3index.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/__empty-path__/, 'get', __test__output2withcontenttypeopenapi3index.sampleEmptyPathGet)
 Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__output2withcontenttypeopenapi3index.sampleFormDataArrayPost)
 Mock.mock(
   /\/api\/sample\/mixed-path-body\/.*/,
@@ -242,7 +242,7 @@ Mock.mock(/\/api\/sample\/all-path\/.*\/.*/, 'get', __test__output3noconfigswagg
 Mock.mock(/\/api\/sample\/body-array/, 'post', __test__output3noconfigswagger2index.sampleBodyArrayPost)
 Mock.mock(/\/api\/sample\/body-object/, 'post', __test__output3noconfigswagger2index.sampleBodyObjectPost)
 Mock.mock(/\/api\/sample\/content-type/, 'post', __test__output3noconfigswagger2index.sampleContentTypePost)
-Mock.mock(/\/api\/sample\/empty/, 'get', __test__output3noconfigswagger2index.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/__empty-path__/, 'get', __test__output3noconfigswagger2index.sampleEmptyPathGet)
 Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__output3noconfigswagger2index.sampleFormDataArrayPost)
 Mock.mock(/\/api\/sample\/mixed-path-body\/.*/, 'post', __test__output3noconfigswagger2index.sampleMixedPathBodyIdPost)
 Mock.mock(
@@ -264,7 +264,7 @@ Mock.mock(/\/api\/sample\/body-array/, 'post', __test__output3noconfigopenapi3in
 Mock.mock(/\/api\/sample\/body-object/, 'post', __test__output3noconfigopenapi3index.sampleBodyObjectPost)
 Mock.mock(/\/api\/sample\/content-type/, 'post', __test__output3noconfigopenapi3index.sampleContentTypePost)
 Mock.mock(/\/api\/sample\/cookie/, 'get', __test__output3noconfigopenapi3index.sampleCookieGet)
-Mock.mock(/\/api\/sample\/empty/, 'get', __test__output3noconfigopenapi3index.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/__empty-path__/, 'get', __test__output3noconfigopenapi3index.sampleEmptyPathGet)
 Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__output3noconfigopenapi3index.sampleFormDataArrayPost)
 Mock.mock(/\/api\/sample\/mixed-path-body\/.*/, 'post', __test__output3noconfigopenapi3index.sampleMixedPathBodyIdPost)
 Mock.mock(
@@ -345,7 +345,11 @@ Mock.mock(
   'post',
   __test__output4noconfigwithcontenttypeswagger2index.sampleContentTypePost
 )
-Mock.mock(/\/api\/sample\/empty/, 'get', __test__output4noconfigwithcontenttypeswagger2index.sampleEmptyGet)
+Mock.mock(
+  /\/api\/sample\/__empty-path__/,
+  'get',
+  __test__output4noconfigwithcontenttypeswagger2index.sampleEmptyPathGet
+)
 Mock.mock(
   /\/api\/sample\/form-data-array/,
   'post',
@@ -415,7 +419,11 @@ Mock.mock(
   __test__output4noconfigwithcontenttypeopenapi3index.sampleContentTypePost
 )
 Mock.mock(/\/api\/sample\/cookie/, 'get', __test__output4noconfigwithcontenttypeopenapi3index.sampleCookieGet)
-Mock.mock(/\/api\/sample\/empty/, 'get', __test__output4noconfigwithcontenttypeopenapi3index.sampleEmptyGet)
+Mock.mock(
+  /\/api\/sample\/__empty-path__/,
+  'get',
+  __test__output4noconfigwithcontenttypeopenapi3index.sampleEmptyPathGet
+)
 Mock.mock(
   /\/api\/sample\/form-data-array/,
   'post',
@@ -516,7 +524,7 @@ Mock.mock(
 Mock.mock(/\/api\/sample\/body-array/, 'post', __test__output5customapibodyswagger2index.sampleBodyArrayPost)
 Mock.mock(/\/api\/sample\/body-object/, 'post', __test__output5customapibodyswagger2index.sampleBodyObjectPost)
 Mock.mock(/\/api\/sample\/content-type/, 'post', __test__output5customapibodyswagger2index.sampleContentTypePost)
-Mock.mock(/\/api\/sample\/empty/, 'get', __test__output5customapibodyswagger2index.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/__empty-path__/, 'get', __test__output5customapibodyswagger2index.sampleEmptyPathGet)
 Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__output5customapibodyswagger2index.sampleFormDataArrayPost)
 Mock.mock(
   /\/api\/sample\/mixed-path-body\/.*/,
@@ -546,7 +554,7 @@ Mock.mock(/\/api\/sample\/body-array/, 'post', __test__output5customapibodyopena
 Mock.mock(/\/api\/sample\/body-object/, 'post', __test__output5customapibodyopenapi3index.sampleBodyObjectPost)
 Mock.mock(/\/api\/sample\/content-type/, 'post', __test__output5customapibodyopenapi3index.sampleContentTypePost)
 Mock.mock(/\/api\/sample\/cookie/, 'get', __test__output5customapibodyopenapi3index.sampleCookieGet)
-Mock.mock(/\/api\/sample\/empty/, 'get', __test__output5customapibodyopenapi3index.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/__empty-path__/, 'get', __test__output5customapibodyopenapi3index.sampleEmptyPathGet)
 Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__output5customapibodyopenapi3index.sampleFormDataArrayPost)
 Mock.mock(
   /\/api\/sample\/mixed-path-body\/.*/,
@@ -603,7 +611,7 @@ Mock.mock(/\/api\/sample\/all-path\/.*\/.*/, 'get', __test__output6usefetchswagg
 Mock.mock(/\/api\/sample\/body-array/, 'post', __test__output6usefetchswagger2index.sampleBodyArrayPost)
 Mock.mock(/\/api\/sample\/body-object/, 'post', __test__output6usefetchswagger2index.sampleBodyObjectPost)
 Mock.mock(/\/api\/sample\/content-type/, 'post', __test__output6usefetchswagger2index.sampleContentTypePost)
-Mock.mock(/\/api\/sample\/empty/, 'get', __test__output6usefetchswagger2index.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/__empty-path__/, 'get', __test__output6usefetchswagger2index.sampleEmptyPathGet)
 Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__output6usefetchswagger2index.sampleFormDataArrayPost)
 Mock.mock(/\/api\/sample\/mixed-path-body\/.*/, 'post', __test__output6usefetchswagger2index.sampleMixedPathBodyIdPost)
 Mock.mock(
@@ -625,7 +633,7 @@ Mock.mock(/\/api\/sample\/body-array/, 'post', __test__output6usefetchopenapi3in
 Mock.mock(/\/api\/sample\/body-object/, 'post', __test__output6usefetchopenapi3index.sampleBodyObjectPost)
 Mock.mock(/\/api\/sample\/content-type/, 'post', __test__output6usefetchopenapi3index.sampleContentTypePost)
 Mock.mock(/\/api\/sample\/cookie/, 'get', __test__output6usefetchopenapi3index.sampleCookieGet)
-Mock.mock(/\/api\/sample\/empty/, 'get', __test__output6usefetchopenapi3index.sampleEmptyGet)
+Mock.mock(/\/api\/sample\/__empty-path__/, 'get', __test__output6usefetchopenapi3index.sampleEmptyPathGet)
 Mock.mock(/\/api\/sample\/form-data-array/, 'post', __test__output6usefetchopenapi3index.sampleFormDataArrayPost)
 Mock.mock(/\/api\/sample\/mixed-path-body\/.*/, 'post', __test__output6usefetchopenapi3index.sampleMixedPathBodyIdPost)
 Mock.mock(
@@ -662,7 +670,7 @@ Mock.mock(
   'post',
   __test__output7fulloptionsswagger2index.apiSampleContentTypePost
 )
-Mock.mock(/\/prefix\/api\/sample\/empty/, 'get', __test__output7fulloptionsswagger2index.apiSampleEmptyGet)
+Mock.mock(/\/prefix\/api\/sample\/__empty-path__/, 'get', __test__output7fulloptionsswagger2index.apiSampleEmptyPathGet)
 Mock.mock(
   /\/prefix\/api\/sample\/form-data-array/,
   'post',
@@ -698,7 +706,7 @@ Mock.mock(
   __test__output7fulloptionsopenapi3index.apiSampleContentTypePost
 )
 Mock.mock(/\/prefix\/api\/sample\/cookie/, 'get', __test__output7fulloptionsopenapi3index.apiSampleCookieGet)
-Mock.mock(/\/prefix\/api\/sample\/empty/, 'get', __test__output7fulloptionsopenapi3index.apiSampleEmptyGet)
+Mock.mock(/\/prefix\/api\/sample\/__empty-path__/, 'get', __test__output7fulloptionsopenapi3index.apiSampleEmptyPathGet)
 Mock.mock(
   /\/prefix\/api\/sample\/form-data-array/,
   'post',

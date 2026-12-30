@@ -103,9 +103,9 @@ export function sampleContentTypePost(data: { file?: File; remark?: string }): P
   return myRequest.post('/api/sample/content-type', data, { headers: { 'Content-Type': 'multipart/form-data' } })
 }
 
-/** 无入参 */
-export function sampleEmptyGet(): Promise<ApiResponseObject> {
-  return myRequest.get('/api/sample/empty')
+/** 路径含下划线与连字符，接口名移除分隔符并将后续字母大写；无入参 */
+export function sampleEmptyPathGet(): Promise<ApiResponseObject> {
+  return myRequest.get('/api/sample/__empty-path__')
 }
 
 /** 入参为 formData 数组（File[] 与 string[]） */

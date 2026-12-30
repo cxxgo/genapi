@@ -51,9 +51,9 @@ export function sampleCookieGet(data: { keyword?: string }, config?: any): Promi
   return request.get('/api/sample/cookie', data, config)
 }
 
-/** 无入参 */
-export function sampleEmptyGet(config?: any): Promise<ApiResponseObject> {
-  return request.get('/api/sample/empty', undefined, config)
+/** 路径含下划线与连字符，接口名移除分隔符并将后续字母大写；无入参 */
+export function sampleEmptyPathGet(config?: any): Promise<ApiResponseObject> {
+  return request.get('/api/sample/__empty-path__', undefined, config)
 }
 
 /** 入参为 formData 数组（File[] 与 string[]） */

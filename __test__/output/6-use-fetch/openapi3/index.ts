@@ -54,9 +54,9 @@ export function sampleCookieGet(data: { keyword?: string }, useFetchOptions?: Us
   return useGet<ApiResponseObject>(`/api/sample/cookie`, data, useFetchOptions)
 }
 
-/** 无入参 */
-export function sampleEmptyGet(useFetchOptions?: UseFetchOptions) {
-  return useGet<ApiResponseObject>(`/api/sample/empty`, undefined, useFetchOptions)
+/** 路径含下划线与连字符，接口名移除分隔符并将后续字母大写；无入参 */
+export function sampleEmptyPathGet(useFetchOptions?: UseFetchOptions) {
+  return useGet<ApiResponseObject>(`/api/sample/__empty-path__`, undefined, useFetchOptions)
 }
 
 /** 入参为 formData 数组（File[] 与 string[]） */

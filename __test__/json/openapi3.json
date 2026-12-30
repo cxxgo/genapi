@@ -156,9 +156,9 @@
         }
       }
     },
-    "/api/sample/empty": {
+    "/api/sample/__empty-path__": {
       "get": {
-        "summary": "无入参",
+        "summary": "路径含下划线与连字符，接口名移除分隔符并将后续字母大写；无入参",
         "responses": {
           "200": {
             "description": "OK",

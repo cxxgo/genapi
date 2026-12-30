@@ -24,8 +24,8 @@ export const sampleContentTypePost = () => Mock.mock(UploadResult())
 /** 入参含 in cookie 与 in header，默认签名需排除 */
 export const sampleCookieGet = () => Mock.mock(ApiResponseObject())
 
-/** 无入参 */
-export const sampleEmptyGet = () => Mock.mock(ApiResponseObject())
+/** 路径含下划线与连字符，接口名移除分隔符并将后续字母大写；无入参 */
+export const sampleEmptyPathGet = () => Mock.mock(ApiResponseObject())
 
 /** 入参为 formData 数组（File[] 与 string[]） */
 export const sampleFormDataArrayPost = () => Mock.mock(UploadResult())

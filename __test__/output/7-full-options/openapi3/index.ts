@@ -38,9 +38,9 @@ export function apiSampleCookieGet(data: { keyword?: string }, config?: any): Pr
   return request.get('/prefix/api/sample/cookie', data, config)
 }
 
-/** 无入参 */
-export function apiSampleEmptyGet(config?: any): Promise<ApiResponseObject> {
-  return request.get('/prefix/api/sample/empty', undefined, config)
+/** 路径含下划线与连字符，接口名移除分隔符并将后续字母大写；无入参 */
+export function apiSampleEmptyPathGet(config?: any): Promise<ApiResponseObject> {
+  return request.get('/prefix/api/sample/__empty-path__', undefined, config)
 }
 
 /** 入参为 formData 数组（File[] 与 string[]） */

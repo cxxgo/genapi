@@ -88,7 +88,10 @@ export function formatUrl(url: string = '') {
  * /api/handleAddress/deleteAddress/{id} 处理成  handleAddressDeleteAddressId
  */
 export function getApiName(url: string, method: string) {
-  let name = formatUrl(url).replace(/\//g, '') // 去除所有斜杠
+  let name = formatUrl(url)
+    .replace(/_+([a-z])/gi, (_, char) => char.toUpperCase()) // 下划线后字母转大写并移除下划线
+    .replace(/_/g, '') // 去除剩余下划线
+    .replace(/\//g, '') // 去除所有斜杠
 
   // 路径相同的 api, 在后面拼上请求方法以做区分， 如，有两个接口处理后的接口名称都是 systemUser，则分别处理成： systemUserGet 和  systemUserPost
   if (method) {
