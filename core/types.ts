@@ -18,8 +18,12 @@ export interface UserConfig {
   /** 请求接口文档时携带的请求头（如鉴权 token） */
   headers?: Record<string, string>
   mock?: IMock
-  /** 自定义格式化命令，在文件写入并完成 prettier 格式化后执行，如 ({ filePath }) => `eslint --fix "${filePath}"` */
-  formatter?: (data: { filePath: string }) => string
+  /**
+   * 自定义格式化命令，在文件写入并完成 prettier 格式化后执行
+   * filePath 为当前文件路径，filePaths 为本次生成的所有文件路径（推荐用它批量执行以提速）
+   * 返回的命令会自动去重，相同命令只执行一次；可返回命令数组
+   */
+  formatter?: (data: { filePath: string, filePaths: string[] }) => string | string[] | void
 }
 export interface IApiStation {
   /** 接口文档 json 数据地址(可以是服务端地址也可以是 swagger json 本地文件路径) */

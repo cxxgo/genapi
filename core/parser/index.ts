@@ -1,6 +1,7 @@
 import type { IApiModel, IApiStation, IInterface, IParsered, UserConfig } from '../types'
 import log from 'npmlog'
-import { handleWeirdName, registerBasicTypes, typeIsInterface } from '../utils/index'
+import { STATION_CONCURRENCY } from '../constant'
+import { handleWeirdName, mapWithConcurrency, registerBasicTypes, typeIsInterface } from '../utils/index'
 import { initStatus, updateStatus } from '../utils/status'
 import { handleApiModel } from './handleApiModel'
 import { handleInterface } from './handleInterface'
@@ -43,7 +44,7 @@ export async function parser(apiConfig: UserConfig, options?: {
 }
 
 function parseParaller(apiList: IApiStation[], showStatus: boolean, loadingText: string, errorText: string): Promise<IParsered[]> {
-  return Promise.all(apiList.map(item => parseFn(item, showStatus, loadingText, errorText)))
+  return mapWithConcurrency(apiList, STATION_CONCURRENCY, item => parseFn(item, showStatus, loadingText, errorText))
     .then(results => results.filter((item): item is IParsered => Boolean(item)))
 }
 
@@ -87,35 +88,32 @@ async function parseFn(apiStation: IApiStation, showStatus: boolean, loadingText
 
 /** 获取接口所涉及到的所有 interface */
 function getStationInterfaces(apis: IApiModel[], allInterfaces: IInterface[]): string[] {
-  const result: string[] = []
+  const result = new Set<string>()
+  const interfaceMap = new Map(allInterfaces.map(item => [item.name, item]))
   apis.forEach((item) => {
     // 获取入参使用到的 interface
     item.parameters?.forEach((p) => {
       if (typeIsInterface(p.type)) {
-        loopInterface({ type: p.type, allInterfaces, result })
+        loopInterface({ type: p.type, interfaceMap, result })
       }
     })
     // 获取出参使用到的 interface
     if (typeIsInterface(item.outputInterface)) {
-      loopInterface({ type: item.outputInterface, allInterfaces, result })
+      loopInterface({ type: item.outputInterface, interfaceMap, result })
     }
   })
-  return result
+  return [...result]
 }
 
-/**
- * 循环某个 interface 的属性，如果属性值非简单数据类型，则添加到 result 中
- */
-function loopInterface(data: { type: string, allInterfaces: IInterface[], result: string[] }) {
-  const { type, allInterfaces, result } = data
-  if (typeIsInterface(type) && !result.includes(type)) {
-    result.push(type)
-    const theInterfaceObj = allInterfaces.find(item => item.name === type)
-    theInterfaceObj?.properties?.forEach((item) => {
-      loopInterface({ type: item.type, allInterfaces, result })
+/** 循环某个 interface 的属性，如果属性值非简单数据类型，则添加到 result 中 */
+function loopInterface(data: { type: string, interfaceMap: Map<string, IInterface>, result: Set<string> }) {
+  const { type, interfaceMap, result } = data
+  if (typeIsInterface(type) && !result.has(type)) {
+    result.add(type)
+    interfaceMap.get(type)?.properties?.forEach((item) => {
+      loopInterface({ type: item.type, interfaceMap, result })
     })
   }
-  return result
 }
 
 /** 校验 apiConfig  */

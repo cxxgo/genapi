@@ -13,3 +13,6 @@ export const DEFAULT_CONFIG_PATH = {
 
 /** mock 服务默认端口号 */
 export const MOCK_SERVER_PORT = 8090
+
+/** 同时处理的站点数上限，避免大量文档同时转换/生成导致内存与请求激增 */
+export const STATION_CONCURRENCY = 5

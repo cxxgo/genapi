@@ -1,15 +1,38 @@
-import type { IApiGroup, IApiModel, IInterface, UserConfig } from '../types'
+import type { IApiGroup, IApiModel, IInterface } from '../types'
 import { exec } from 'node:child_process'
 import fs from 'node:fs'
 import net from 'node:net'
 import path from 'node:path'
-import { promisify } from 'node:util'
 import pinyin from 'js-pinyin'
 import log from 'npmlog'
 import prettier from 'prettier'
 import { createFolder } from './file'
 
-export const execAsync = promisify(exec)
+/** 执行格式化命令，放宽输出缓冲上限，避免批量 eslint 输出过多时触发 ENOBUFS 中断 */
+export function execAsync(cmd: string): Promise<{ stdout: string, stderr: string }> {
+  return new Promise((resolve, reject) => {
+    exec(cmd, { maxBuffer: 10 * 1024 * 1024 }, (err, stdout, stderr) => {
+      if (err)
+        reject(err)
+      else
+        resolve({ stdout, stderr })
+    })
+  })
+}
+
+/** 带并发上限地异步映射，避免大量任务同时执行导致内存或请求激增 */
+export async function mapWithConcurrency<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+  const results = Array.from<R>({ length: items.length })
+  let index = 0
+  const workers = Array.from({ length: Math.min(Math.max(limit, 1), items.length) }, async () => {
+    while (index < items.length) {
+      const current = index++
+      results[current] = await fn(items[current])
+    }
+  })
+  await Promise.all(workers)
+  return results
+}
 
 const jsKeyWords = [
   'delete',
@@ -282,15 +305,9 @@ export function isExistInterface(theInterface: string, allInterfaces: IInterface
   return !!allInterfaces.find(i => i.name === theInterface)
 }
 
-/**
- * 将内容写入目标文件，并进行格式化
- * @param targetFile 目标文件
- * @param content 内容
- * @param formatter 用户传入的格式化函数
- * @param noFormat 是否无需进行格式
- */
-export async function writeAndPrettify(data: { targetFile: string, content: string, formatter?: UserConfig['formatter'], noFormat?: boolean }) {
-  const { targetFile, content, formatter, noFormat } = data
+/** 将内容写入目标文件，并进行格式化 */
+export async function writeAndPrettify(data: { targetFile: string, content: string, noFormat?: boolean }) {
+  const { targetFile, content, noFormat } = data
   createFolder(targetFile)
   fs.writeFileSync(targetFile, content)
 
@@ -310,19 +327,6 @@ export async function writeAndPrettify(data: { targetFile: string, content: stri
   }
   catch (err) {
     log.verbose('格式化失败:', targetFile, err)
-  }
-
-  // 使用用户传入的 formatter 进行格式化
-  if (formatter && typeof formatter === 'function') {
-    const fmt = formatter({ filePath: targetFile })
-    if (fmt) {
-      try {
-        await execAsync(fmt)
-      }
-      catch (err) {
-        log.error('自定义格式化失败:', targetFile, err)
-      }
-    }
   }
 }
 

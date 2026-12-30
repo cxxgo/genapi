@@ -1,12 +1,14 @@
 import type { IParsered, UserConfig } from '../types'
 import path from 'node:path'
 import log from 'npmlog'
-import { execAsync, groupApiByFileName } from '../utils'
+import { STATION_CONCURRENCY } from '../constant'
+import { execAsync, groupApiByFileName, mapWithConcurrency } from '../utils'
 import { finishStatus, initStatus, updateStatus } from '../utils/status'
 import { writeApi } from './writeApi'
 import { writeInterface } from './writeInterface'
 
 const CWD = process.cwd()
+const FORMATTER_CONCURRENCY = 4
 
 export async function genApi(data: IParsered[], formatter?: UserConfig['formatter']) {
   const files = await genParaller(data)
@@ -17,7 +19,7 @@ export async function genApi(data: IParsered[], formatter?: UserConfig['formatte
 }
 
 function genParaller(data: IParsered[]): Promise<string[]> {
-  return Promise.all(data.map(item => genStation(item)))
+  return mapWithConcurrency(data, STATION_CONCURRENCY, item => genStation(item))
     .then(results => results.flat())
 }
 
@@ -45,17 +47,33 @@ async function runFormatter(files: string[], formatter: NonNullable<UserConfig['
   initStatus(['formatter'])
   updateStatus('formatter', 'loading', 'formatter 执行中')
   try {
-    for (const filePath of files) {
-      const fmt = formatter({ filePath })
-      if (!fmt)
-        continue
-      try {
-        await execAsync(fmt)
+    // 收集命令并去重：批量写法（基于 filePaths）会返回同一条命令，只启动一次进程
+    const commands = new Map<string, string>()
+    files.forEach((filePath) => {
+      const fmt = formatter({ filePath, filePaths: files })
+      if (!fmt) {
+        return
       }
-      catch (err) {
-        log.error('自定义格式化失败:', filePath, err)
+      const cmds = Array.isArray(fmt) ? fmt : [fmt]
+      cmds.forEach((cmd) => {
+        if (cmd && !commands.has(cmd))
+          commands.set(cmd, filePath)
+      })
+    })
+
+    const queue = [...commands.keys()]
+    const workers = Array.from({ length: Math.min(FORMATTER_CONCURRENCY, queue.length) }, async () => {
+      while (queue.length) {
+        const cmd = queue.shift()!
+        try {
+          await execAsync(cmd)
+        }
+        catch (err) {
+          log.error('自定义格式化失败:', commands.get(cmd), err)
+        }
       }
-    }
+    })
+    await Promise.all(workers)
     updateStatus('formatter', 'success', 'formatter 执行完成')
   }
   catch (error) {

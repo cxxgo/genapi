@@ -115,7 +115,7 @@ export default defineConfig(({ version }) => {
         '/ApplyType|applyType/': /FORWARD|REPLY|/,
       },
     },
-    // formatter: ({ filePath }) => `eslint --fix "${filePath}"`,
+    // formatter: ({ filePaths }) => `eslint --fix ${filePaths.map(filePath => `"${filePath}"`).join(' ')}`,
   }
 },
 )
