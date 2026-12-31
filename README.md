@@ -30,6 +30,7 @@ genapi now
 可选参数：
 
 - `-c, --config <configPath>`：自定义配置文件路径。默认读取当前目录下的 `genapi.config.ts` 或 `genapi.config.js`，如：`genapi now -c ./xxx/myApiConf.ts`。
+- `--clear`：生成前清空各站点的输出文件夹（默认 `false`）。
 
 ### 3. 启动 mock 服务
 

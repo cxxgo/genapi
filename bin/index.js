@@ -32,6 +32,7 @@ program
 program
   .command('now')
   .option('-c --config <configPath>', '配置文件路径')
+  .option('--clear', '生成前清空输出文件夹', false)
   .option('--verbose', '输出日志')
   .action((options) => {
     options.verbose && (log.level = 'verbose')
