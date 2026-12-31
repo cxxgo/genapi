@@ -23,7 +23,8 @@ export async function writeInterface(interfaces: IInterface[], config: { outputD
           : resolveTypeExpr(formattedType, validNames)
 
         str += description ? `${description}\n` : '' // 注释
-        str += `${it.name}${it.required ? '' : '?'}: ${theType}\n`
+        // 后端 required 声明可能不准，属性统一输出可选，保持既有生成行为
+        str += `${it.name}?: ${theType}\n`
       })
     }
     str += '\n}\n'

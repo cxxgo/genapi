@@ -28,7 +28,7 @@ export interface Attach {
 export interface CommentInfo {
   attaches?: Attach[]
   content?: string
-  type: string
+  type?: string
 }
 export interface ComPageToDoEventResp {
   records?: ToDoEventResp[]
@@ -66,7 +66,7 @@ export interface EdgeComposition {
 export interface EdgeCompositionAllOfProp {
   /** 只读ID @readonly */
   baseId?: string
-  extra: 'A' | 'B'
+  extra?: 'A' | 'B'
   nested?: boolean
 }
 export interface EdgeCompositionDependentProp {
@@ -90,7 +90,7 @@ export interface EdgeCompositionItemsObjectItem {
   title?: string
 }
 export interface EdgeLeaf {
-  code: number
+  code?: number
   label?: string | null
 }
 export interface EdgeRecursive {
@@ -100,7 +100,7 @@ export interface EdgeRecursive {
 export interface EventInfo {
   owners?: UserNamePair[]
   snapshot?: ToDoDO
-  type: string
+  type?: string
   userId?: string
 }
 export interface Ext1ExternalInner {
@@ -115,7 +115,7 @@ export interface Ext1ExternalRoot {
   main?: Ext2EdgeLeaf
 }
 export interface Ext2EdgeLeaf {
-  code: number
+  code?: number
   label?: string | null
 }
 export interface ForwardInfo {
@@ -124,7 +124,7 @@ export interface ForwardInfo {
   /** 转办说明 */
   content?: string
   curOwners?: ToDoOwner[]
-  type: string
+  type?: string
 }
 export interface RecommendBusinessPlanDTO {
   distance?: string
