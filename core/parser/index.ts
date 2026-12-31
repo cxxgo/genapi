@@ -9,17 +9,19 @@ import { handleInterface } from './handleInterface'
 import { normalizeSpec } from './normalize'
 import { readSwagger, SwaggerReadError } from './readSwagger'
 
-export async function parser(apiConfig: UserConfig, options?: {
+export interface IParseOptions {
   /** 是否输出站点状态日志，默认 true */
   showStatus?: boolean
   /** loading 文案，默认 '接口生成中' */
   loadingText?: string
   /** 非 swagger 读取异常的错误文案，默认 '接口生成失败' */
   errorText?: string
-}) {
-  const showStatus = options?.showStatus !== false
-  const loadingText = options?.loadingText ?? '接口生成中'
-  const errorText = options?.errorText ?? '接口生成失败'
+}
+
+export async function parser(apiConfig: UserConfig, options: IParseOptions = {}) {
+  const showStatus = options.showStatus !== false
+  const loadingText = options.loadingText ?? '接口生成中'
+  const errorText = options.errorText ?? '接口生成失败'
   validateApiConfig(apiConfig)
   registerBasicTypes(apiConfig.typeMap)
   apiConfig.apiList.forEach(item => registerBasicTypes(item.typeMap))
@@ -41,15 +43,15 @@ export async function parser(apiConfig: UserConfig, options?: {
 
   if (showStatus)
     initStatus(apiList.map(item => item.outputDir))
-  return parseParaller(apiList, showStatus, loadingText, errorText)
+  return parseParaller(apiList, { showStatus, loadingText, errorText })
 }
 
-function parseParaller(apiList: IApiStation[], showStatus: boolean, loadingText: string, errorText: string): Promise<IParsered[]> {
-  return mapWithConcurrency(apiList, STATION_CONCURRENCY, item => parseFn(item, showStatus, loadingText, errorText))
+function parseParaller(apiList: IApiStation[], options: Required<IParseOptions>): Promise<IParsered[]> {
+  return mapWithConcurrency(apiList, STATION_CONCURRENCY, item => parseFn(item, options))
     .then(results => results.filter((item): item is IParsered => Boolean(item)))
 }
 
-async function parseFn(apiStation: IApiStation, showStatus: boolean, loadingText: string, errorText: string): Promise<IParsered | undefined> {
+async function parseFn(apiStation: IApiStation, { showStatus, loadingText, errorText }: Required<IParseOptions>): Promise<IParsered | undefined> {
   const { swaggerUrl, outputDir } = apiStation
   if (showStatus)
     updateStatus(outputDir, 'loading', loadingText, swaggerUrl)
