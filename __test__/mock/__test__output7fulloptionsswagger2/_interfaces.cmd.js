@@ -1,11 +1,10 @@
 function ApiResponseObject() {
   return {
     code: 200,
-    data: ApiResponseObjectData(),
+    data: '',
     timestamp: '@datetime',
   }
 }
-function ApiResponseObjectData() {}
 function HappyPlanAddCustomerListReq() {
   return {
     customerType: '@string(5,50)',
@@ -18,4 +17,4 @@ function HappyPlanAddCustomerReq() {
     'dateList|1-20': [''],
   }
 }
-module.exports = { ApiResponseObject, ApiResponseObjectData, HappyPlanAddCustomerListReq, HappyPlanAddCustomerReq }
+module.exports = { ApiResponseObject, HappyPlanAddCustomerListReq, HappyPlanAddCustomerReq }

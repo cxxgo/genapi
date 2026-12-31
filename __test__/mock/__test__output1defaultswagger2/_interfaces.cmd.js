@@ -15,11 +15,10 @@ function ApiResponseComPageXiLanHuaLieBiao() {
 function ApiResponseObject() {
   return {
     code: 200,
-    data: ApiResponseObjectData(),
+    data: '',
     timestamp: '@datetime',
   }
 }
-function ApiResponseObjectData() {}
 function ApiResponseResumeInfoMobileResp() {
   return {
     code: 200,
@@ -110,7 +109,6 @@ module.exports = {
   ApiResponseBoolean,
   ApiResponseComPageXiLanHuaLieBiao,
   ApiResponseObject,
-  ApiResponseObjectData,
   ApiResponseResumeInfoMobileResp,
   ApiResponseVoid,
   ComPageXiLanHuaLieBiao,

@@ -9,19 +9,17 @@ export function ApiResponseComPageToDoEventResp() {
 export function ApiResponseMapStringObject() {
   return {
     code: 200,
-    data: { key: ApiResponseMapStringObjectDataValue() },
+    data: { key: '' },
   }
 }
-export function ApiResponseMapStringObjectDataValue() {}
 export function ApiResponseObject() {
   return {
     code: 200,
-    data: ApiResponseObjectData(),
+    data: '',
     success: '@boolean',
     timestamp: '@datetime',
   }
 }
-export function ApiResponseObjectData() {}
 export function ApiResponseUserResp() {
   return {
     code: 200,
@@ -197,7 +195,6 @@ export function ToDoDO() {
     workload: '@integer(3,1000)',
   }
 }
-export function ToDoEntryInfo() {}
 export function ToDoEventResp() {
   return {
     created: '@datetime',
@@ -209,8 +206,8 @@ export function ToDoEventResp() {
 }
 export function ToDoExtraInfo() {
   return {
-    entryInfo: ToDoEntryInfo(),
-    relInfo: ToDoRelInfo(),
+    entryInfo: '',
+    relInfo: '',
   }
 }
 export function ToDoOwner() {
@@ -220,7 +217,6 @@ export function ToDoOwner() {
     userName: '@cname',
   }
 }
-export function ToDoRelInfo() {}
 export function UpdateUserReq() {
   return {
     name: '@ctitle(5,10)',

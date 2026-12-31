@@ -61,9 +61,13 @@ export class SchemaResolver {
       return true
     if (Array.isArray(schema.allOf))
       return schema.allOf.some((item: any) => this.isObjectSchema(item) || this.getRefTarget(item))
-    if (this.getTypes(schema).includes('object') && schema.additionalProperties !== undefined)
+    const types = this.getTypes(schema)
+    if (types.includes('object') && schema.additionalProperties !== undefined)
       return false
-    return this.getTypes(schema).includes('object') || !Object.keys(schema).length
+    // 裸 object（无 properties / additionalProperties / 组合约束）语义不确定，按 any 处理，避免派生空 interface
+    if (types.includes('object') && !schema.properties && !schema.dependentSchemas && !Array.isArray(schema.allOf))
+      return false
+    return types.includes('object') || !Object.keys(schema).length
   }
 
   /** 为顶层 components.schemas 定义构建 interface */

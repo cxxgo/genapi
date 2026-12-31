@@ -2,11 +2,10 @@ import Mock from 'better-mock'
 export function ApiResponseObject() {
   return {
     code: 200,
-    data: ApiResponseObjectData(),
+    data: '',
     timestamp: '@datetime',
   }
 }
-export function ApiResponseObjectData() {}
 export function HappyPlanAddCustomerListReq() {
   return {
     customerType: '@string(5,50)',

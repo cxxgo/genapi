@@ -16,11 +16,10 @@ export function ApiResponseComPageXiLanHuaLieBiao() {
 export function ApiResponseObject() {
   return {
     code: 200,
-    data: ApiResponseObjectData(),
+    data: '',
     timestamp: '@datetime',
   }
 }
-export function ApiResponseObjectData() {}
 export function ApiResponseResumeInfoMobileResp() {
   return {
     code: 200,

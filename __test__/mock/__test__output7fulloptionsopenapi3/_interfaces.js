@@ -2,12 +2,11 @@ import Mock from 'better-mock'
 export function ApiResponseObject() {
   return {
     code: 200,
-    data: ApiResponseObjectData(),
+    data: '',
     success: '@boolean',
     timestamp: '@datetime',
   }
 }
-export function ApiResponseObjectData() {}
 export function ApiResponseUserResp() {
   return {
     code: 200,

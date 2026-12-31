@@ -8,19 +8,17 @@ function ApiResponseComPageToDoEventResp() {
 function ApiResponseMapStringObject() {
   return {
     code: 200,
-    data: { key: ApiResponseMapStringObjectDataValue() },
+    data: { key: '' },
   }
 }
-function ApiResponseMapStringObjectDataValue() {}
 function ApiResponseObject() {
   return {
     code: 200,
-    data: ApiResponseObjectData(),
+    data: '',
     success: '@boolean',
     timestamp: '@datetime',
   }
 }
-function ApiResponseObjectData() {}
 function ApiResponseUserResp() {
   return {
     code: 200,
@@ -196,7 +194,6 @@ function ToDoDO() {
     workload: '@integer(3,1000)',
   }
 }
-function ToDoEntryInfo() {}
 function ToDoEventResp() {
   return {
     created: '@datetime',
@@ -208,8 +205,8 @@ function ToDoEventResp() {
 }
 function ToDoExtraInfo() {
   return {
-    entryInfo: ToDoEntryInfo(),
-    relInfo: ToDoRelInfo(),
+    entryInfo: '',
+    relInfo: '',
   }
 }
 function ToDoOwner() {
@@ -219,7 +216,6 @@ function ToDoOwner() {
     userName: '@cname',
   }
 }
-function ToDoRelInfo() {}
 function UpdateUserReq() {
   return {
     name: '@ctitle(5,10)',
@@ -248,9 +244,7 @@ function UserResp() {
 module.exports = {
   ApiResponseComPageToDoEventResp,
   ApiResponseMapStringObject,
-  ApiResponseMapStringObjectDataValue,
   ApiResponseObject,
-  ApiResponseObjectData,
   ApiResponseUserResp,
   Attach,
   CommentInfo,
@@ -271,11 +265,9 @@ module.exports = {
   RecommendBusinessPlanDTO,
   SpecialCommentResp,
   ToDoDO,
-  ToDoEntryInfo,
   ToDoEventResp,
   ToDoExtraInfo,
   ToDoOwner,
-  ToDoRelInfo,
   UpdateUserReq,
   UploadResult,
   UserNamePair,

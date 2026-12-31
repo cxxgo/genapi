@@ -1,12 +1,11 @@
 function ApiResponseObject() {
   return {
     code: 200,
-    data: ApiResponseObjectData(),
+    data: '',
     success: '@boolean',
     timestamp: '@datetime',
   }
 }
-function ApiResponseObjectData() {}
 function ApiResponseUserResp() {
   return {
     code: 200,
@@ -33,11 +32,4 @@ function UserResp() {
     'tags|1-20': ['@string(5,50)'],
   }
 }
-module.exports = {
-  ApiResponseObject,
-  ApiResponseObjectData,
-  ApiResponseUserResp,
-  UpdateUserReq,
-  UploadResult,
-  UserResp,
-}
+module.exports = { ApiResponseObject, ApiResponseUserResp, UpdateUserReq, UploadResult, UserResp }
