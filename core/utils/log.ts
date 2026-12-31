@@ -58,7 +58,7 @@ export function setupLog() {}
 function writeLog(level: LogLevel, prefix: string, args: unknown[]) {
   clearRenderedStatus()
   const style = LEVEL_STYLE[level]
-  const badge = `${BG[style.bg]}${FG[style.fg]}${style.badge}${RESET}`
+  const badge = `${BG[style.bg]}${FG[style.fg]} ${style.badge} ${RESET}`
   const coloredPrefix = prefix ? `${FG[style.prefixFg]}${prefix}${RESET}` : ''
   const message = args.length ? format(...args) : ''
   const body = [coloredPrefix, message].filter(Boolean).join(' ')

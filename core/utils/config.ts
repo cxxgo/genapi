@@ -16,7 +16,8 @@ export async function loadConfig(configPath: string): Promise<{ config?: any, so
         },
       ],
     })
-    return { config: typeof config === 'function' ? await config() : config, sources }
+    const result = typeof config === 'function' ? await config() : config
+    return { config: await result, sources }
   }
   catch (error) {
     throw new Error(`配置文件加载失败：${getErrorMessage(error)}`)
