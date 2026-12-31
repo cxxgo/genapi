@@ -7,5 +7,6 @@
     // "declaration": true,
     // "declarationDir": "dist",
     // "typeRoots": ["node_modules/@types"]
-  }
+  },
+  "include": ["index.ts", "commander", "core"]
 }
