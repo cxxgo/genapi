@@ -4,7 +4,7 @@ export * from './commander/index'
 export { createApiBody, defaultApiBody, renderApiParams } from './core/genApi/writeApi'
 export * from './core/types'
 export { getRunEnv } from './core/utils'
-export { setupLog } from './core/utils/log'
+export { log, setupLog } from './core/utils/log'
 
 interface IDefineConfig {
   /** 当前版本号 */

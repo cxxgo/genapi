@@ -56,12 +56,12 @@ Mock.mock(
   'get',
   __test__output1defaultswagger2emoCenter.emoCenterApiEnterpriseListGet
 )
+Mock.mock(/\/api\/emo-center\/auth\/execute/, 'put', __test__output1defaultswagger2emoCenter.emoCenterAuthExecutePut)
 Mock.mock(
   /\/emo-center\/api\/v1\/tasty\/work-history\/.*/,
   'delete',
   __test__output1defaultswagger2emoCenter.emoCenterApiV1TastyWorkHistoryIdDelete
 )
-Mock.mock(/\/api\/emo-center\/auth\/execute/, 'put', __test__output1defaultswagger2emoCenter.emoCenterAuthExecutePut)
 Mock.mock(
   /\/api\/emo-center\/effective\/dept/,
   'get',

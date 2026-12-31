@@ -1,11 +1,10 @@
 const exec = require('node:child_process').exec
-const log = require('npmlog')
 
 exec('rollup -c rollup.config.js', (error, stdout, stderr) => {
-  stdout && process.stdout.write(stdout)
-  stderr && process.stderr.write(stderr)
   if (error) {
-    log.error(error)
+    stdout && process.stdout.write(stdout)
+    stderr && process.stderr.write(stderr)
+    console.error('build failed:', error.message)
     process.exitCode = 1
   }
 })

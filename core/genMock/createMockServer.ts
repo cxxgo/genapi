@@ -2,7 +2,6 @@ import type { IMock, IParsered } from '../types'
 import http from 'node:http'
 import path from 'node:path'
 import Mock from 'better-mock'
-import log from 'npmlog'
 import { MOCK_SERVER_PORT } from '../constant'
 import { portIsOccupied } from '../utils'
 import { getMockPath } from './mockUtils'
@@ -11,7 +10,6 @@ import { staticServer } from './ssr/staticServer'
 
 export async function createMockServer(mockConfig: IMock, allApiData: IParsered[]) {
   const MOCK_OUTPUT_DIR = await getMockPath()
-  log.verbose('mock 数据读取路径', MOCK_OUTPUT_DIR)
   const port = await portIsOccupied(mockConfig.port || MOCK_SERVER_PORT)
   const server = http.createServer()
 

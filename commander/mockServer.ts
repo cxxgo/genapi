@@ -1,9 +1,9 @@
-import log from 'npmlog'
 import { genMock } from '../core/genMock'
 import { createMockServer } from '../core/genMock/createMockServer'
 import { parser } from '../core/parser'
 import { getErrorMessage } from '../core/utils'
 import { loadUserConfig } from '../core/utils/config'
+import { log } from '../core/utils/log'
 
 export async function mockServer(options: {
   /** 用户传入的 config 配置文件路径 */

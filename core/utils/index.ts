@@ -4,9 +4,9 @@ import fs from 'node:fs'
 import net from 'node:net'
 import path from 'node:path'
 import pinyin from 'js-pinyin'
-import log from 'npmlog'
 import prettier from 'prettier'
 import { createFolder } from './file'
+import { log } from './log'
 
 /** 提取错误原因 */
 export function getErrorMessage(error: unknown): string {

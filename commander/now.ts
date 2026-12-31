@@ -1,8 +1,8 @@
-import log from 'npmlog'
 import { genApi } from '../core/genApi'
 import { parser } from '../core/parser'
 import { getErrorMessage } from '../core/utils'
 import { loadUserConfig } from '../core/utils/config'
+import { log } from '../core/utils/log'
 
 export async function now(options: {
   /** 用户传入的 config 配置文件路径 */

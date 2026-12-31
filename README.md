@@ -19,7 +19,6 @@ genapi init
 可选参数：
 
 - `--force`：本地已存在 `genapi.config.ts` 或 `genapi.config.js` 时，覆盖原配置文件。
-- `--verbose`：输出详细日志（`init`、`now`、`mock-server` 三个命令均支持）。
 
 ### 2. 生成 api
 

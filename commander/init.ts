@@ -1,7 +1,7 @@
 import fs from 'node:fs'
-import log from 'npmlog'
 import { DEFAULT_CONFIG_PATH } from '../core/constant'
 import { getErrorMessage, writeAndPrettify } from '../core/utils'
+import { log } from '../core/utils/log'
 import { apiConfigTpl_js, apiConfigTpl_ts } from './template'
 
 /**

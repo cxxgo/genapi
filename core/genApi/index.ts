@@ -1,10 +1,9 @@
 import type { IGenApiOptions, IParsered, UserConfig } from '../types'
 import path from 'node:path'
-import log from 'npmlog'
 import { STATION_CONCURRENCY } from '../constant'
 import { execAsync, getErrorMessage, groupApiByFileName, mapWithConcurrency } from '../utils'
 import { cleanDir } from '../utils/file'
-import { finishStatus, initStatus, updateStatus } from '../utils/status'
+import { finishStatus, initStatus, log, updateStatus } from '../utils/log'
 import { defaultApiBody, writeApi } from './writeApi'
 import { writeInterface } from './writeInterface'
 

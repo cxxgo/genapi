@@ -44,7 +44,6 @@
     "better-mock": "^0.3.7",
     "commander": "^11.0.0",
     "js-pinyin": "^0.2.4",
-    "npmlog": "^7.0.1",
     "prettier": "^3.6.1",
     "swagger2openapi": "^7.0.8",
     "unconfig": "^0.3.11",
