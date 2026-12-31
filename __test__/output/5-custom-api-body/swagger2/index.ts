@@ -38,7 +38,10 @@ export function emoCenterApiV1TastyWorkHistoryIdDelete(
 
 /** PUT 请求，入参 body 定义缺失时降级为 any */
 export function emoCenterAuthExecutePut(data: any, config?: CustomRequestConfig): Promise<ApiResponseVoid> {
-  return myRequest.put('/api/emo-center/auth/execute', data, config)
+  return myRequest.put('/api/emo-center/auth/execute', data, {
+    ...config,
+    headers: { 'Content-Type': 'application/json', ...config?.headers },
+  })
 }
 
 /** 入参为 int64 query，出参是数组 */
@@ -54,7 +57,10 @@ export function happyPlanAddCustomerGet(
   data: HappyPlanAddCustomerReq,
   config?: CustomRequestConfig
 ): Promise<ApiResponseObject> {
-  return myRequest.get('/api/happyPlan/addCustomer', data, config)
+  return myRequest.get('/api/happyPlan/addCustomer', data, {
+    ...config,
+    headers: { 'Content-Type': 'application/json', ...config?.headers },
+  })
 }
 
 /** 响应 200 无 schema，出参降级为 any */
@@ -79,7 +85,11 @@ export function importBusinessConfigsBusinessKeyPut(
   config?: CustomRequestConfig
 ): Promise<ApiResponseVoid> {
   const { businessKey, file } = data
-  return myRequest.put(`/api/import/business-configs/${businessKey}`, { file }, config)
+  return myRequest.put(
+    `/api/import/business-configs/${businessKey}`,
+    { file },
+    { ...config, headers: { 'Content-Type': 'multipart/form-data', ...config?.headers } }
+  )
 }
 
 /** 路径末尾有斜杠且无入参 */
@@ -93,7 +103,10 @@ export function sampleAllPathTenantIdUserIdGet(
   config?: CustomRequestConfig
 ): Promise<ApiResponseObject> {
   const { tenantId, userId } = data
-  return myRequest.get(`/api/sample/all-path/${tenantId}/${userId}`, undefined, config)
+  return myRequest.get(`/api/sample/all-path/${tenantId}/${userId}`, undefined, {
+    ...config,
+    headers: { 'Content-Type': 'application/json', ...config?.headers },
+  })
 }
 
 /** 入参为单个 in body 数组（isArray） */
@@ -101,12 +114,18 @@ export function sampleBodyArrayPost(
   data: HappyPlanAddCustomerReq[],
   config?: CustomRequestConfig
 ): Promise<ApiResponseObject> {
-  return myRequest.post('/api/sample/body-array', data, config)
+  return myRequest.post('/api/sample/body-array', data, {
+    ...config,
+    headers: { 'Content-Type': 'application/json', ...config?.headers },
+  })
 }
 
 /** 入参 object 降级 any，出参为 File */
 export function sampleBodyObjectPost(data: any, config?: CustomRequestConfig): Promise<File> {
-  return myRequest.post('/api/sample/body-object', data, config)
+  return myRequest.post('/api/sample/body-object', data, {
+    ...config,
+    headers: { 'Content-Type': 'application/json', ...config?.headers },
+  })
 }
 
 /** 有 contentType：multipart/form-data 表单入参 */
@@ -114,12 +133,18 @@ export function sampleContentTypePost(
   data: { file?: File; remark?: string },
   config?: CustomRequestConfig
 ): Promise<ApiResponseObject> {
-  return myRequest.post('/api/sample/content-type', data, config)
+  return myRequest.post('/api/sample/content-type', data, {
+    ...config,
+    headers: { 'Content-Type': 'multipart/form-data', ...config?.headers },
+  })
 }
 
 /** 路径含下划线与连字符，接口名移除分隔符并将后续字母大写；无入参 */
 export function sampleEmptyPathGet(config?: CustomRequestConfig): Promise<ApiResponseObject> {
-  return myRequest.get('/api/sample/__empty-path__', undefined, config)
+  return myRequest.get('/api/sample/__empty-path__', undefined, {
+    ...config,
+    headers: { 'Content-Type': 'application/json', ...config?.headers },
+  })
 }
 
 /** 入参为 formData 数组（File[] 与 string[]） */
@@ -127,7 +152,10 @@ export function sampleFormDataArrayPost(
   data: { files?: File[]; names?: string[] },
   config?: CustomRequestConfig
 ): Promise<ApiResponseObject> {
-  return myRequest.post('/api/sample/form-data-array', data, config)
+  return myRequest.post('/api/sample/form-data-array', data, {
+    ...config,
+    headers: { 'Content-Type': 'multipart/form-data', ...config?.headers },
+  })
 }
 
 /** 入参既有 in path, 又有 in body（同时含 in query 与 in header） */
@@ -139,7 +167,10 @@ export function sampleMixedPathBodyIdPost(
   return myRequest.post(
     `/api/sample/mixed-path-body/${id}`,
     { req, status },
-    { ...config, headers: { 'X-Token': config?.headers?.['XToken'], ...config?.headers } }
+    {
+      ...config,
+      headers: { 'Content-Type': 'application/json', 'X-Token': config?.headers?.['XToken'], ...config?.headers },
+    }
   )
 }
 
@@ -179,7 +210,10 @@ export function samplePathBodyIdPost(
   config?: CustomRequestConfig
 ): Promise<ApiResponseObject> {
   const { id, req } = data
-  return myRequest.post(`/api/sample/path-body/${id}`, req, config)
+  return myRequest.post(`/api/sample/path-body/${id}`, req, {
+    ...config,
+    headers: { 'Content-Type': 'application/json', ...config?.headers },
+  })
 }
 
 /** 10 个入参，含 10 个枚举值；覆盖 number、boolean、date-time、枚举与数组 */
@@ -221,7 +255,10 @@ export function sampleQueryBodyPost(
   data: { enabled?: boolean; page?: number; req?: HappyPlanAddCustomerReq; tags?: string[] },
   config?: CustomRequestConfig
 ): Promise<ApiResponseObject> {
-  return myRequest.post('/api/sample/query-body', data, config)
+  return myRequest.post('/api/sample/query-body', data, {
+    ...config,
+    headers: { 'Content-Type': 'application/json', ...config?.headers },
+  })
 }
 
 /** 内容：转办-#转办说明和附件{content,attaches} 评论-#评论内容和附件{content,attaches} 单人（关闭、完成、重启）-#操作对象id和姓名{userId,userName} 整体-无 */
@@ -232,7 +269,10 @@ export function sampleSpecialCommentGet(
   },
   config?: CustomRequestConfig
 ): Promise<SpecialCommentResp> {
-  return myRequest.get('/api/sample/special-comment', data, config)
+  return myRequest.get('/api/sample/special-comment', data, {
+    ...config,
+    headers: { 'Content-Type': 'application/json', ...config?.headers },
+  })
 }
 
 /** 同名参数分别声明为 in path 与 in query（path 与 query 同时取值） */
@@ -246,5 +286,9 @@ export function usersIdGet(
   config?: CustomRequestConfig
 ): Promise<ApiResponseObject> {
   const { id, idQuery } = data
-  return myRequest.get(`/api/users/${id}`, { id: idQuery }, config)
+  return myRequest.get(
+    `/api/users/${id}`,
+    { id: idQuery },
+    { ...config, headers: { 'Content-Type': 'application/json', ...config?.headers } }
+  )
 }

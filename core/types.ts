@@ -146,15 +146,13 @@ export interface IApiBodyContext extends IApiBodyParam {
   rendered: IRenderedApiParams
   /** 第三参声明，如 'config?: CustomRequestConfig'；configParam 为 false 时为空字符串 */
   configParam: string
-  /** 第三参实参，如 'config' 或含 Content-Type 合并的对象；configParam 为 false 时仍可能为固定请求头对象 */
+  /** 第三参实参，如 'config'；configParam 为 false 时为空字符串 */
   configArg: string
 }
 
 export interface ICreateApiBodyOptions {
   /** 第三参来源；false 表示函数不暴露第三参，默认 { name: 'config', type: 'any' } */
   configParam?: { name: string, type: string } | false
-  /** multipart/form-data 时是否把 Content-Type 合并进 configArg，默认 false */
-  withContentTypeHeader?: boolean
   /** 只负责 data 形参，默认 ({ rendered }) => rendered.signature */
   renderSignature?: (ctx: IApiBodyContext) => string
   /** 只负责函数返回类型标注，默认 ({ returnType }) => `: Promise<${returnType}>` */

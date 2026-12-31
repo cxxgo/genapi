@@ -98,7 +98,6 @@ import { createApiBody } from '@cxxgo/genapi'
 {
   apiBody: createApiBody({
     configParam: { name: 'config', type: 'CustomRequestConfig' },
-    withContentTypeHeader: true,
     renderCall: ({ method, rendered, configArg }) =>
       `myRequest.${method}(${rendered.urlLiteral}, ${rendered.requestData || 'undefined'}, ${configArg})`,
   }),
@@ -108,7 +107,6 @@ import { createApiBody } from '@cxxgo/genapi'
 | 选项 | 类型 | 默认值 | 说明 |
 | ---- | ---- | ------ | ---- |
 | configParam | `{ name: string, type: string } \| false` | `{ name: 'config', type: 'any' }` | 第三参名称与类型；`false` 表示函数不暴露第三参 |
-| withContentTypeHeader | boolean | `false` | `multipart/form-data` 时把 `Content-Type` 合并进 `configArg`，用户传入的 `config.headers` 优先生效；与 `configParam: false` 正交，此时传固定请求头对象 |
 | renderSignature | `(ctx: IApiBodyContext) => string` | `({ rendered }) => rendered.signature` | 只负责 data 形参；第三参由模板自动拼接 |
 | renderReturnType | `(ctx: IApiBodyContext) => string` | `({ returnType }) => \`: Promise<${returnType}>\`` | 只负责函数返回类型标注；返回空字符串可交由调用处的泛型推导 |
 | renderCall | `(ctx: IApiBodyContext) => string` | `request.<method>(urlLiteral, data, configArg)` | 只负责调用表达式 |
@@ -155,7 +153,7 @@ import { createApiBody } from '@cxxgo/genapi'
 | returnType         | 已追加 `[]` 的出参类型，无对应模型时为 `any`                        |
 | rendered           | `renderApiParams(paramGroups, url)` 的结果，见上文                   |
 | configParam        | 第三参声明，如 `config?: CustomRequestConfig`；无第三参时为空字符串  |
-| configArg          | 第三参实参，如 `config` 或含 `Content-Type` 合并的对象               |
+| configArg          | 第三参实参，如 `config`；无第三参时为空字符串                       |
 
 #### `pathRewrite` 接口路径重写
 
@@ -353,7 +351,7 @@ const config: UserConfig = {
     },
   ],
   httpTpl: "import request from '@/utils/request'",
-  // apiBody: createApiBody({ client: 'myRequest', withContentTypeHeader: true }), // 需要换客户端名或开启 contentType 头时使用
+  // apiBody: createApiBody({ configParam: { name: 'config', type: 'CustomRequestConfig' } }), // 需要自定义第三参类型时使用
   formatter: ({ filePaths }) => `eslint --fix ${filePaths.map(filePath => `"${filePath}"`).join(' ')}`,
   mock: {
     port: 8090, // mock 服务端口号，默认 8090

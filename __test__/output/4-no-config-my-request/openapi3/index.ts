@@ -2,76 +2,16 @@
 
 const myRequest: any = () => {}
 import type {
-  ApiResponseBoolean,
-  ApiResponseComPageXiLanHuaLieBiao,
+  ApiResponseComPageToDoEventResp,
+  ApiResponseMapStringObject,
   ApiResponseObject,
-  ApiResponseResumeInfoMobileResp,
-  ApiResponseVoid,
-  EarthDeptMetaRespeFanHuiMoXing,
-  HappyPlanAddCustomerReq,
+  ApiResponseUserResp,
+  RecommendBusinessPlanDTO,
   SpecialCommentResp,
+  UpdateUserReq,
+  UploadResult,
+  UserResp,
 } from './_interfaces.ts'
-
-/** 入参注释含特殊字符与换行，且有枚举 */
-export function emoCenterApiEnterpriseListGet(data: {
-  // 市
-  city?: string
-  // UN_COOPERATE("未合作"), IN_COOPERATE("合作中"), EXPIRE_COOPERATE("合作到期"), TERMINATE_COOPERATING("终止合作中"), TERMINATE_LOG_OFF("终止待注销"), FORWARD_LOG_OFF("终止已注销"), EXPIRE_LOG_OFF("到期已注销"),
-  cooperateStatus?: 'EXPIRE_COOPERATE' | 'IN_COOPERATE' | 'UN_COOPERATE'
-}): Promise<ApiResponseComPageXiLanHuaLieBiao> {
-  return myRequest.get('/emo-center/api/enterprise/list', data)
-}
-
-/** DELETE 请求，入参为单个 in path（int64） */
-export function emoCenterApiV1TastyWorkHistoryIdDelete(data: { id?: string }): Promise<ApiResponseBoolean> {
-  const { id } = data
-  return myRequest.delete(`/emo-center/api/v1/tasty/work-history/${id}`)
-}
-
-/** PUT 请求，入参 body 定义缺失时降级为 any */
-export function emoCenterAuthExecutePut(data: any): Promise<ApiResponseVoid> {
-  return myRequest.put('/api/emo-center/auth/execute', data)
-}
-
-/** 入参为 int64 query，出参是数组 */
-export function emoCenterEffectiveDeptGet(data: {
-  platformEnterpriseId?: string
-}): Promise<EarthDeptMetaRespeFanHuiMoXing[]> {
-  return myRequest.get('/api/emo-center/effective/dept', data)
-}
-
-/** 定义名含中文与书名号泛型，需转拼音并规范化 */
-export function happyPlanAddCustomerGet(data: HappyPlanAddCustomerReq): Promise<ApiResponseObject> {
-  return myRequest.get('/api/happyPlan/addCustomer', data)
-}
-
-/** 响应 200 无 schema，出参降级为 any */
-export function importBusinessConfigsBusinessKeyGet(data: {
-  // 业务Key
-  businessKey?: string
-}): Promise<any> {
-  const { businessKey } = data
-  return myRequest.get(`/api/import/business-configs/${businessKey}`)
-}
-
-/** PUT 请求，入参既有 in path 又有 in formData，有 contentType */
-export function importBusinessConfigsBusinessKeyPut(data: {
-  // 业务Key
-  businessKey?: string
-  file?: File
-}): Promise<ApiResponseVoid> {
-  const { businessKey, file } = data
-  return myRequest.put(
-    `/api/import/business-configs/${businessKey}`,
-    { file },
-    { headers: { 'Content-Type': 'multipart/form-data' } }
-  )
-}
-
-/** 路径末尾有斜杠且无入参 */
-export function mobilePersonResumeGet(): Promise<ApiResponseResumeInfoMobileResp> {
-  return myRequest.get('/api/mobile/person/resume/')
-}
 
 /** 入参全部是 in path（多个路径参数） */
 export function sampleAllPathTenantIdUserIdGet(data: {
@@ -83,7 +23,7 @@ export function sampleAllPathTenantIdUserIdGet(data: {
 }
 
 /** 入参为单个 in body 数组（isArray） */
-export function sampleBodyArrayPost(data: HappyPlanAddCustomerReq[]): Promise<ApiResponseObject> {
+export function sampleBodyArrayPost(data: UpdateUserReq[]): Promise<ApiResponseObject> {
   return myRequest.post('/api/sample/body-array', data)
 }
 
@@ -93,8 +33,18 @@ export function sampleBodyObjectPost(data: any): Promise<File> {
 }
 
 /** 有 contentType：multipart/form-data 表单入参 */
-export function sampleContentTypePost(data: { file?: File; remark?: string }): Promise<ApiResponseObject> {
-  return myRequest.post('/api/sample/content-type', data, { headers: { 'Content-Type': 'multipart/form-data' } })
+export function sampleContentTypePost(data: {
+  // 文件
+  file?: File
+  // 备注
+  remark?: string
+}): Promise<UploadResult> {
+  return myRequest.post('/api/sample/content-type', data)
+}
+
+/** 入参含 in cookie 与 in header，默认签名需排除 */
+export function sampleCookieGet(data: { keyword?: string }): Promise<ApiResponseObject> {
+  return myRequest.get('/api/sample/cookie', data)
 }
 
 /** 路径含下划线与连字符，接口名移除分隔符并将后续字母大写；无入参 */
@@ -103,16 +53,16 @@ export function sampleEmptyPathGet(): Promise<ApiResponseObject> {
 }
 
 /** 入参为 formData 数组（File[] 与 string[]） */
-export function sampleFormDataArrayPost(data: { files?: File[]; names?: string[] }): Promise<ApiResponseObject> {
-  return myRequest.post('/api/sample/form-data-array', data, { headers: { 'Content-Type': 'multipart/form-data' } })
+export function sampleFormDataArrayPost(data: { files?: File[]; names?: string[] }): Promise<UploadResult> {
+  return myRequest.post('/api/sample/form-data-array', data)
 }
 
 /** 入参既有 in path, 又有 in body（同时含 in query 与 in header） */
 export function sampleMixedPathBodyIdPost(data: {
   id?: string
-  req?: HappyPlanAddCustomerReq
+  req?: UpdateUserReq
   status?: string
-}): Promise<ApiResponseObject> {
+}): Promise<ApiResponseUserResp> {
   const { id, req, status } = data
   return myRequest.post(`/api/sample/mixed-path-body/${id}`, { req, status })
 }
@@ -148,7 +98,7 @@ export function sampleOutputStringGet(): Promise<string> {
 }
 
 /** 入参为 in path 与单个 in body interface，请求体直接传 body 对象 */
-export function samplePathBodyIdPost(data: { id?: string; req?: HappyPlanAddCustomerReq }): Promise<ApiResponseObject> {
+export function samplePathBodyIdPost(data: { id?: string; req?: UpdateUserReq }): Promise<ApiResponseUserResp> {
   const { id, req } = data
   return myRequest.post(`/api/sample/path-body/${id}`, req)
 }
@@ -180,7 +130,7 @@ export function samplePrimitiveParamsGet(data: {
 export function sampleQueryBodyPost(data: {
   enabled?: boolean
   page?: number
-  req?: HappyPlanAddCustomerReq
+  req?: UpdateUserReq
   tags?: string[]
 }): Promise<ApiResponseObject> {
   return myRequest.post('/api/sample/query-body', data)
@@ -192,6 +142,32 @@ export function sampleSpecialCommentGet(data: {
   note?: string
 }): Promise<SpecialCommentResp> {
   return myRequest.get('/api/sample/special-comment', data)
+}
+
+/** 入参为枚举，且枚举用于 in path */
+export function smsCreateVerificationEnumGet(data: {
+  // 唯一标示uuid
+  uuid?: string
+  // 业务类型
+  verificationEnum?: 'AUDIT_PASS' | 'LOGIN' | 'REGISTER'
+}): Promise<ApiResponseMapStringObject> {
+  const { uuid, verificationEnum } = data
+  return myRequest.get(`/api/sms/create/${verificationEnum}`, { uuid })
+}
+
+/** 入参为单个 in body（定义引用），路径命中 exclude 规则 */
+export function testRecommendBusinessTestPost(data: RecommendBusinessPlanDTO): Promise<ApiResponseObject> {
+  return myRequest.post('/api/test/recommendBusinessTest', data)
+}
+
+/** 入参含 int32 与 int64，且出参为嵌套模型 */
+export function todoEventListGet(data: { id?: string; page?: number }): Promise<ApiResponseComPageToDoEventResp> {
+  return myRequest.get('/api/todo/event/list', data)
+}
+
+/** 响应码为 2XX，出参为基础类型数组 */
+export function userListGet(): Promise<UserResp[]> {
+  return myRequest.get('/api/user/list')
 }
 
 /** 同名参数分别声明为 in path 与 in query（path 与 query 同时取值） */

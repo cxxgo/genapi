@@ -26,9 +26,13 @@ function myRequestCall({ method, rendered, configArg }: IApiBodyContext) {
 /** axios 风格：具名 config 类型 + paramGroups.header / originName 还原 HTTP 头名 */
 const axiosApiBody = createApiBody({
   configParam: { name: 'config', type: 'CustomRequestConfig' },
-  renderCall: ({ method, rendered, configArg, paramGroups }) => {
-    const headers = paramGroups.header.length
-      ? `{ ...${configArg}, headers: { ${paramGroups.header.map(p => `${JSON.stringify(p.originName)}: ${configArg}?.headers?.[${JSON.stringify(p.name)}]`).join(', ')}, ...${configArg}?.headers } }`
+  renderCall: ({ method, rendered, configArg, paramGroups, requestContentType }) => {
+    const headerEntries = [
+      ...(requestContentType ? [`'Content-Type': ${JSON.stringify(requestContentType)}`] : []),
+      ...paramGroups.header.map(p => `${JSON.stringify(p.originName)}: ${configArg}?.headers?.[${JSON.stringify(p.name)}]`),
+    ]
+    const headers = headerEntries.length
+      ? `{ ...${configArg}, headers: { ${headerEntries.join(', ')}, ...${configArg}?.headers } }`
       : configArg
     const dataArg = rendered.requestData || (headers ? 'undefined' : '')
     return `myRequest.${method}(${[rendered.urlLiteral, dataArg, headers].filter(Boolean).join(', ')})`
@@ -60,16 +64,12 @@ type ComboStation = Pick<
 const combos: ComboStation[] = [
   // 1. 默认 apiBody：request.<method>(url, data, config)（保留默认 fileName）
   { dirName: '1-default' },
-  // 2. multipart/form-data 时合并 Content-Type 请求头
-  { dirName: '2-with-content-type', fileName: 'index', apiBody: createApiBody({ withContentTypeHeader: true }) },
-  // 3. 不暴露第三参
-  { dirName: '3-no-config', fileName: 'index', apiBody: createApiBody({ configParam: false }) },
-  // 4. 不暴露第三参 + 固定 Content-Type + 自定义请求对象
+  // 4. 不暴露第三参 + 自定义请求对象
   {
-    dirName: '4-no-config-with-content-type',
+    dirName: '4-no-config-my-request',
     fileName: 'index',
     httpTpl: stubRequestTpl,
-    apiBody: createApiBody({ configParam: false, withContentTypeHeader: true, renderCall: myRequestCall }),
+    apiBody: createApiBody({ configParam: false, renderCall: myRequestCall }),
   },
   // 5. axios 风格三槽位：具名 config 类型 + header / originName
   {

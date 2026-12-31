@@ -26,12 +26,18 @@ export function sampleAllPathTenantIdUserIdGet(
 
 /** 入参为单个 in body 数组（isArray） */
 export function sampleBodyArrayPost(data: UpdateUserReq[], config?: CustomRequestConfig): Promise<ApiResponseObject> {
-  return myRequest.post('/api/sample/body-array', data, config)
+  return myRequest.post('/api/sample/body-array', data, {
+    ...config,
+    headers: { 'Content-Type': 'application/json', ...config?.headers },
+  })
 }
 
 /** 入参 object 降级 any，出参为 File */
 export function sampleBodyObjectPost(data: any, config?: CustomRequestConfig): Promise<File> {
-  return myRequest.post('/api/sample/body-object', data, config)
+  return myRequest.post('/api/sample/body-object', data, {
+    ...config,
+    headers: { 'Content-Type': 'application/json', ...config?.headers },
+  })
 }
 
 /** 有 contentType：multipart/form-data 表单入参 */
@@ -44,7 +50,10 @@ export function sampleContentTypePost(
   },
   config?: CustomRequestConfig
 ): Promise<UploadResult> {
-  return myRequest.post('/api/sample/content-type', data, config)
+  return myRequest.post('/api/sample/content-type', data, {
+    ...config,
+    headers: { 'Content-Type': 'multipart/form-data', ...config?.headers },
+  })
 }
 
 /** 入参含 in cookie 与 in header，默认签名需排除 */
@@ -65,7 +74,10 @@ export function sampleFormDataArrayPost(
   data: { files?: File[]; names?: string[] },
   config?: CustomRequestConfig
 ): Promise<UploadResult> {
-  return myRequest.post('/api/sample/form-data-array', data, config)
+  return myRequest.post('/api/sample/form-data-array', data, {
+    ...config,
+    headers: { 'Content-Type': 'multipart/form-data', ...config?.headers },
+  })
 }
 
 /** 入参既有 in path, 又有 in body（同时含 in query 与 in header） */
@@ -77,7 +89,10 @@ export function sampleMixedPathBodyIdPost(
   return myRequest.post(
     `/api/sample/mixed-path-body/${id}`,
     { req, status },
-    { ...config, headers: { 'X-Token': config?.headers?.['XToken'], ...config?.headers } }
+    {
+      ...config,
+      headers: { 'Content-Type': 'application/json', 'X-Token': config?.headers?.['XToken'], ...config?.headers },
+    }
   )
 }
 
@@ -117,7 +132,10 @@ export function samplePathBodyIdPost(
   config?: CustomRequestConfig
 ): Promise<ApiResponseUserResp> {
   const { id, req } = data
-  return myRequest.post(`/api/sample/path-body/${id}`, req, config)
+  return myRequest.post(`/api/sample/path-body/${id}`, req, {
+    ...config,
+    headers: { 'Content-Type': 'application/json', ...config?.headers },
+  })
 }
 
 /** 10 个入参，含 10 个枚举值；覆盖 number、boolean、date-time、枚举与数组 */
@@ -159,7 +177,10 @@ export function sampleQueryBodyPost(
   data: { enabled?: boolean; page?: number; req?: UpdateUserReq; tags?: string[] },
   config?: CustomRequestConfig
 ): Promise<ApiResponseObject> {
-  return myRequest.post('/api/sample/query-body', data, config)
+  return myRequest.post('/api/sample/query-body', data, {
+    ...config,
+    headers: { 'Content-Type': 'application/json', ...config?.headers },
+  })
 }
 
 /** 内容：转办-#转办说明和附件{content,attaches} 评论-#评论内容和附件{content,attaches} 单人（关闭、完成、重启）-#操作对象id和姓名{userId,userName} 整体-无 */
@@ -192,7 +213,10 @@ export function testRecommendBusinessTestPost(
   data: RecommendBusinessPlanDTO,
   config?: CustomRequestConfig
 ): Promise<ApiResponseObject> {
-  return myRequest.post('/api/test/recommendBusinessTest', data, config)
+  return myRequest.post('/api/test/recommendBusinessTest', data, {
+    ...config,
+    headers: { 'Content-Type': 'application/json', ...config?.headers },
+  })
 }
 
 /** 入参含 int32 与 int64，且出参为嵌套模型 */

@@ -194,20 +194,14 @@ const DEFAULT_CONFIG_PARAM = { name: 'config', type: 'any' }
 /** 基于接口数据构建 createApiBody / apiBody 回调可用的结构化上下文 */
 export function createApiBodyContext(
   data: IApiBodyParam,
-  options: Pick<ICreateApiBodyOptions, 'configParam' | 'withContentTypeHeader'> = {},
+  options: Pick<ICreateApiBodyOptions, 'configParam'> = {},
 ): IApiBodyContext {
-  const { configParam = DEFAULT_CONFIG_PARAM, withContentTypeHeader = false } = options
+  const { configParam = DEFAULT_CONFIG_PARAM } = options
   const rendered = renderApiParams(data.paramGroups, data.url)
   const returnType = `${data.outputInterface || 'any'}${data.outputType === 'array' ? '[]' : ''}`
   // 第三参需透传给用户的请求封装（如 AxiosRequestConfig）并支持展开，默认 any 作为透传位
   const configParamStr = configParam ? `${configParam.name}?: ${configParam.type}` : ''
-  const hasContentTypeHeader = withContentTypeHeader && data.requestContentType === 'multipart/form-data'
-  const contentType = JSON.stringify(data.requestContentType)
-  const configArg = hasContentTypeHeader
-    ? (configParam
-        ? `{ ...${configParam.name}, headers: { 'Content-Type': ${contentType}, ...${configParam.name}?.headers } }`
-        : `{ headers: { 'Content-Type': ${contentType} } }`)
-    : (configParam ? configParam.name : '')
+  const configArg = configParam ? configParam.name : ''
   return { ...data, returnType, rendered, configParam: configParamStr, configArg }
 }
 
@@ -226,13 +220,12 @@ function defaultRenderCall({ method, rendered, configArg }: IApiBodyContext) {
 export function createApiBody(options: ICreateApiBodyOptions = {}) {
   const {
     configParam,
-    withContentTypeHeader = false,
     renderSignature = defaultRenderSignature,
     renderReturnType = defaultRenderReturnType,
     renderCall = defaultRenderCall,
   } = options
   return (data: IApiBodyParam) => {
-    const ctx = createApiBodyContext(data, { configParam, withContentTypeHeader })
+    const ctx = createApiBodyContext(data, { configParam })
     const dataParams = renderSignature(ctx)
     const params = [dataParams, ctx.configParam].filter(Boolean).join(', ')
     return `
