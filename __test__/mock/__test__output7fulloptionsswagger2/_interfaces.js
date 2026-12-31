@@ -7,9 +7,15 @@ export function ApiResponseObject() {
   }
 }
 export function ApiResponseObjectData() {}
+export function HappyPlanAddCustomerListReq() {
+  return {
+    customerType: '@string(5,50)',
+    id: '@guid',
+  }
+}
 export function HappyPlanAddCustomerReq() {
   return {
-    'addCustomerList|1-20': [''],
+    'addCustomerList|1-20': [HappyPlanAddCustomerListReq()],
     'dateList|1-20': [''],
   }
 }

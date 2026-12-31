@@ -7,7 +7,7 @@ import type { ApiResponseObject, HappyPlanAddCustomerReq } from './_interfaces.t
 export function apiSampleAllPathTenantIdUserIdGet(
   data: { tenantId?: string; userId?: string },
   config?: any
-): Promise<any> {
+): Promise<ApiResponseObject> {
   const { tenantId, userId } = data
   return request.get(`/prefix/api/sample/all-path/${tenantId}/${userId}`, undefined, config)
 }
@@ -23,12 +23,15 @@ export function apiSampleBodyObjectPost(data: any, config?: any): Promise<File> 
 }
 
 /** 有 contentType：multipart/form-data 表单入参 */
-export function apiSampleContentTypePost(data: { file?: File; remark?: string }, config?: any): Promise<any> {
+export function apiSampleContentTypePost(
+  data: { file?: File; remark?: string },
+  config?: any
+): Promise<ApiResponseObject> {
   return request.post('/prefix/api/sample/content-type', data, config)
 }
 
 /** 路径含下划线与连字符，接口名移除分隔符并将后续字母大写；无入参 */
-export function apiSampleEmptyPathGet(config?: any): Promise<any> {
+export function apiSampleEmptyPathGet(config?: any): Promise<ApiResponseObject> {
   return request.get('/prefix/api/sample/__empty-path__', undefined, config)
 }
 
@@ -42,9 +45,9 @@ export function apiSampleFormDataArrayPost(
 
 /** 入参既有 in path, 又有 in body（同时含 in query 与 in header） */
 export function apiSampleMixedPathBodyIdPost(
-  data: { id?: string; req?: any; status?: string },
+  data: { id?: string; req?: HappyPlanAddCustomerReq; status?: string },
   config?: any
-): Promise<any> {
+): Promise<ApiResponseObject> {
   const { id, req, status } = data
   return request.post(`/prefix/api/sample/mixed-path-body/${id}`, { req, status }, config)
 }
@@ -55,9 +58,12 @@ export function apiSampleOutputArrayPrimitiveGet(config?: any): Promise<string[]
 }
 
 /** 入参为 in path 与单个 in body interface，请求体直接传 body 对象 */
-export function apiSamplePathBodyIdPost(data: { id?: string; req?: any }, config?: any): Promise<any> {
+export function apiSamplePathBodyIdPost(
+  data: { id?: string; req?: HappyPlanAddCustomerReq },
+  config?: any
+): Promise<ApiResponseObject> {
   const { id, req } = data
-  return request.post(`/prefix/api/sample/path-body/${id}`, { req }, config)
+  return request.post(`/prefix/api/sample/path-body/${id}`, req, config)
 }
 
 /** 10 个入参，含 10 个枚举值；覆盖 number、boolean、date-time、枚举与数组 */
@@ -88,7 +94,7 @@ export function apiSamplePrimitiveParamsGet(
 
 /** 入参既有 in query 又有 in body，且含数组与布尔 */
 export function apiSampleQueryBodyPost(
-  data: { enabled?: boolean; page?: string; req?: any; tags?: string[] },
+  data: { enabled?: boolean; page?: string; req?: HappyPlanAddCustomerReq; tags?: string[] },
   config?: any
 ): Promise<ApiResponseObject> {
   return request.post('/prefix/api/sample/query-body', data, config)
@@ -103,7 +109,7 @@ export function apiUsersIdGet(
     idQuery?: string
   },
   config?: any
-): Promise<any> {
+): Promise<ApiResponseObject> {
   const { id, idQuery } = data
   return request.get(`/prefix/api/users/${id}`, { id: idQuery }, config)
 }

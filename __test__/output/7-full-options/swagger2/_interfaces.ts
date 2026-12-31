@@ -6,9 +6,15 @@ export interface ApiResponseObject {
   timestamp?: number
 }
 export interface ApiResponseObjectData {}
+export interface HappyPlanAddCustomerListReq {
+  /** 机器人类型 */
+  customerType?: string
+  /** 机器人ID */
+  id?: number
+}
 export interface HappyPlanAddCustomerReq {
   /** 待添加机器人数据 */
-  addCustomerList?: any[]
+  addCustomerList?: HappyPlanAddCustomerListReq[]
   /** 日期 */
   dateList?: any[]
 }

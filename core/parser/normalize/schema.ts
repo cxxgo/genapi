@@ -24,13 +24,23 @@ export class SchemaResolver {
   private typeMap: TypeMap
   private derived = new Map<string, IInterface>()
   private knownNames: Set<string>
+  private nameIndex = new Map<string, string>()
   /** 顶层非对象结构（array / enum / oneOf / map 等）的解析结果，通过 $ref 时直接展开 */
   readonly aliases = new Map<string, IResolvedSchema>()
 
   constructor(doc: any, typeMap?: TypeMap) {
     this.doc = doc
     this.typeMap = typeMap || {}
-    this.knownNames = new Set(Object.keys(doc?.components?.schemas || {}).map(key => toInterfaceName(key)))
+    const keys = [
+      ...Object.keys(doc?.components?.schemas || {}),
+      ...Object.keys(doc?.definitions || {}),
+    ]
+    this.knownNames = new Set(keys.map(key => toInterfaceName(key)))
+    keys.forEach((key) => {
+      const name = toInterfaceName(key)
+      if (!this.nameIndex.has(name))
+        this.nameIndex.set(name, key)
+    })
   }
 
   get derivedInterfaces(): IInterface[] {
@@ -262,22 +272,41 @@ export class SchemaResolver {
     const ref: string = schema?.originalRef || schema?.$ref || ''
     if (!ref || typeof ref !== 'string')
       return null
-    const prefix = ['#/components/schemas/', '#/definitions/'].find(p => ref.startsWith(p))
-    if (!prefix)
-      return null
-    const raw = ref.slice(prefix.length)
-    let decoded = raw
+    // swagger2openapi 对含中文/«» 的定义名会保留编码后的裸 originalRef，需兼容无前缀形式
+    let name = ref
+    const prefix = ['#/components/schemas/', '#/definitions/'].find(p => name.startsWith(p))
+    if (prefix)
+      name = name.slice(prefix.length)
+    else if (name.startsWith('#/'))
+      name = name.split('/').pop() || ''
+
+    const candidates = [name]
     try {
-      decoded = decodeURIComponent(raw)
+      const once = decodeURIComponent(name)
+      candidates.push(once)
+      try {
+        candidates.push(decodeURIComponent(once))
+      }
+      catch {
+        // 保留一次解码结果
+      }
     }
     catch {
       // 保留原始片段
     }
-    decoded = decoded.replace(/~1/g, '/').replace(/~0/g, '~')
-    const target = this.doc?.components?.schemas?.[decoded] || this.doc?.definitions?.[decoded]
-    if (!target)
-      return null
-    return { name: decoded, target }
+    const schemas = this.doc?.components?.schemas
+    const definitions = this.doc?.definitions
+    for (const candidate of candidates) {
+      const decoded = candidate.replace(/~1/g, '/').replace(/~0/g, '~')
+      const normalized = toInterfaceName(decoded)
+      const key = schemas?.[decoded] ? decoded : (definitions?.[decoded] ? decoded : this.nameIndex.get(normalized))
+      if (key) {
+        const target = schemas?.[key] || definitions?.[key]
+        if (target)
+          return { name: key, target }
+      }
+    }
+    return null
   }
 
   /** 合并自身 properties、allOf、dependentSchemas 中的对象属性与必填项 */
