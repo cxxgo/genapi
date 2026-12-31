@@ -1,3 +1,8 @@
+## 4.1.0 (2026-12-31)
+
+
+
+
 ## <small>4.0.1 (2026-12-31)</small>
 
 * docs: 新增中文 AGENTS.md 沉淀协作约定 ([54f2a85](https://github.com/cxxgo/genApi/commit/54f2a85))
