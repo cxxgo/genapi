@@ -31,7 +31,7 @@ export const apiSampleOutputArrayPrimitiveGet = () => Mock.mock({ 'theArray|1-10
 /** 入参为 in path 与单个 in body interface，请求体直接传 body 对象 */
 export const apiSamplePathBodyIdPost = () => Mock.mock(ApiResponseUserResp())
 
-/** 入参覆盖 number、boolean、date-time、枚举与数组 */
+/** 10 个入参，含 10 个枚举值；覆盖 number、boolean、date-time、枚举与数组 */
 export const apiSamplePrimitiveParamsGet = () => Mock.mock(ApiResponseObject())
 
 /** 入参既有 in query 又有 in body，且含数组与布尔 */
