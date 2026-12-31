@@ -1,28 +1,34 @@
 import fs from 'node:fs'
 import log from 'npmlog'
 import { DEFAULT_CONFIG_PATH } from '../core/constant'
-import { writeAndPrettify } from '../core/utils'
+import { getErrorMessage, writeAndPrettify } from '../core/utils'
 import { apiConfigTpl_js, apiConfigTpl_ts } from './template'
 
 /**
  * 初始化配置文件
  * @param force 强制覆盖本地配置文件
  */
-export function init(options) {
+export async function init(options) {
   const configFilePath = DEFAULT_CONFIG_PATH.ts // 默认生成 ts 配置文件
   const existConfPath = Object.values(DEFAULT_CONFIG_PATH).find(confPath => fs.existsSync(confPath))
 
-  // 强制初始化，覆盖本地 apiconfig
-  if (options?.force) {
-    writeConfigFile(existConfPath || configFilePath)
-  }
-  else {
-    if (existConfPath) {
-      log.warn('本地已经存在配置文件, 如需覆盖，请添加 --force 参数')
+  try {
+    // 强制初始化，覆盖本地 apiconfig
+    if (options?.force) {
+      await writeConfigFile(existConfPath || configFilePath)
     }
     else {
-      writeConfigFile(configFilePath)
+      if (existConfPath) {
+        log.warn('本地已经存在配置文件, 如需覆盖，请添加 --force 参数')
+      }
+      else {
+        await writeConfigFile(configFilePath)
+      }
     }
+  }
+  catch (error) {
+    log.error(getErrorMessage(error))
+    process.exitCode = 1
   }
 }
 
@@ -34,6 +40,6 @@ async function writeConfigFile(configFilePath) {
     log.success('配置文件创建成功')
   }
   catch (error) {
-    log.error('配置文件创建失败', error)
+    throw new Error(`配置文件创建失败: ${getErrorMessage(error)}`)
   }
 }

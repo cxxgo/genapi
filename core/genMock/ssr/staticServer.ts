@@ -12,11 +12,11 @@ export async function staticServer(reqUrl: string, res) {
 
     if (stat.isFile()) {
       // 请求文件
-      sendFile(res, fileUrl)
+      await sendFile(res, fileUrl)
     }
     else {
       // 请求文件夹
-      sendDirectory(res, fileUrl)
+      await sendDirectory(res, fileUrl)
     }
   }
   catch (error) {

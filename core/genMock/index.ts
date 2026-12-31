@@ -1,7 +1,7 @@
 import type { IApiGroup, IMock, IParsered } from '../types'
 import path from 'node:path'
 import log from 'npmlog'
-import { groupApiByFileName } from '../utils'
+import { getErrorMessage, groupApiByFileName } from '../utils'
 import { cleanDir } from '../utils/file'
 import { finishStatus, initStatus, updateStatus } from '../utils/status'
 import { getMockPath } from './mockUtils'
@@ -47,9 +47,11 @@ export async function genMock(data: IParsered[], mockConfig: IMock, options?: {
     else {
       data.forEach(item => updateStatus(item.outputDir, 'error', errorText, item.swaggerUrl))
     }
-    log.verbose('mock 数据生成失败:', error)
+    throw new Error(`${errorText}: ${getErrorMessage(error)}`)
   }
-  finishStatus()
+  finally {
+    finishStatus()
+  }
 }
 
 /** 生成所有站点的 mock 数据 */
@@ -67,9 +69,11 @@ function genMockParaller(data: IParsered[], mockConfig: IMock) {
 }
 
 /** 生成单个站点的 mock数据 */
-function genStationMock(data: IParsered, apiGroup: IApiGroup[], mockConfig: IMock) {
+async function genStationMock(data: IParsered, apiGroup: IApiGroup[], mockConfig: IMock) {
   const outputDir = path.join(MOCK_OUTPUT_DIR, data.stationFlag) // xxx/mock/station0
-  writeMockApi(apiGroup, { absOutputDir: outputDir, fieldRules: mockConfig?.fieldRules })
-  writeMockInterface(data.interfaces, { outputDir, fieldRules: mockConfig?.fieldRules })
-  writeMockInterface(data.interfaces, { outputDir, fieldRules: mockConfig?.fieldRules, cmd: true }) // cmd格式， 用于 mock server
+  await Promise.all([
+    writeMockApi(apiGroup, { absOutputDir: outputDir, fieldRules: mockConfig?.fieldRules }),
+    writeMockInterface(data.interfaces, { outputDir, fieldRules: mockConfig?.fieldRules }),
+    writeMockInterface(data.interfaces, { outputDir, fieldRules: mockConfig?.fieldRules, cmd: true }), // cmd格式， 用于 mock server
+  ])
 }

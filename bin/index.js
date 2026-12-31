@@ -24,9 +24,9 @@ program
   .command('init')
   .option('-f --force', '是否重新生成 genapi 配置文件')
   .option('--verbose', '输出日志')
-  .action((options) => {
+  .action(async (options) => {
     options.verbose && (log.level = 'verbose')
-    init(options)
+    await init(options)
   })
 
 program
@@ -34,21 +34,21 @@ program
   .option('-c --config <configPath>', '配置文件路径')
   .option('--clean', '生成前清空输出文件夹', false)
   .option('--verbose', '输出日志')
-  .action((options) => {
+  .action(async (options) => {
     options.verbose && (log.level = 'verbose')
     console.log()
     log.info(`当前版本: ${version}`)
     console.log()
-    now(options)
+    await now(options)
   })
 
 program
   .command('mock-server')
   .option('-c --config <configPath>', '配置文件路径')
   .option('--verbose', '输出日志')
-  .action((options) => {
+  .action(async (options) => {
     options.verbose && (log.level = 'verbose')
-    mockServer(options)
+    await mockServer(options)
   })
 
 // program.helpInformation = () => {

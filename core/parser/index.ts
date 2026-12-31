@@ -1,9 +1,8 @@
 import type { IApiModel, IApiStation, IInterface, IParsered, UserConfig } from '../types'
-import log from 'npmlog'
 import { STATION_CONCURRENCY } from '../constant'
 import { defaultApiBody } from '../genApi/writeApi'
-import { handleWeirdName, mapWithConcurrency, registerBasicTypes, typeIsInterface } from '../utils/index'
-import { initStatus, updateStatus } from '../utils/status'
+import { getErrorMessage, handleWeirdName, mapWithConcurrency, registerBasicTypes, typeIsInterface } from '../utils/index'
+import { finishStatus, initStatus, updateStatus } from '../utils/status'
 import { handleApiModel } from './handleApiModel'
 import { handleInterface } from './handleInterface'
 import { normalizeSpec } from './normalize'
@@ -43,7 +42,13 @@ export async function parser(apiConfig: UserConfig, options: IParseOptions = {})
 
   if (showStatus)
     initStatus(apiList.map(item => item.outputDir))
-  return parseParaller(apiList, { showStatus, loadingText, errorText })
+  try {
+    return await parseParaller(apiList, { showStatus, loadingText, errorText })
+  }
+  catch (error) {
+    finishStatus()
+    throw error
+  }
 }
 
 function parseParaller(apiList: IApiStation[], options: Required<IParseOptions>): Promise<IParsered[]> {
@@ -85,7 +90,7 @@ async function parseFn(apiStation: IApiStation, { showStatus, loadingText, error
     const message = error instanceof SwaggerReadError ? 'swagger 读取失败' : errorText
     if (showStatus)
       updateStatus(outputDir, 'error', message, swaggerUrl)
-    log.verbose('接口生成失败:', swaggerUrl, error)
+    throw new Error(`${message} (${swaggerUrl}): ${getErrorMessage(error)}`)
   }
 }
 

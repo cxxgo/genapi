@@ -8,6 +8,11 @@ import log from 'npmlog'
 import prettier from 'prettier'
 import { createFolder } from './file'
 
+/** 提取错误原因 */
+export function getErrorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : String(error)
+}
+
 /** 执行格式化命令，放宽输出缓冲上限，避免批量 eslint 输出过多时触发 ENOBUFS 中断 */
 export function execAsync(cmd: string): Promise<{ stdout: string, stderr: string }> {
   return new Promise((resolve, reject) => {
@@ -329,7 +334,7 @@ export async function writeAndPrettify(data: { targetFile: string, content: stri
     fs.writeFileSync(targetFile, formatted)
   }
   catch (err) {
-    log.verbose('格式化失败:', targetFile, err)
+    log.warn(`格式化失败: ${targetFile}: ${getErrorMessage(err)}`)
   }
 }
 

@@ -3,7 +3,7 @@ import path from 'node:path'
 import { handleWeirdName, writeAndPrettify } from '../utils'
 
 /** 在 mock/index.js 中写入内容 */
-export function writeMockIndex(
+export async function writeMockIndex(
   groupApiList: { outputDir: string, stationFlag: string, apiGroup: IApiGroup[] }[],
   config: { mockRootPath: string },
 ) {
@@ -33,5 +33,5 @@ Mock.setup({
   const finaStr = `${firstLine}${extraStr}${imortStr}${mockStr}`
   const targetFile = path.join(mockRootPath, 'index.js')
   // 非当前工具内的 mock 数据不进行格式化
-  writeAndPrettify({ targetFile, content: finaStr, noFormat: process.env.genapiRunEnv !== 'linkInTool' })
+  await writeAndPrettify({ targetFile, content: finaStr, noFormat: process.env.genapiRunEnv !== 'linkInTool' })
 }

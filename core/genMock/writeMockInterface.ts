@@ -4,7 +4,7 @@ import { isExistInterface, sortByName, writeAndPrettify } from '../utils'
 import { getFieldMockStr } from './mockUtils'
 
 /** interface 写入 */
-export function writeMockInterface(interfaces: IInterface[], { outputDir, cmd = false, fieldRules }) {
+export async function writeMockInterface(interfaces: IInterface[], { outputDir, cmd = false, fieldRules }) {
   let str = cmd ? '' : 'import Mock from "better-mock"\n'
   sortByName(interfaces, 'name').forEach((item) => {
     const hasSame = childTypeSameWithParent(item)
@@ -48,7 +48,7 @@ export function writeMockInterface(interfaces: IInterface[], { outputDir, cmd = 
   }
   const targetFile = path.join(outputDir, cmd ? `_interfaces.cmd.js` : `_interfaces.js`)
   // 非当前工具内的 mock 数据不进行格式化
-  writeAndPrettify({ targetFile, content: str, noFormat: process.env.genapiRunEnv !== 'linkInTool' })
+  await writeAndPrettify({ targetFile, content: str, noFormat: process.env.genapiRunEnv !== 'linkInTool' })
 }
 
 /**

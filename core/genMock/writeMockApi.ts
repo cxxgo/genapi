@@ -7,8 +7,8 @@ import { getFieldMockStr } from './mockUtils'
  * mock写入
  * @param {*} apiGroup  [{fileName:"user", apis:[]}, {fileName:"role", apis:[]}]
  */
-export function writeMockApi(apiGroup: IApiGroup[], { absOutputDir, fieldRules }) {
-  apiGroup.forEach((item) => {
+export async function writeMockApi(apiGroup: IApiGroup[], { absOutputDir, fieldRules }) {
+  for (const item of apiGroup) {
     const fileName = item.fileName
     let apiStr = ''
     let fileUsedInterface = [] // 当前文件用到的 interface
@@ -58,6 +58,6 @@ export function writeMockApi(apiGroup: IApiGroup[], { absOutputDir, fieldRules }
     }
     const targetFile = path.join(absOutputDir, `${fileName}.js`)
     // 非当前工具内的 mock 数据不进行格式化
-    writeAndPrettify({ targetFile, content: `${importStr}\n${apiStr}\n`, noFormat: process.env.genapiRunEnv !== 'linkInTool' })
-  })
+    await writeAndPrettify({ targetFile, content: `${importStr}\n${apiStr}\n`, noFormat: process.env.genapiRunEnv !== 'linkInTool' })
+  }
 }
