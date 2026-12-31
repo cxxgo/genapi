@@ -1,8 +1,8 @@
 import Mock from 'better-mock'
-import { ApiResponseObject, SpecialCommentResp } from './_interfaces'
+import { ApiResponseObject } from './_interfaces'
 
 /** 入参全部是 in path（多个路径参数） */
-export const sampleAllPathTenantIdUserIdGet = () => Mock.mock(ApiResponseObject())
+export const sampleAllPathTenantIdUserIdGet = () => Mock.mock('')
 
 /** 入参为单个 in body 数组（isArray） */
 export const sampleBodyArrayPost = () => Mock.mock(ApiResponseObject())
@@ -11,16 +11,16 @@ export const sampleBodyArrayPost = () => Mock.mock(ApiResponseObject())
 export const sampleBodyObjectPost = () => Mock.mock('')
 
 /** 有 contentType：multipart/form-data 表单入参 */
-export const sampleContentTypePost = () => Mock.mock(ApiResponseObject())
+export const sampleContentTypePost = () => Mock.mock('')
 
 /** 路径含下划线与连字符，接口名移除分隔符并将后续字母大写；无入参 */
-export const sampleEmptyPathGet = () => Mock.mock(ApiResponseObject())
+export const sampleEmptyPathGet = () => Mock.mock('')
 
 /** 入参为 formData 数组（File[] 与 string[]） */
 export const sampleFormDataArrayPost = () => Mock.mock(ApiResponseObject())
 
 /** 入参既有 in path, 又有 in body（同时含 in query 与 in header） */
-export const sampleMixedPathBodyIdPost = () => Mock.mock(ApiResponseObject())
+export const sampleMixedPathBodyIdPost = () => Mock.mock('')
 
 /** 出参为基础类型数组，生成 Promise<string[]> */
 export const sampleOutputArrayPrimitiveGet = () => Mock.mock({ 'theArray|1-10': ['@string(5,50)'] }).theArray
@@ -32,7 +32,7 @@ export const sampleOutputBooleanGet = () => Mock.mock('@boolean')
 export const sampleOutputEmptyGet = () => Mock.mock('')
 
 /** 出参为 integer/int64，按 type 映射为 number */
-export const sampleOutputInt64Get = () => Mock.mock('@integer(3,1000)')
+export const sampleOutputInt64Get = () => Mock.mock('@string(5,50)')
 
 /** 出参为基础类型 number */
 export const sampleOutputNumberGet = () => Mock.mock('@integer(3,1000)')
@@ -41,7 +41,7 @@ export const sampleOutputNumberGet = () => Mock.mock('@integer(3,1000)')
 export const sampleOutputStringGet = () => Mock.mock('@string(5,50)')
 
 /** 入参为 in path 与单个 in body interface，请求体直接传 body 对象 */
-export const samplePathBodyIdPost = () => Mock.mock(ApiResponseObject())
+export const samplePathBodyIdPost = () => Mock.mock('')
 
 /** 10 个入参，含 10 个枚举值；覆盖 number、boolean、date-time、枚举与数组 */
 export const samplePrimitiveParamsGet = () => Mock.mock(ApiResponseObject())
@@ -50,4 +50,4 @@ export const samplePrimitiveParamsGet = () => Mock.mock(ApiResponseObject())
 export const sampleQueryBodyPost = () => Mock.mock(ApiResponseObject())
 
 /** 内容：转办-#转办说明和附件{content,attaches} 评论-#评论内容和附件{content,attaches} 单人（关闭、完成、重启）-#操作对象id和姓名{userId,userName} 整体-无 */
-export const sampleSpecialCommentGet = () => Mock.mock(SpecialCommentResp())
+export const sampleSpecialCommentGet = () => Mock.mock('')

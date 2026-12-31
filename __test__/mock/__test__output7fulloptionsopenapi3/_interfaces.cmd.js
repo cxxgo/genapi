@@ -1,11 +1,12 @@
 function ApiResponseObject() {
   return {
     code: 200,
-    data: '',
+    data: ApiResponseObjectData(),
     success: '@boolean',
     timestamp: '@datetime',
   }
 }
+function ApiResponseObjectData() {}
 function ApiResponseUserResp() {
   return {
     code: 200,
@@ -25,11 +26,18 @@ function UploadResult() {
 }
 function UserResp() {
   return {
-    extra: '',
+    extra: '@string(5,50)',
     id: '@guid',
     name: '@ctitle(5,10)',
     status: /ACTIVE|DISABLED/,
     'tags|1-20': ['@string(5,50)'],
   }
 }
-module.exports = { ApiResponseObject, ApiResponseUserResp, UpdateUserReq, UploadResult, UserResp }
+module.exports = {
+  ApiResponseObject,
+  ApiResponseObjectData,
+  ApiResponseUserResp,
+  UpdateUserReq,
+  UploadResult,
+  UserResp,
+}

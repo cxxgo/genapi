@@ -70,7 +70,7 @@ function genMockParaller(data: IParsered[], mockConfig: IMock) {
 async function genStationMock(data: IParsered, apiGroup: IApiGroup[], mockConfig: IMock) {
   const outputDir = path.join(MOCK_OUTPUT_DIR, data.stationFlag) // xxx/mock/station0
   await Promise.all([
-    writeMockApi(apiGroup, { absOutputDir: outputDir, fieldRules: mockConfig?.fieldRules }),
+    writeMockApi(apiGroup, { absOutputDir: outputDir, fieldRules: mockConfig?.fieldRules, interfaces: data.interfaces }),
     writeMockInterface(data.interfaces, { outputDir, fieldRules: mockConfig?.fieldRules }),
     writeMockInterface(data.interfaces, { outputDir, fieldRules: mockConfig?.fieldRules, cmd: true }), // cmd格式， 用于 mock server
   ])

@@ -6,12 +6,54 @@ import type {
   ApiResponseMapStringObject,
   ApiResponseObject,
   ApiResponseUserResp,
+  EdgeComposition,
+  EdgeLeaf,
+  Ext1ExternalRoot,
   RecommendBusinessPlanDTO,
   SpecialCommentResp,
   UpdateUserReq,
   UploadResult,
   UserResp,
 } from './_interfaces.ts'
+
+/** path 级参数与操作级同名覆盖、参数 $ref/content、requestBody $ref、201 与 default 响应及 +json 媒体类型 */
+export function edgeCompositionPut(data: {
+  filter?: EdgeLeaf | string
+  id?: string
+  limit?: number | null
+  // 多媒体类型请求体
+  req?: EdgeLeaf
+  version?: string
+}): Promise<EdgeComposition> {
+  const { filter, id, limit, req, version } = data
+  return myRequest.put('/api/edge/composition', { filter, limit, req, version })
+}
+
+/** 路径参数 $ref 与外部文件 $ref 双向引用 */
+export function edgeExternalIdDelete(data: { id?: string }): Promise<Ext1ExternalRoot> {
+  const { id } = data
+  return myRequest.delete(`/api/edge/external/${id}`)
+}
+
+/** HEAD 方法与无 content 的 204/default 响应 */
+export function edgeHeadHead(): Promise<any> {
+  return myRequest.head('/api/edge/head')
+}
+
+/** OPTIONS 方法、表单请求体与 responses/headers $ref 多媒体类型 */
+export function edgeOptionsOptions(data: { count?: number; title?: string }): Promise<EdgeComposition> {
+  return myRequest.options('/api/edge/options', data)
+}
+
+/** 202 响应与顶层 oneOf 联合 schema */
+export function edgeTopTypesPatch(): Promise<EdgeLeaf | string | null> {
+  return myRequest.patch('/api/edge/top-types')
+}
+
+/** TRACE 方法、二进制请求体与顶层数组 schema 出参 */
+export function edgeTraceTrace(data: File): Promise<EdgeLeaf[]> {
+  return myRequest.trace('/api/edge/trace', data)
+}
 
 /** 入参全部是 in path（多个路径参数） */
 export function sampleAllPathTenantIdUserIdGet(data: {
@@ -83,7 +125,7 @@ export function sampleOutputEmptyGet(): Promise<any> {
 }
 
 /** 出参为 integer/int64，按 type 映射为 number */
-export function sampleOutputInt64Get(): Promise<number> {
+export function sampleOutputInt64Get(): Promise<string> {
   return myRequest.get('/api/sample/output-int64')
 }
 
@@ -111,16 +153,16 @@ export function samplePrimitiveParamsGet(data: {
   keyword?: string
   ratio?: number
   status?:
-    | 'CANCELLED'
-    | 'CLOSED'
-    | 'COMPLETED'
-    | 'DRAFT'
-    | 'EXPIRED'
-    | 'FAILED'
     | 'OPEN'
+    | 'CLOSED'
     | 'PENDING'
     | 'PROCESSING'
     | 'REJECTED'
+    | 'CANCELLED'
+    | 'EXPIRED'
+    | 'FAILED'
+    | 'COMPLETED'
+    | 'DRAFT'
   tags?: string[]
 }): Promise<ApiResponseObject> {
   return myRequest.get('/api/sample/primitive-params', data)
@@ -149,7 +191,7 @@ export function smsCreateVerificationEnumGet(data: {
   // 唯一标示uuid
   uuid?: string
   // 业务类型
-  verificationEnum?: 'AUDIT_PASS' | 'LOGIN' | 'REGISTER'
+  verificationEnum?: 'LOGIN' | 'REGISTER' | 'AUDIT_PASS'
 }): Promise<ApiResponseMapStringObject> {
   const { uuid, verificationEnum } = data
   return myRequest.get(`/api/sms/create/${verificationEnum}`, { uuid })

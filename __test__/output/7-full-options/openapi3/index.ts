@@ -85,16 +85,16 @@ export function apiSamplePrimitiveParamsGet(
     keyword?: string
     ratio?: number
     status?:
-      | 'CANCELLED'
-      | 'CLOSED'
-      | 'COMPLETED'
-      | 'DRAFT'
-      | 'EXPIRED'
-      | 'FAILED'
       | 'OPEN'
+      | 'CLOSED'
       | 'PENDING'
       | 'PROCESSING'
       | 'REJECTED'
+      | 'CANCELLED'
+      | 'EXPIRED'
+      | 'FAILED'
+      | 'COMPLETED'
+      | 'DRAFT'
     tags?: string[]
   },
   config?: any

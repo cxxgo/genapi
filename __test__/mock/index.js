@@ -16,6 +16,7 @@ import * as __test__output1defaultopenapi3user from './__test__output1defaultope
 import * as __test__output1defaultopenapi3sms from './__test__output1defaultopenapi3/sms.js'
 import * as __test__output1defaultopenapi3todo from './__test__output1defaultopenapi3/todo.js'
 import * as __test__output1defaultopenapi3users from './__test__output1defaultopenapi3/users.js'
+import * as __test__output1defaultopenapi3edge from './__test__output1defaultopenapi3/edge.js'
 import * as __test__output4noconfigmyrequestswagger2index from './__test__output4noconfigmyrequestswagger2/index.js'
 import * as __test__output4noconfigmyrequestopenapi3index from './__test__output4noconfigmyrequestopenapi3/index.js'
 import * as __test__output5customapibodyswagger2index from './__test__output5customapibodyswagger2/index.js'
@@ -24,6 +25,7 @@ import * as __test__output6usefetchswagger2index from './__test__output6usefetch
 import * as __test__output6usefetchopenapi3index from './__test__output6usefetchopenapi3/index.js'
 import * as __test__output7fulloptionsswagger2index from './__test__output7fulloptionsswagger2/index.js'
 import * as __test__output7fulloptionsopenapi3index from './__test__output7fulloptionsopenapi3/index.js'
+import * as __test__output8yamlopenapi31yaml from './__test__output8yamlopenapi31/yaml.js'
 Mock.mock(/\/api\/sample\/all-path\/.*\/.*/, 'get', __test__output1defaultswagger2sample.sampleAllPathTenantIdUserIdGet)
 Mock.mock(/\/api\/sample\/body-array/, 'post', __test__output1defaultswagger2sample.sampleBodyArrayPost)
 Mock.mock(/\/api\/sample\/body-object/, 'post', __test__output1defaultswagger2sample.sampleBodyObjectPost)
@@ -105,6 +107,12 @@ Mock.mock(/\/api\/user\/list/, 'get', __test__output1defaultopenapi3user.userLis
 Mock.mock(/\/api\/sms\/create\/.*/, 'get', __test__output1defaultopenapi3sms.smsCreateVerificationEnumGet)
 Mock.mock(/\/api\/todo\/event\/list/, 'get', __test__output1defaultopenapi3todo.todoEventListGet)
 Mock.mock(/\/api\/users\/.*/, 'get', __test__output1defaultopenapi3users.usersIdGet)
+Mock.mock(/\/api\/edge\/composition/, 'put', __test__output1defaultopenapi3edge.edgeCompositionPut)
+Mock.mock(/\/api\/edge\/top-types/, 'patch', __test__output1defaultopenapi3edge.edgeTopTypesPatch)
+Mock.mock(/\/api\/edge\/external\/.*/, 'delete', __test__output1defaultopenapi3edge.edgeExternalIdDelete)
+Mock.mock(/\/api\/edge\/head/, 'head', __test__output1defaultopenapi3edge.edgeHeadHead)
+Mock.mock(/\/api\/edge\/options/, 'options', __test__output1defaultopenapi3edge.edgeOptionsOptions)
+Mock.mock(/\/api\/edge\/trace/, 'trace', __test__output1defaultopenapi3edge.edgeTraceTrace)
 Mock.mock(
   /\/emo-center\/api\/enterprise\/list/,
   'get',
@@ -179,6 +187,12 @@ Mock.mock(
   __test__output4noconfigmyrequestswagger2index.sampleSpecialCommentGet
 )
 Mock.mock(/\/api\/users\/.*/, 'get', __test__output4noconfigmyrequestswagger2index.usersIdGet)
+Mock.mock(/\/api\/edge\/composition/, 'put', __test__output4noconfigmyrequestopenapi3index.edgeCompositionPut)
+Mock.mock(/\/api\/edge\/external\/.*/, 'delete', __test__output4noconfigmyrequestopenapi3index.edgeExternalIdDelete)
+Mock.mock(/\/api\/edge\/head/, 'head', __test__output4noconfigmyrequestopenapi3index.edgeHeadHead)
+Mock.mock(/\/api\/edge\/options/, 'options', __test__output4noconfigmyrequestopenapi3index.edgeOptionsOptions)
+Mock.mock(/\/api\/edge\/top-types/, 'patch', __test__output4noconfigmyrequestopenapi3index.edgeTopTypesPatch)
+Mock.mock(/\/api\/edge\/trace/, 'trace', __test__output4noconfigmyrequestopenapi3index.edgeTraceTrace)
 Mock.mock(
   /\/api\/sample\/all-path\/.*\/.*/,
   'get',
@@ -288,6 +302,12 @@ Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__output5customapibody
 Mock.mock(/\/api\/sample\/query-body/, 'post', __test__output5customapibodyswagger2index.sampleQueryBodyPost)
 Mock.mock(/\/api\/sample\/special-comment/, 'get', __test__output5customapibodyswagger2index.sampleSpecialCommentGet)
 Mock.mock(/\/api\/users\/.*/, 'get', __test__output5customapibodyswagger2index.usersIdGet)
+Mock.mock(/\/api\/edge\/composition/, 'put', __test__output5customapibodyopenapi3index.edgeCompositionPut)
+Mock.mock(/\/api\/edge\/external\/.*/, 'delete', __test__output5customapibodyopenapi3index.edgeExternalIdDelete)
+Mock.mock(/\/api\/edge\/head/, 'head', __test__output5customapibodyopenapi3index.edgeHeadHead)
+Mock.mock(/\/api\/edge\/options/, 'options', __test__output5customapibodyopenapi3index.edgeOptionsOptions)
+Mock.mock(/\/api\/edge\/top-types/, 'patch', __test__output5customapibodyopenapi3index.edgeTopTypesPatch)
+Mock.mock(/\/api\/edge\/trace/, 'trace', __test__output5customapibodyopenapi3index.edgeTraceTrace)
 Mock.mock(
   /\/api\/sample\/all-path\/.*\/.*/,
   'get',
@@ -373,6 +393,12 @@ Mock.mock(/\/api\/sample\/primitive-params/, 'get', __test__output6usefetchswagg
 Mock.mock(/\/api\/sample\/query-body/, 'post', __test__output6usefetchswagger2index.sampleQueryBodyPost)
 Mock.mock(/\/api\/sample\/special-comment/, 'get', __test__output6usefetchswagger2index.sampleSpecialCommentGet)
 Mock.mock(/\/api\/users\/.*/, 'get', __test__output6usefetchswagger2index.usersIdGet)
+Mock.mock(/\/api\/edge\/composition/, 'put', __test__output6usefetchopenapi3index.edgeCompositionPut)
+Mock.mock(/\/api\/edge\/external\/.*/, 'delete', __test__output6usefetchopenapi3index.edgeExternalIdDelete)
+Mock.mock(/\/api\/edge\/head/, 'head', __test__output6usefetchopenapi3index.edgeHeadHead)
+Mock.mock(/\/api\/edge\/options/, 'options', __test__output6usefetchopenapi3index.edgeOptionsOptions)
+Mock.mock(/\/api\/edge\/top-types/, 'patch', __test__output6usefetchopenapi3index.edgeTopTypesPatch)
+Mock.mock(/\/api\/edge\/trace/, 'trace', __test__output6usefetchopenapi3index.edgeTraceTrace)
 Mock.mock(/\/api\/sample\/all-path\/.*\/.*/, 'get', __test__output6usefetchopenapi3index.sampleAllPathTenantIdUserIdGet)
 Mock.mock(/\/api\/sample\/body-array/, 'post', __test__output6usefetchopenapi3index.sampleBodyArrayPost)
 Mock.mock(/\/api\/sample\/body-object/, 'post', __test__output6usefetchopenapi3index.sampleBodyObjectPost)
@@ -485,3 +511,4 @@ Mock.mock(
 )
 Mock.mock(/\/prefix\/api\/sample\/query-body/, 'post', __test__output7fulloptionsopenapi3index.apiSampleQueryBodyPost)
 Mock.mock(/\/prefix\/api\/users\/.*/, 'get', __test__output7fulloptionsopenapi3index.apiUsersIdGet)
+Mock.mock(/\/api\/yaml\/nullable/, 'post', __test__output8yamlopenapi31yaml.yamlNullablePost)

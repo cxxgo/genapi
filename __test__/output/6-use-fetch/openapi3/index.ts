@@ -6,18 +6,68 @@ const useGet = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): P
 const usePost = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> => Promise.resolve({} as T)
 const usePut = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> => Promise.resolve({} as T)
 const useDelete = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> => Promise.resolve({} as T)
+const usePatch = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> => Promise.resolve({} as T)
+const useHead = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> => Promise.resolve({} as T)
+const useOptions = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> =>
+  Promise.resolve({} as T)
+const useTrace = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> => Promise.resolve({} as T)
 
 import type {
   ApiResponseComPageToDoEventResp,
   ApiResponseMapStringObject,
   ApiResponseObject,
   ApiResponseUserResp,
+  EdgeComposition,
+  EdgeLeaf,
+  Ext1ExternalRoot,
   RecommendBusinessPlanDTO,
   SpecialCommentResp,
   UpdateUserReq,
   UploadResult,
   UserResp,
 } from './_interfaces.ts'
+
+/** path 级参数与操作级同名覆盖、参数 $ref/content、requestBody $ref、201 与 default 响应及 +json 媒体类型 */
+export function edgeCompositionPut(
+  data: {
+    filter?: EdgeLeaf | string
+    id?: string
+    limit?: number | null
+    // 多媒体类型请求体
+    req?: EdgeLeaf
+    version?: string
+  },
+  useFetchOptions?: UseFetchOptions
+) {
+  const { filter, id, limit, req, version } = data
+  return usePut<EdgeComposition>(`/api/edge/composition`, { filter, limit, req, version }, useFetchOptions)
+}
+
+/** 路径参数 $ref 与外部文件 $ref 双向引用 */
+export function edgeExternalIdDelete(data: { id?: string }, useFetchOptions?: UseFetchOptions) {
+  const { id } = data
+  return useDelete<Ext1ExternalRoot>(`/api/edge/external/${id}`, undefined, useFetchOptions)
+}
+
+/** HEAD 方法与无 content 的 204/default 响应 */
+export function edgeHeadHead(useFetchOptions?: UseFetchOptions) {
+  return useHead<any>(`/api/edge/head`, undefined, useFetchOptions)
+}
+
+/** OPTIONS 方法、表单请求体与 responses/headers $ref 多媒体类型 */
+export function edgeOptionsOptions(data: { count?: number; title?: string }, useFetchOptions?: UseFetchOptions) {
+  return useOptions<EdgeComposition>(`/api/edge/options`, data, useFetchOptions)
+}
+
+/** 202 响应与顶层 oneOf 联合 schema */
+export function edgeTopTypesPatch(useFetchOptions?: UseFetchOptions) {
+  return usePatch<EdgeLeaf | string | null>(`/api/edge/top-types`, undefined, useFetchOptions)
+}
+
+/** TRACE 方法、二进制请求体与顶层数组 schema 出参 */
+export function edgeTraceTrace(data?: MaybeRef<File>, useFetchOptions?: UseFetchOptions) {
+  return useTrace<EdgeLeaf[]>(`/api/edge/trace`, data, useFetchOptions)
+}
 
 /** 入参全部是 in path（多个路径参数） */
 export function sampleAllPathTenantIdUserIdGet(
@@ -92,7 +142,7 @@ export function sampleOutputEmptyGet(useFetchOptions?: UseFetchOptions) {
 
 /** 出参为 integer/int64，按 type 映射为 number */
 export function sampleOutputInt64Get(useFetchOptions?: UseFetchOptions) {
-  return useGet<number>(`/api/sample/output-int64`, undefined, useFetchOptions)
+  return useGet<string>(`/api/sample/output-int64`, undefined, useFetchOptions)
 }
 
 /** 出参为基础类型 number */
@@ -120,16 +170,16 @@ export function samplePrimitiveParamsGet(
     keyword?: string
     ratio?: number
     status?:
-      | 'CANCELLED'
-      | 'CLOSED'
-      | 'COMPLETED'
-      | 'DRAFT'
-      | 'EXPIRED'
-      | 'FAILED'
       | 'OPEN'
+      | 'CLOSED'
       | 'PENDING'
       | 'PROCESSING'
       | 'REJECTED'
+      | 'CANCELLED'
+      | 'EXPIRED'
+      | 'FAILED'
+      | 'COMPLETED'
+      | 'DRAFT'
     tags?: string[]
   },
   useFetchOptions?: UseFetchOptions
@@ -162,7 +212,7 @@ export function smsCreateVerificationEnumGet(
     // 唯一标示uuid
     uuid?: string
     // 业务类型
-    verificationEnum?: 'AUDIT_PASS' | 'LOGIN' | 'REGISTER'
+    verificationEnum?: 'LOGIN' | 'REGISTER' | 'AUDIT_PASS'
   },
   useFetchOptions?: UseFetchOptions
 ) {

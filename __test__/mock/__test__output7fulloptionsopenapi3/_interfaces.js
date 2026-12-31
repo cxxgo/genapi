@@ -2,11 +2,12 @@ import Mock from 'better-mock'
 export function ApiResponseObject() {
   return {
     code: 200,
-    data: '',
+    data: ApiResponseObjectData(),
     success: '@boolean',
     timestamp: '@datetime',
   }
 }
+export function ApiResponseObjectData() {}
 export function ApiResponseUserResp() {
   return {
     code: 200,
@@ -26,7 +27,7 @@ export function UploadResult() {
 }
 export function UserResp() {
   return {
-    extra: '',
+    extra: '@string(5,50)',
     id: '@guid',
     name: '@ctitle(5,10)',
     status: /ACTIVE|DISABLED/,

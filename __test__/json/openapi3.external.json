@@ -1,0 +1,31 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "外部引用示例",
+    "version": "1.0.0"
+  },
+  "components": {
+    "schemas": {
+      "ExternalLeaf": {
+        "type": "object",
+        "properties": {
+          "extName": { "type": "string" },
+          "local": { "$ref": "#/components/schemas/ExternalInner" }
+        }
+      },
+      "ExternalInner": {
+        "type": "object",
+        "properties": {
+          "extCode": { "type": "integer", "format": "int64" }
+        }
+      },
+      "ExternalRoot": {
+        "type": "object",
+        "properties": {
+          "leaf": { "$ref": "#/components/schemas/ExternalLeaf" },
+          "main": { "$ref": "openapi3.json#/components/schemas/EdgeLeaf" }
+        }
+      }
+    }
+  }
+}

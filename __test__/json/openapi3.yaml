@@ -1,0 +1,36 @@
+openapi: 3.1.0
+info:
+  title: OpenAPI 3.1 YAML 示例
+  version: 1.0.0
+paths:
+  /api/yaml/nullable:
+    post:
+      summary: 3.1 YAML 文档与 type 数组、const、anyOf
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/YamlPayload'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/YamlPayload'
+components:
+  schemas:
+    YamlPayload:
+      type: object
+      properties:
+        name:
+          type: [string, 'null']
+        kind:
+          anyOf:
+            - const: AUTO
+            - $ref: '#/components/schemas/YamlOption'
+    YamlOption:
+      type: object
+      properties:
+        enabled:
+          type: boolean

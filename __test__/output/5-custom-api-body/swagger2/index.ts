@@ -3,16 +3,7 @@
 type CustomRequestConfig = { headers?: Record<string, string> }
 const myRequest: any = () => {}
 
-import type {
-  ApiResponseBoolean,
-  ApiResponseComPageXiLanHuaLieBiao,
-  ApiResponseObject,
-  ApiResponseResumeInfoMobileResp,
-  ApiResponseVoid,
-  EarthDeptMetaRespeFanHuiMoXing,
-  HappyPlanAddCustomerReq,
-  SpecialCommentResp,
-} from './_interfaces.ts'
+import type { ApiResponseObject, HappyPlanAddCustomerReq } from './_interfaces.ts'
 
 /** 入参注释含特殊字符与换行，且有枚举 */
 export function emoCenterApiEnterpriseListGet(
@@ -23,7 +14,7 @@ export function emoCenterApiEnterpriseListGet(
     cooperateStatus?: 'EXPIRE_COOPERATE' | 'IN_COOPERATE' | 'UN_COOPERATE'
   },
   config?: CustomRequestConfig
-): Promise<ApiResponseComPageXiLanHuaLieBiao> {
+): Promise<any> {
   return myRequest.get('/emo-center/api/enterprise/list', data, config)
 }
 
@@ -31,13 +22,13 @@ export function emoCenterApiEnterpriseListGet(
 export function emoCenterApiV1TastyWorkHistoryIdDelete(
   data: { id?: string },
   config?: CustomRequestConfig
-): Promise<ApiResponseBoolean> {
+): Promise<any> {
   const { id } = data
   return myRequest.delete(`/emo-center/api/v1/tasty/work-history/${id}`, undefined, config)
 }
 
 /** PUT 请求，入参 body 定义缺失时降级为 any */
-export function emoCenterAuthExecutePut(data: any, config?: CustomRequestConfig): Promise<ApiResponseVoid> {
+export function emoCenterAuthExecutePut(data: any, config?: CustomRequestConfig): Promise<any> {
   return myRequest.put('/api/emo-center/auth/execute', data, {
     ...config,
     headers: { 'Content-Type': 'application/json', ...config?.headers },
@@ -48,15 +39,12 @@ export function emoCenterAuthExecutePut(data: any, config?: CustomRequestConfig)
 export function emoCenterEffectiveDeptGet(
   data: { platformEnterpriseId?: string },
   config?: CustomRequestConfig
-): Promise<EarthDeptMetaRespeFanHuiMoXing[]> {
+): Promise<any[]> {
   return myRequest.get('/api/emo-center/effective/dept', data, config)
 }
 
 /** 定义名含中文与书名号泛型，需转拼音并规范化 */
-export function happyPlanAddCustomerGet(
-  data: HappyPlanAddCustomerReq,
-  config?: CustomRequestConfig
-): Promise<ApiResponseObject> {
+export function happyPlanAddCustomerGet(data: any, config?: CustomRequestConfig): Promise<any> {
   return myRequest.get('/api/happyPlan/addCustomer', data, {
     ...config,
     headers: { 'Content-Type': 'application/json', ...config?.headers },
@@ -83,7 +71,7 @@ export function importBusinessConfigsBusinessKeyPut(
     file?: File
   },
   config?: CustomRequestConfig
-): Promise<ApiResponseVoid> {
+): Promise<any> {
   const { businessKey, file } = data
   return myRequest.put(
     `/api/import/business-configs/${businessKey}`,
@@ -93,7 +81,7 @@ export function importBusinessConfigsBusinessKeyPut(
 }
 
 /** 路径末尾有斜杠且无入参 */
-export function mobilePersonResumeGet(config?: CustomRequestConfig): Promise<ApiResponseResumeInfoMobileResp> {
+export function mobilePersonResumeGet(config?: CustomRequestConfig): Promise<any> {
   return myRequest.get('/api/mobile/person/resume/', undefined, config)
 }
 
@@ -101,7 +89,7 @@ export function mobilePersonResumeGet(config?: CustomRequestConfig): Promise<Api
 export function sampleAllPathTenantIdUserIdGet(
   data: { tenantId?: string; userId?: string },
   config?: CustomRequestConfig
-): Promise<ApiResponseObject> {
+): Promise<any> {
   const { tenantId, userId } = data
   return myRequest.get(`/api/sample/all-path/${tenantId}/${userId}`, undefined, {
     ...config,
@@ -132,7 +120,7 @@ export function sampleBodyObjectPost(data: any, config?: CustomRequestConfig): P
 export function sampleContentTypePost(
   data: { file?: File; remark?: string },
   config?: CustomRequestConfig
-): Promise<ApiResponseObject> {
+): Promise<any> {
   return myRequest.post('/api/sample/content-type', data, {
     ...config,
     headers: { 'Content-Type': 'multipart/form-data', ...config?.headers },
@@ -140,7 +128,7 @@ export function sampleContentTypePost(
 }
 
 /** 路径含下划线与连字符，接口名移除分隔符并将后续字母大写；无入参 */
-export function sampleEmptyPathGet(config?: CustomRequestConfig): Promise<ApiResponseObject> {
+export function sampleEmptyPathGet(config?: CustomRequestConfig): Promise<any> {
   return myRequest.get('/api/sample/__empty-path__', undefined, {
     ...config,
     headers: { 'Content-Type': 'application/json', ...config?.headers },
@@ -160,9 +148,9 @@ export function sampleFormDataArrayPost(
 
 /** 入参既有 in path, 又有 in body（同时含 in query 与 in header） */
 export function sampleMixedPathBodyIdPost(
-  data: { id?: string; req?: HappyPlanAddCustomerReq; status?: string },
+  data: { id?: string; req?: any; status?: string },
   config?: CustomRequestConfig
-): Promise<ApiResponseObject> {
+): Promise<any> {
   const { id, req, status } = data
   return myRequest.post(
     `/api/sample/mixed-path-body/${id}`,
@@ -190,7 +178,7 @@ export function sampleOutputEmptyGet(config?: CustomRequestConfig): Promise<any>
 }
 
 /** 出参为 integer/int64，按 type 映射为 number */
-export function sampleOutputInt64Get(config?: CustomRequestConfig): Promise<number> {
+export function sampleOutputInt64Get(config?: CustomRequestConfig): Promise<string> {
   return myRequest.get('/api/sample/output-int64', undefined, config)
 }
 
@@ -205,15 +193,13 @@ export function sampleOutputStringGet(config?: CustomRequestConfig): Promise<str
 }
 
 /** 入参为 in path 与单个 in body interface，请求体直接传 body 对象 */
-export function samplePathBodyIdPost(
-  data: { id?: string; req?: HappyPlanAddCustomerReq },
-  config?: CustomRequestConfig
-): Promise<ApiResponseObject> {
+export function samplePathBodyIdPost(data: { id?: string; req?: any }, config?: CustomRequestConfig): Promise<any> {
   const { id, req } = data
-  return myRequest.post(`/api/sample/path-body/${id}`, req, {
-    ...config,
-    headers: { 'Content-Type': 'application/json', ...config?.headers },
-  })
+  return myRequest.post(
+    `/api/sample/path-body/${id}`,
+    { req },
+    { ...config, headers: { 'Content-Type': 'application/json', ...config?.headers } }
+  )
 }
 
 /** 10 个入参，含 10 个枚举值；覆盖 number、boolean、date-time、枚举与数组 */
@@ -225,16 +211,16 @@ export function samplePrimitiveParamsGet(
     keyword?: string
     ratio?: number
     status?:
-      | 'CANCELLED'
-      | 'CLOSED'
-      | 'COMPLETED'
-      | 'DRAFT'
-      | 'EXPIRED'
-      | 'FAILED'
       | 'OPEN'
+      | 'CLOSED'
       | 'PENDING'
       | 'PROCESSING'
       | 'REJECTED'
+      | 'CANCELLED'
+      | 'EXPIRED'
+      | 'FAILED'
+      | 'COMPLETED'
+      | 'DRAFT'
     tags?: string[]
   },
   config?: CustomRequestConfig
@@ -252,7 +238,7 @@ export function samplePrimitiveParamsGet(
 
 /** 入参既有 in query 又有 in body，且含数组与布尔 */
 export function sampleQueryBodyPost(
-  data: { enabled?: boolean; page?: number; req?: HappyPlanAddCustomerReq; tags?: string[] },
+  data: { enabled?: boolean; page?: number; req?: any; tags?: string[] },
   config?: CustomRequestConfig
 ): Promise<ApiResponseObject> {
   return myRequest.post('/api/sample/query-body', data, {
@@ -268,7 +254,7 @@ export function sampleSpecialCommentGet(
     note?: string
   },
   config?: CustomRequestConfig
-): Promise<SpecialCommentResp> {
+): Promise<any> {
   return myRequest.get('/api/sample/special-comment', data, {
     ...config,
     headers: { 'Content-Type': 'application/json', ...config?.headers },
@@ -284,7 +270,7 @@ export function usersIdGet(
     idQuery?: number
   },
   config?: CustomRequestConfig
-): Promise<ApiResponseObject> {
+): Promise<any> {
   const { id, idQuery } = data
   return myRequest.get(
     `/api/users/${id}`,

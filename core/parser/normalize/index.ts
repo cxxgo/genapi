@@ -16,10 +16,13 @@ export function detectSpec(doc: any, docFormat?: UserConfig['docFormat']): SpecV
 }
 
 /** 统一归一化为 OpenAPI 3 结构 */
-export async function normalizeSpec(doc: any, options?: { docFormat?: UserConfig['docFormat'], headers?: Record<string, string> }) {
+export async function normalizeSpec(
+  doc: any,
+  options?: { docFormat?: UserConfig['docFormat'], headers?: Record<string, string>, docUrl?: string },
+) {
   const version = detectSpec(doc, options?.docFormat)
   const openapiDoc = version === 'swagger2'
     ? await swagger2ToOpenApi3(doc, options)
     : doc
-  return normalizeOpenApi3(openapiDoc)
+  return normalizeOpenApi3(openapiDoc, { docUrl: options?.docUrl, headers: options?.headers })
 }

@@ -8,6 +8,8 @@ import prettier from 'prettier'
 import { createFolder } from './file'
 import { log } from './log'
 
+export { registerBasicTypes, typeIsInterface } from './typeExpr'
+
 /** 提取错误原因 */
 export function getErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error)
@@ -243,10 +245,18 @@ export function simpleTypeMap(origintype, customerMap?: { [key: string]: string 
     'date-time': 'string',
     'Date': 'string',
     'date': 'string',
+    'time': 'string',
     'file': 'File',
     'binary': 'File',
     'byte': 'string',
     'uuid': 'string',
+    'email': 'string',
+    'password': 'string',
+    'decimal': 'string',
+    'int8': 'number',
+    'int16': 'number',
+    'uint32': 'number',
+    'uint64': 'string',
     // "properties": {
     //   "uri": { "type": "string", "format": "uri" },
     //   "url": { "type": "string", "format": "url" },
@@ -260,24 +270,6 @@ export function simpleTypeMap(origintype, customerMap?: { [key: string]: string 
 
 export function isJsType(type) {
   return ['number', 'string', 'boolean', 'object', 'File'].includes(type)
-}
-
-const BASIC_TYPES = new Set(['number', 'string', 'boolean', 'object', 'File', 'any', 'void'])
-
-/** 将 typeMap 映射出的类型注册为基础类型，避免被误判为 interface 而降级成 any */
-export function registerBasicTypes(types?: Record<string, string> | string[]) {
-  if (!types)
-    return
-  const values = Array.isArray(types) ? types : Object.values(types)
-  values.forEach((value) => {
-    if (value)
-      BASIC_TYPES.add(value)
-  })
-}
-
-/** 是 interface */
-export function typeIsInterface(type) {
-  return type && !BASIC_TYPES.has(type)
 }
 
 /** 将路径转化成小驼峰格式的名称，如： '/src/api' => 'srcApi' */

@@ -1,8 +1,9 @@
 import type { IApiModel, IApiStation, IInterface, IParsered, UserConfig } from '../types'
 import { STATION_CONCURRENCY } from '../constant'
 import { defaultApiBody } from '../genApi/writeApi'
-import { getErrorMessage, handleWeirdName, mapWithConcurrency, registerBasicTypes, typeIsInterface } from '../utils/index'
+import { getErrorMessage, handleWeirdName, mapWithConcurrency, registerBasicTypes } from '../utils/index'
 import { finishStatus, initStatus, updateStatus } from '../utils/log'
+import { extractTypeNames, formatTypeExpr } from '../utils/typeExpr'
 import { handleApiModel } from './handleApiModel'
 import { handleInterface } from './handleInterface'
 import { normalizeSpec } from './normalize'
@@ -62,12 +63,12 @@ async function parseFn(apiStation: IApiStation, { showStatus, loadingText, error
     updateStatus(outputDir, 'loading', loadingText, docUrl)
   try {
     const rawDoc = await readSwagger(docUrl, { headers: apiStation.headers })
-    const swaggerJson = await normalizeSpec(rawDoc, { docFormat: apiStation.docFormat, headers: apiStation.headers })
+    const swaggerJson = await normalizeSpec(rawDoc, { docFormat: apiStation.docFormat, headers: apiStation.headers, docUrl })
     let apis: IApiModel[] = []
     let interfaces: IInterface[] = []
     if (swaggerJson) {
       const allInterfaces = handleInterface(swaggerJson.components?.schemas, apiStation.typeMap) // 接口文档上的所有 interface
-      apis = handleApiModel(swaggerJson.paths, allInterfaces, {
+      apis = handleApiModel(swaggerJson, allInterfaces, {
         include: apiStation.include,
         exclude: apiStation.exclude,
         fileName: apiStation.fileName,
@@ -94,34 +95,32 @@ async function parseFn(apiStation: IApiStation, { showStatus, loadingText, error
   }
 }
 
-/** 获取接口所涉及到的所有 interface */
+/** 获取接口所涉及到的所有 interface（包括联合、Record、数组等类型表达式中的引用） */
 function getStationInterfaces(apis: IApiModel[], allInterfaces: IInterface[]): string[] {
   const result = new Set<string>()
   const interfaceMap = new Map(allInterfaces.map(item => [item.name, item]))
+  const validNames = new Set(interfaceMap.keys())
+  const collect = (expr: string, isArray?: boolean) => {
+    extractTypeNames(formatTypeExpr(expr, isArray), validNames).forEach(type => loopInterface(type, interfaceMap, result, validNames))
+  }
   apis.forEach((item) => {
     // 获取入参使用到的 interface
-    item.parameters?.forEach((p) => {
-      if (typeIsInterface(p.type)) {
-        loopInterface({ type: p.type, interfaceMap, result })
-      }
-    })
+    item.parameters?.forEach(p => collect(p.type, p.isArray))
     // 获取出参使用到的 interface
-    if (typeIsInterface(item.outputInterface)) {
-      loopInterface({ type: item.outputInterface, interfaceMap, result })
-    }
+    collect(item.outputInterface, item.outputType === 'array')
   })
   return [...result]
 }
 
 /** 循环某个 interface 的属性，如果属性值非简单数据类型，则添加到 result 中 */
-function loopInterface(data: { type: string, interfaceMap: Map<string, IInterface>, result: Set<string> }) {
-  const { type, interfaceMap, result } = data
-  if (typeIsInterface(type) && !result.has(type)) {
-    result.add(type)
-    interfaceMap.get(type)?.properties?.forEach((item) => {
-      loopInterface({ type: item.type, interfaceMap, result })
-    })
-  }
+function loopInterface(type: string, interfaceMap: Map<string, IInterface>, result: Set<string>, validNames: Set<string>) {
+  if (result.has(type))
+    return
+  result.add(type)
+  interfaceMap.get(type)?.properties?.forEach((item) => {
+    extractTypeNames(formatTypeExpr(item.type || 'any', item.isArray), validNames)
+      .forEach(name => loopInterface(name, interfaceMap, result, validNames))
+  })
 }
 
 /** 校验 apiConfig  */

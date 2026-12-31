@@ -1,10 +1,14 @@
 import type { IInterface } from '../types'
+import type { IMockBranch } from './mockTypeUtils'
 import path from 'node:path'
 import { isExistInterface, sortByName, writeAndPrettify } from '../utils'
+import { formatTypeExpr } from '../utils/typeExpr'
+import { pickMockBranch } from './mockTypeUtils'
 import { getFieldMockStr } from './mockUtils'
 
 /** interface 写入 */
 export async function writeMockInterface(interfaces: IInterface[], { outputDir, cmd = false, fieldRules }) {
+  const validNames = new Set(interfaces.map(item => item.name))
   let str = cmd ? '' : 'import Mock from "better-mock"\n'
   sortByName(interfaces, 'name').forEach((item) => {
     const hasSame = childTypeSameWithParent(item)
@@ -13,7 +17,7 @@ export async function writeMockInterface(interfaces: IInterface[], { outputDir, 
       if (item?.properties && item.properties?.length) {
         const allProperties = sortByName(item.properties.filter(it => it.type !== item.name), 'name') //  过滤掉和父级 interface name 相同的属性
         allProperties.forEach((it) => {
-          mockStrWithoutSameField += getInterfaceMock(it, fieldRules, item.name, interfaces)
+          mockStrWithoutSameField += getInterfaceMock(it, fieldRules, item.name, interfaces, validNames)
         })
       }
       const returnWithoutSameField = `${mockStrWithoutSameField ? `{\n${mockStrWithoutSameField}\n}` : ''}`
@@ -30,7 +34,7 @@ export async function writeMockInterface(interfaces: IInterface[], { outputDir, 
     if (item?.properties && item.properties?.length) {
       let mockRes = ''
       sortByName(item.properties, 'name').forEach((it) => {
-        mockRes += getInterfaceMock(it, fieldRules, item.name, interfaces)
+        mockRes += getInterfaceMock(it, fieldRules, item.name, interfaces, validNames)
       })
       str += `\nreturn ${mockRes ? `{\n${mockRes}\n}` : ''}`
     }
@@ -56,66 +60,77 @@ export async function writeMockInterface(interfaces: IInterface[], { outputDir, 
  @param model 格式如下
  * {
  *    name:"",   // 原始 key 处理后结果，如： ApiResponse
- *    type:"",   // 类型，如 "object", 目前看到的都是 'object'
+ *    type:"",   // 类型表达式，如 "string", "UserInterface", "A | B", "Record<string, A>"
  *    properties:[{
  *      name:"",
- *      isArray:false,  // 是否是数组
- *      type:"",        // 类型，如 string, number, boolean , UserInterface
- *      description:""  // 注释
+ *      isArray:false,
+ *      type:"",
+ *      description:""
  *    }]
  *  }
  */
-function getInterfaceMock(model: IInterface, fieldRules, parentInterface, allInterfaces: IInterface[]) {
+function getInterfaceMock(
+  model: IInterface,
+  fieldRules,
+  parentInterface,
+  allInterfaces: IInterface[],
+  validNames: Set<string>,
+  depth = 0,
+) {
+  if (depth > 4)
+    return ''
   const { name, type, isArray, enums } = model
 
   let _mockStr = ''
-  // 如果是简单类型
   let isFn = false
   let _isCustome = false
+  let isCode = false
   if (enums?.length) {
     _mockStr = `/${sortByName([...enums]).join('|')}/` // 处理枚举 /A|B|C/,
-  }
-  else if (!type) {
-    // 处理异常情况，防止出现 'data|1-20': [()] 的情况，正常应该是  'data|1-20': [UserInfo()]
-    _mockStr = ''
-  }
-  else if (type === 'string' || type === 'number' || type === 'boolean' || type === 'any' || type === 'File') {
-    const { mockStr, isCustome } = getFieldMockStr({ name, type, fieldRules })
-    _mockStr = mockStr
-    _isCustome = isCustome
-  }
-  else if (type === 'object') {
-    _mockStr = '{}'
+    isCode = true
   }
   else {
-    //  1. 如下数据，如果当前 type 和 parentInterface 一致（都为JobCategoryConfigResp）
-    //  则增加参数 n 用于控制执行次数，避免循环调用导致栈溢出
-    /**
-      export function JobCategoryConfigResp(n=2) {
-        if (n <= 0) return null
-        n = n-1
-        return {
-          'children|1-20': [JobCategoryConfigResp(n)],
-          createId: '@guid',
-          createName: '@ctitle(5,10)',
-        }
-     }
-     */
-    if (!isExistInterface(type, allInterfaces)) {
-      _mockStr = '' // interface 不存在，处理成  'children|1-20': [''],
+    const branch = pickMockBranch(formatTypeExpr(type || 'any', false), validNames)
+    if (branch.kind === 'interface' && branch.name) {
+      if (!isExistInterface(branch.name, allInterfaces)) {
+        _mockStr = ''
+      }
+      else if (branch.name === parentInterface) {
+        isFn = true
+        _mockStr = `${branch.name}(n)` // 增加参数 n 用于控制执行次数，避免循环调用导致栈溢出
+      }
+      else {
+        isFn = true
+        _mockStr = `${branch.name}()`
+      }
     }
-    else if (type === parentInterface) {
-      isFn = true
-      _mockStr = `${type}(n)` // 增加参数 n 用于控制执行次数，避免循环调用导致栈溢出
+    else if (branch.kind === 'map') {
+      _mockStr = `{ key: ${getBranchMock(branch.inner || 'any', fieldRules, validNames, depth + 1)} }`
+      isCode = true
     }
-    else {
-      isFn = true
-      _mockStr = `${type}()`
+    else if (branch.kind === 'array') {
+      _mockStr = `[${getBranchMock(branch.inner || 'any', fieldRules, validNames, depth + 1)}]`
+      isCode = true
+    }
+    else if (branch.kind === 'literal') {
+      _mockStr = branch.value || ''
+      isCode = true
+    }
+    else if (branch.kind === 'primitive') {
+      if (branch.type === 'object') {
+        _mockStr = '{}'
+        isCode = true
+      }
+      else {
+        const { mockStr, isCustome } = getFieldMockStr({ name, type: branch.type, fieldRules })
+        _mockStr = mockStr
+        _isCustome = isCustome
+      }
     }
   }
 
   if (isArray) {
-    if (isFn || _isCustome) {
+    if (isFn || _isCustome || isCode) {
       return `\'${name}|1-20\': [${_mockStr}],\n`
     }
     else {
@@ -123,13 +138,37 @@ function getInterfaceMock(model: IInterface, fieldRules, parentInterface, allInt
     }
   }
   else {
-    if (isFn || _isCustome || enums?.length) {
+    if (isFn || _isCustome || isCode || enums?.length) {
       return `${name}: ${_mockStr},\n`
     }
     else {
       return `${name}: \'${_mockStr}\',\n`
     }
   }
+}
+
+/** 把联合/map 内部表达式转成合法的 mock 代码片段 */
+export function getBranchMock(expr: string, fieldRules, validNames: Set<string>, depth = 0): string {
+  if (depth > 4)
+    return '\'\''
+  const branch: IMockBranch = pickMockBranch(expr, validNames)
+  if (branch.kind === 'interface' && branch.name)
+    return `${branch.name}()`
+  if (branch.kind === 'literal')
+    return branch.value || '\'\''
+  if (branch.kind === 'map')
+    return `{ key: ${getBranchMock(branch.inner || 'any', fieldRules, validNames, depth + 1)} }`
+  if (branch.kind === 'array')
+    return `[${getBranchMock(branch.inner || 'any', fieldRules, validNames, depth + 1)}]`
+  if (branch.kind === 'primitive') {
+    if (branch.type === 'object')
+      return '{}'
+    const { mockStr, isCustome } = getFieldMockStr({ name: 'value', type: branch.type, fieldRules })
+    if (isCustome || mockStr.startsWith('/'))
+      return mockStr
+    return mockStr ? `'${mockStr}'` : '\'\''
+  }
+  return '\'\''
 }
 
 /**

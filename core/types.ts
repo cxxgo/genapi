@@ -194,7 +194,7 @@ export interface IParams {
   /** 入参类型，可能值：string, number, boolean, any, void, File, UserInterface... */
   type: string
   /** 枚举值 */
-  enums?: Array<string | number>
+  enums?: Array<string | number | boolean | null>
 }
 
 export interface IApiModel {
@@ -225,13 +225,21 @@ export interface IInterface {
   name: string
   /** 是否是数组 */
   isArray?: boolean
-  /** 如 string, number, boolean , UserInterface */
+  /** TS 类型表达式，如 string、UserInterface、A | B、Record<string, A>、[A, B]、string | null */
   type?: string
   /** 注释 */
   description?: string
   properties?: IInterface[]
   /** 枚举值 */
-  enums?: Array<string | number>
+  enums?: Array<string | number | boolean | null>
+  /** 是否为必填属性 */
+  required?: boolean
+  /** 只读属性（OpenAPI 3 readOnly） */
+  readOnly?: boolean
+  /** 只写属性（OpenAPI 3 writeOnly） */
+  writeOnly?: boolean
+  /** 已废弃属性（OpenAPI 3 deprecated） */
+  deprecated?: boolean
 }
 
 export interface IParsered extends IApiStation {

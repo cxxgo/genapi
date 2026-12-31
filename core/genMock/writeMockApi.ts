@@ -1,35 +1,49 @@
-import type { IApiGroup } from '../types'
+import type { IApiGroup, IInterface } from '../types'
 import path from 'node:path'
-import { sortByName, typeIsInterface, writeAndPrettify } from '../utils'
+import { sortByName, writeAndPrettify } from '../utils'
+import { pickMockBranch } from './mockTypeUtils'
 import { getFieldMockStr } from './mockUtils'
+import { getBranchMock } from './writeMockInterface'
 
 /**
  * mock写入
  * @param {*} apiGroup  [{fileName:"user", apis:[]}, {fileName:"role", apis:[]}]
  */
-export async function writeMockApi(apiGroup: IApiGroup[], { absOutputDir, fieldRules }) {
+export async function writeMockApi(apiGroup: IApiGroup[], { absOutputDir, fieldRules, interfaces = [] }: { absOutputDir: string, fieldRules?: any, interfaces?: IInterface[] }) {
+  const validNames = new Set(interfaces.map(item => item.name))
   for (const item of apiGroup) {
     const fileName = item.fileName
     let apiStr = ''
     let fileUsedInterface = [] // 当前文件用到的 interface
 
     sortByName(item.apis, 'name').forEach((api) => {
-      const { name, url, method, summary, parameters, outputInterface, outputType } = api
+      const { name, summary, outputInterface, outputType } = api
 
       const _summary = summary ? `/** ${summary} */\n` : ''
       let _outputInterface = ''
       // 不存在出参
-      if (!outputInterface) {
+      if (!outputInterface || outputInterface === 'any') {
         _outputInterface = '""'
       }
-      // 出参是 interface
-      else if (typeIsInterface(outputInterface)) {
-        fileUsedInterface.push(outputInterface)
-        _outputInterface = `${outputInterface}()`
-      }
       else {
-        const { isCustome, mockStr } = getFieldMockStr({ name, type: outputInterface, fieldRules })
-        _outputInterface = isCustome ? mockStr : `\'${mockStr}\'`
+        const branch = pickMockBranch(outputInterface, validNames)
+        if (branch.kind === 'interface' && branch.name) {
+          fileUsedInterface.push(branch.name)
+          _outputInterface = `${branch.name}()`
+        }
+        else if (branch.kind === 'map') {
+          _outputInterface = `{ key: ${getBranchMock(branch.inner || 'any', fieldRules, validNames)} }`
+        }
+        else if (branch.kind === 'literal') {
+          _outputInterface = branch.value || '""'
+        }
+        else if (branch.kind === 'array') {
+          _outputInterface = `[${getBranchMock(branch.inner || 'any', fieldRules, validNames)}]`
+        }
+        else {
+          const { isCustome, mockStr } = getFieldMockStr({ name, type: branch.type || 'any', fieldRules })
+          _outputInterface = isCustome ? mockStr : `\'${mockStr}\'`
+        }
       }
 
       // 出参是数组

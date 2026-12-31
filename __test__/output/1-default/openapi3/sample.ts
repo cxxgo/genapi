@@ -84,7 +84,7 @@ export function sampleOutputEmptyGet(config?: any): Promise<any> {
 }
 
 /** 出参为 integer/int64，按 type 映射为 number */
-export function sampleOutputInt64Get(config?: any): Promise<number> {
+export function sampleOutputInt64Get(config?: any): Promise<string> {
   return request.get('/api/sample/output-int64', undefined, config)
 }
 
@@ -116,16 +116,16 @@ export function samplePrimitiveParamsGet(
     keyword?: string
     ratio?: number
     status?:
-      | 'CANCELLED'
-      | 'CLOSED'
-      | 'COMPLETED'
-      | 'DRAFT'
-      | 'EXPIRED'
-      | 'FAILED'
       | 'OPEN'
+      | 'CLOSED'
       | 'PENDING'
       | 'PROCESSING'
       | 'REJECTED'
+      | 'CANCELLED'
+      | 'EXPIRED'
+      | 'FAILED'
+      | 'COMPLETED'
+      | 'DRAFT'
     tags?: string[]
   },
   config?: any

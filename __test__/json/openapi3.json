@@ -822,9 +822,190 @@
           }
         }
       }
+    },
+    "/api/edge/composition": {
+      "parameters": [
+        { "$ref": "#/components/parameters/EdgeIdPath" },
+        { "name": "version", "in": "query", "schema": { "type": "integer", "format": "int32" } }
+      ],
+      "put": {
+        "summary": "path 级参数与操作级同名覆盖、参数 $ref/content、requestBody $ref、201 与 default 响应及 +json 媒体类型",
+        "parameters": [
+          { "$ref": "#/components/parameters/EdgeLimitQuery" },
+          { "name": "version", "in": "query", "schema": { "type": "string" } },
+          { "$ref": "#/components/parameters/EdgeFilterParam" }
+        ],
+        "requestBody": { "$ref": "#/components/requestBodies/EdgeMultiBody" },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/vnd.api+json": {
+                "schema": { "$ref": "#/components/schemas/EdgeComposition" }
+              }
+            }
+          },
+          "default": { "description": "默认错误响应" }
+        }
+      }
+    },
+    "/api/edge/top-types": {
+      "patch": {
+        "summary": "202 响应与顶层 oneOf 联合 schema",
+        "responses": {
+          "202": {
+            "description": "Accepted",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/EdgeTopUnion" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/edge/external/{id}": {
+      "delete": {
+        "summary": "路径参数 $ref 与外部文件 $ref 双向引用",
+        "parameters": [
+          { "$ref": "#/components/parameters/EdgeIdPath" }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "./openapi3.external.json#/components/schemas/ExternalRoot" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/edge/head": {
+      "head": {
+        "summary": "HEAD 方法与无 content 的 204/default 响应",
+        "responses": {
+          "204": { "description": "No Content" },
+          "default": { "description": "默认错误" }
+        }
+      }
+    },
+    "/api/edge/options": {
+      "options": {
+        "summary": "OPTIONS 方法、表单请求体与 responses/headers $ref 多媒体类型",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": { "type": "string" },
+                  "count": { "type": "integer", "format": "int32" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "$ref": "#/components/responses/EdgeOkResponse" }
+        }
+      }
+    },
+    "/api/edge/trace": {
+      "trace": {
+        "summary": "TRACE 方法、二进制请求体与顶层数组 schema 出参",
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": { "type": "string", "format": "binary" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/EdgeTopArray" }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
+    "parameters": {
+      "EdgeIdPath": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "string", "format": "uuid" }
+      },
+      "EdgeLimitQuery": {
+        "name": "limit",
+        "in": "query",
+        "schema": { "type": "integer", "format": "int32", "nullable": true }
+      },
+      "EdgeFilterParam": {
+        "name": "filter",
+        "in": "query",
+        "content": {
+          "application/json": {
+            "schema": {
+              "oneOf": [
+                { "$ref": "#/components/schemas/EdgeLeaf" },
+                { "type": "string" }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "requestBodies": {
+      "EdgeMultiBody": {
+        "required": true,
+        "description": "多媒体类型请求体",
+        "content": {
+          "application/x-www-form-urlencoded": {
+            "schema": {
+              "type": "object",
+              "properties": { "title": { "type": "string" } }
+            }
+          },
+          "application/octet-stream": {
+            "schema": { "type": "string", "format": "binary" }
+          },
+          "text/plain": {
+            "schema": { "type": "string" }
+          },
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/EdgeLeaf" }
+          }
+        }
+      }
+    },
+    "responses": {
+      "EdgeOkResponse": {
+        "description": "复用响应",
+        "headers": {
+          "X-Request-Id": { "$ref": "#/components/headers/EdgeRequestId" }
+        },
+        "content": {
+          "text/plain": { "schema": { "type": "string" } },
+          "application/json": {
+            "schema": { "$ref": "#/components/schemas/EdgeComposition" }
+          }
+        }
+      }
+    },
+    "headers": {
+      "EdgeRequestId": {
+        "description": "请求ID",
+        "schema": { "type": "string" }
+      }
+    },
     "schemas": {
       "BaseEntity": {
         "type": "object",
@@ -1260,6 +1441,159 @@
             "description": "内容：转办-#转办说明和附件{content,attaches}\n评论-#评论内容和附件{content,attaches}\n单人（关闭、完成、重启）-#操作对象id和姓名{userId,userName}\n整体-无"
           }
         }
+      },
+      "EdgeLeaf": {
+        "type": "object",
+        "required": ["code"],
+        "properties": {
+          "code": { "type": "integer", "format": "int32" },
+          "label": { "type": "string", "nullable": true }
+        }
+      },
+      "EdgeBase": {
+        "properties": {
+          "baseId": { "type": "string", "format": "uuid", "readOnly": true, "description": "只读ID" }
+        }
+      },
+      "EdgeNestedAllOf": {
+        "allOf": [
+          { "$ref": "#/components/schemas/EdgeBase" },
+          { "type": "object", "properties": { "nested": { "type": "boolean" } } }
+        ]
+      },
+      "EdgeComposition": {
+        "properties": {
+          "anyOfProp": {
+            "anyOf": [
+              { "$ref": "#/components/schemas/EdgeLeaf" },
+              { "type": "string", "nullable": true },
+              { "type": "array", "items": { "type": "integer", "format": "int32" } }
+            ]
+          },
+          "oneOfProp": {
+            "oneOf": [
+              { "$ref": "#/components/schemas/CommentInfo" },
+              { "$ref": "#/components/schemas/ForwardInfo" }
+            ]
+          },
+          "discriminated": {
+            "oneOf": [
+              { "$ref": "#/components/schemas/CommentInfo" },
+              { "$ref": "#/components/schemas/EventInfo" }
+            ],
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "COMMENT": "#/components/schemas/CommentInfo",
+                "EVENT": "#/components/schemas/EventInfo"
+              }
+            }
+          },
+          "allOfProp": {
+            "allOf": [
+              { "$ref": "#/components/schemas/EdgeBase" },
+              {
+                "type": "object",
+                "properties": { "extra": { "type": "string", "enum": ["A", "B"] } },
+                "required": ["extra"]
+              },
+              { "$ref": "#/components/schemas/EdgeNestedAllOf" }
+            ]
+          },
+          "notProp": { "not": { "type": "string" } },
+          "ifThenElseProp": {
+            "if": { "properties": { "kind": { "const": "A" } } },
+            "then": { "$ref": "#/components/schemas/EdgeLeaf" },
+            "else": { "type": "boolean" }
+          },
+          "dependentProp": {
+            "type": "object",
+            "properties": { "kind": { "type": "string" } },
+            "dependentSchemas": {
+              "kind": {
+                "properties": { "detail": { "$ref": "#/components/schemas/EdgeLeaf" } }
+              }
+            }
+          },
+          "nullableProp": { "type": "string", "nullable": true },
+          "typeArrayProp": { "type": ["string", "integer", "null"] },
+          "constProp": { "const": "FIXED" },
+          "enumProp": { "type": "string", "enum": ["X", "Y"] },
+          "mapRef": { "type": "object", "additionalProperties": { "$ref": "#/components/schemas/EdgeLeaf" } },
+          "mapAny": { "type": "object", "additionalProperties": true },
+          "mapFalse": { "type": "object", "additionalProperties": false },
+          "nestedArray": {
+            "type": "array",
+            "items": { "type": "array", "items": { "$ref": "#/components/schemas/EdgeLeaf" } }
+          },
+          "itemsObject": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": { "title": { "type": "string" } }
+            }
+          },
+          "prefixItems": {
+            "type": "array",
+            "prefixItems": [
+              { "$ref": "#/components/schemas/EdgeLeaf" },
+              { "type": "string" }
+            ],
+            "items": false
+          },
+          "itemsUnion": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                { "$ref": "#/components/schemas/EdgeLeaf" },
+                { "type": "string" }
+              ]
+            }
+          },
+          "enumArray": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["P", "Q"] }
+          },
+          "formats": {
+            "type": "object",
+            "properties": {
+              "byteVal": { "type": "string", "format": "byte" },
+              "uuidVal": { "type": "string", "format": "uuid" },
+              "passwordVal": { "type": "string", "format": "password" },
+              "emailVal": { "type": "string", "format": "email" },
+              "decimalVal": { "type": "string", "format": "decimal" },
+              "timeVal": { "type": "string", "format": "time" },
+              "unknownFormatVal": { "type": "string", "format": "x-custom-format" },
+              "legacyVal": { "type": "string", "deprecated": true },
+              "writeOnlyVal": { "type": "string", "writeOnly": true }
+            }
+          },
+          "recursive": { "$ref": "#/components/schemas/EdgeRecursive" },
+          "topRefEnum": { "$ref": "#/components/schemas/EdgeTopEnum" },
+          "topRefArray": { "$ref": "#/components/schemas/EdgeTopArray" },
+          "topRefMap": { "$ref": "#/components/schemas/EdgeTopMap" },
+          "topRefUnion": { "$ref": "#/components/schemas/EdgeTopUnion" },
+          "externalRef": { "$ref": "./openapi3.external.json#/components/schemas/ExternalLeaf" }
+        }
+      },
+      "EdgeRecursive": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "children": { "type": "array", "items": { "$ref": "#/components/schemas/EdgeRecursive" } }
+        }
+      },
+      "EdgeTopEnum": { "type": "string", "enum": ["RED", "GREEN"] },
+      "EdgeTopArray": { "type": "array", "items": { "$ref": "#/components/schemas/EdgeLeaf" } },
+      "EdgeTopMap": {
+        "type": "object",
+        "additionalProperties": { "$ref": "#/components/schemas/EdgeLeaf" }
+      },
+      "EdgeTopUnion": {
+        "oneOf": [
+          { "$ref": "#/components/schemas/EdgeLeaf" },
+          { "type": "string", "nullable": true }
+        ]
       }
     }
   }

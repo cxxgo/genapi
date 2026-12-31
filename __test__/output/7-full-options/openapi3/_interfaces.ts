@@ -2,10 +2,11 @@
 
 export interface ApiResponseObject {
   code?: string
-  data?: any
+  data?: ApiResponseObjectData
   success?: boolean
   timestamp?: number
 }
+export interface ApiResponseObjectData {}
 export interface ApiResponseUserResp {
   code?: string
   data?: UserResp
@@ -19,7 +20,7 @@ export interface UploadResult {
   url?: string
 }
 export interface UserResp {
-  extra?: any
+  extra?: string | number
   /** 主键 */
   id?: number
   /** 姓名 */

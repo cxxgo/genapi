@@ -15,6 +15,10 @@ const useGet = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): P
 const usePost = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> => Promise.resolve({} as T)
 const usePut = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> => Promise.resolve({} as T)
 const useDelete = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> => Promise.resolve({} as T)
+const usePatch = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> => Promise.resolve({} as T)
+const useHead = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> => Promise.resolve({} as T)
+const useOptions = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> => Promise.resolve({} as T)
+const useTrace = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> => Promise.resolve({} as T)
 `
 
 /** 只替换默认 renderCall 的请求对象 */
@@ -39,21 +43,21 @@ const axiosApiBody = createApiBody({
   },
 })
 
-/** useFetch 风格：data 包 MaybeRef + 返回类型走调用泛型 + URL 恒用反引号 */
-const useFetchApiBody = createApiBody({
-  configParam: { name: 'useFetchOptions', type: 'UseFetchOptions' },
-  renderSignature: ({ rendered, paramGroups }) =>
-    paramGroups.mode === 'single-body'
-      ? rendered.signature.replace(/^data:\s*(.+)$/, 'data?: MaybeRef<$1>')
-      : rendered.signature,
-  renderReturnType: () => '',
-  renderCall: ({ method, rendered, returnType, configArg }) => {
-    const callee = `use${method[0].toUpperCase()}${method.slice(1)}`
-    const url = `\`${rendered.urlLiteral.replace(/^['`]|['`]$/g, '')}\``
-    const dataArg = rendered.requestData || (configArg ? 'undefined' : '')
-    return `${callee}<${returnType}>(${url}, ${dataArg}, ${configArg})`
-  },
-})
+/** 纯手写 apiBody：直接拼装完整函数模板，不调用 createApiBody（useFetch 风格） */
+function handwrittenApiBody({ name, summary, method, rendered, returnType, paramGroups }: IApiBodyContext) {
+  const callee = `use${method[0].toUpperCase()}${method.slice(1)}`
+  const url = `\`${rendered.urlLiteral.replace(/^['`]|['`]$/g, '')}\``
+  const signature = paramGroups.mode === 'single-body'
+    ? rendered.signature.replace(/^data:\s*(.+)$/, 'data?: MaybeRef<$1>')
+    : rendered.signature
+  const params = [signature, 'useFetchOptions?: UseFetchOptions'].filter(Boolean).join(', ')
+  return `
+    /** ${summary || '无注释'} */
+    export function ${name}(${params}) {
+      ${rendered.pathVars}
+      return ${callee}<${returnType}>(${url}, ${rendered.requestData || 'undefined'}, useFetchOptions)
+    }`
+}
 
 type ComboStation = Pick<
   UserConfig['apiList'][number],
@@ -78,12 +82,12 @@ const combos: ComboStation[] = [
     httpTpl: customHttpTpl,
     apiBody: axiosApiBody,
   },
-  // 6. useFetch 风格三槽位：MaybeRef + useFetchOptions + 调用泛型
+  // 6. 纯手写 apiBody：直接拼函数模板（useFetch 风格，不调用 createApiBody）
   {
     dirName: '6-use-fetch',
     fileName: 'index',
     httpTpl: useFetchHttpTpl,
-    apiBody: useFetchApiBody,
+    apiBody: handwrittenApiBody,
   },
   // 7. exclude + include + fileName + apiName + pathRewrite + typeMap 组合
   {
@@ -105,15 +109,18 @@ const docs = {
 export default defineConfig(() => {
   return {
     httpTpl: 'const request:any=()=>{}',
-    apiList: combos.flatMap(({ dirName, ...options }) => (Object.keys(docs) as Array<keyof typeof docs>).map((docKey) => {
-      const station: UserConfig['apiList'][number] = {
-        docUrl: docs[docKey],
-        outputDir: `./__test__/output/${dirName}/${docKey}`,
-        gen: true,
-        ...options,
-      }
-      return station
-    })),
+    apiList: [
+      ...combos.flatMap(({ dirName, ...options }) => (Object.keys(docs) as Array<keyof typeof docs>).map((docKey) => {
+        const station: UserConfig['apiList'][number] = {
+          docUrl: docs[docKey],
+          outputDir: `./__test__/output/${dirName}/${docKey}`,
+          gen: true,
+          ...options,
+        }
+        return station
+      })),
+      { docUrl: './__test__/json/openapi3.yaml', outputDir: './__test__/output/8-yaml/openapi31', gen: true },
+    ],
     mock: {
       port: 8088,
       /** 自定义 mock 生成规则 */
@@ -128,6 +135,6 @@ export default defineConfig(() => {
         '/ApplyType|applyType/': /FORWARD|REPLY|/,
       },
     },
-    formatter: ({ filePaths }) => `eslint --fix ${filePaths.map(filePath => `"${filePath}"`).join(' ')}`,
+    // formatter: ({ filePaths }) => `eslint --fix ${filePaths.map(filePath => `"${filePath}"`).join(' ')}`,
   }
 })

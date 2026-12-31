@@ -6,18 +6,19 @@ import {
   handleDescription,
   handleWeirdName,
   isExistInterface,
-  simpleTypeMap,
   typeIsInterface,
 } from '../utils'
+import { resolveTypeExpr } from '../utils/typeExpr'
 import { getSchemaRefName, selectContent } from './normalize/ref'
+import { SchemaResolver } from './normalize/schema'
 
 const HTTP_METHODS = ['get', 'post', 'put', 'delete', 'patch', 'head', 'options', 'trace']
 
-interface TypeMap { [key: string]: string }
+type TypeMap = Record<string, string>
 
 /** 生成 api 数据模型（统一基于 OpenAPI 3 结构） */
 export function handleApiModel(
-  paths: Record<string, any>,
+  doc: any,
   allInterfaces: IInterface[],
   {
     exclude,
@@ -28,6 +29,9 @@ export function handleApiModel(
     typeMap,
   }: Pick<IApiStation, 'exclude' | 'include' | 'fileName' | 'apiName' | 'pathRewrite' | 'typeMap'>,
 ) {
+  const paths: Record<string, any> = doc?.paths || {}
+  const resolver = new SchemaResolver(doc, typeMap)
+  const validNames = new Set(allInterfaces.map(item => item.name))
   const apis: IApiModel[] = []
   for (const key in paths) {
     const _needGen = needGen({ exclude, include, apiPath: key })
@@ -45,32 +49,19 @@ export function handleApiModel(
         const theFileName = getFileName({ url, originUrl: theUrl, userFileName: fileName })
         const summary = handleDescription(obj.summary) // 接口注释
         const pathLevelParameters = Array.isArray(objs.parameters) ? objs.parameters : []
-        const parameters = getParameters([...pathLevelParameters, ...(obj.parameters || [])], allInterfaces, typeMap) // 入参
-        const requestBodyInfo = getRequestBodyParams(obj.requestBody, obj, allInterfaces, typeMap) // requestBody 入参
+        const parameters = getParameters(mergeParameters(pathLevelParameters, obj.parameters), allInterfaces, typeMap, resolver, validNames) // 入参
+        const requestBodyInfo = getRequestBodyParams(obj.requestBody, obj, allInterfaces, typeMap, resolver, validNames) // requestBody 入参
         const allParameters = [...parameters, ...requestBodyInfo.params]
         const resScheme = getResponseSchema(obj.responses) // 出参模型
         const requestContentType = obj['x-genapi-consumes']?.[0] || requestBodyInfo.contentType || obj.consumes?.[0]
 
         let outputInterface = '' // 出参 interface
         let outputType: 'object' | 'array' = 'object' // 出参类型
-        // 如果出参是数组
-        if (resScheme?.type === 'array') {
-          outputType = 'array'
-          const itemsObj = resScheme.items || {}
-          const itemRef = getSchemaRefName(itemsObj)
-          if (itemRef)
-            outputInterface = itemRef
-          else if (itemsObj.format || itemsObj.type)
-            outputInterface = simpleTypeMap(itemsObj.format || itemsObj.type, typeMap)
-        }
-        // 如果存在出参模型
-        else {
-          const refName = getSchemaRefName(resScheme)
-          if (refName)
-            outputInterface = refName
-          // 出参是个简单类型
-          else if (resScheme?.type)
-            outputInterface = resScheme.format === 'binary' ? 'File' : simpleTypeMap(resScheme.type, typeMap)
+        if (resScheme) {
+          const resolved = resolver.resolve(resScheme)
+          const type = resolveTypeExpr(resolved.type, validNames)
+          outputType = resolved.isArray ? 'array' : 'object'
+          outputInterface = type
         }
         apis.push({
           name,
@@ -90,13 +81,36 @@ export function handleApiModel(
   return apis
 }
 
-/** 从 responses 中取出成功响应的 schema（优先 200，其次 2xx） */
+/** 按 (name, in) 合并 path 级与 operation 级参数，操作级覆盖路径级 */
+function mergeParameters(pathLevel: any[], operationLevel: any[]): any[] {
+  const result = [...(Array.isArray(pathLevel) ? pathLevel : [])]
+  const indexMap = new Map<string, number>()
+  result.forEach((item, index) => {
+    if (item && typeof item === 'object')
+      indexMap.set(`${item.name}|${item.in}`, index)
+  })
+  ;(Array.isArray(operationLevel) ? operationLevel : []).forEach((item) => {
+    if (!item || typeof item !== 'object')
+      return
+    const key = `${item.name}|${item.in}`
+    if (indexMap.has(key)) {
+      result[indexMap.get(key)!] = item
+    }
+    else {
+      indexMap.set(key, result.length)
+      result.push(item)
+    }
+  })
+  return result
+}
+
+/** 从 responses 中取出成功响应的 schema（优先 200，其次 2xx/2XX，再兜底 default） */
 function getResponseSchema(responses: any) {
   if (!responses || typeof responses !== 'object')
     return null
   const code = responses['200']
     ? '200'
-    : Object.keys(responses).find(key => /^2(\d\d|xx)$/i.test(key))
+    : Object.keys(responses).find(key => /^2(\d\d|xx)$/i.test(key)) || (responses.default ? 'default' : null)
   const resp = code ? responses[code] : null
   if (!resp)
     return null
@@ -105,7 +119,14 @@ function getResponseSchema(responses: any) {
 }
 
 /** 处理 requestBody.content，转成与现有模型一致的入参 */
-function getRequestBodyParams(requestBody: any, operation: any, allInterfaces: IInterface[], typeMap?: TypeMap) {
+function getRequestBodyParams(
+  requestBody: any,
+  operation: any,
+  allInterfaces: IInterface[],
+  typeMap: TypeMap | undefined,
+  resolver: SchemaResolver,
+  validNames: Set<string>,
+) {
   if (!requestBody || typeof requestBody !== 'object')
     return { params: [] as IParams[], contentType: undefined as string | undefined }
   const picked = selectContent(requestBody.content)
@@ -126,7 +147,7 @@ function getRequestBodyParams(requestBody: any, operation: any, allInterfaces: I
         description: requestBody.description || operation?.['x-genapi-bodyDesc'] || schema.description,
       }]
   return {
-    params: getParameters(rawParams, allInterfaces, typeMap),
+    params: getParameters(rawParams, allInterfaces, typeMap, resolver, validNames),
     contentType: mediaType,
   }
 }
@@ -164,44 +185,30 @@ function matchExp(expArr: any[], apiPath: string) {
 }
 
 /** 处理入参（OpenAPI 3 的参数结构，以及兼容 schema 形式参数） */
-function getParameters(parameters: any[], allInterfaces: IInterface[], customerTypeMap?: TypeMap): IParams[] {
+function getParameters(
+  parameters: any[],
+  allInterfaces: IInterface[],
+  customerTypeMap: TypeMap | undefined,
+  resolver: SchemaResolver,
+  validNames: Set<string>,
+): IParams[] {
   if (parameters && parameters.length) {
     return parameters.map((item) => {
-      let type = '' // 如：string, number, boolean, UserInterface
-      let isArray = false // 是否是数组
-      const schema = item.schema || item
-      // 入参是数组
-      if (schema.type === 'array' || item.type === 'array') {
-        isArray = true
-        const itemsObj = (schema.type === 'array' ? schema : item).items || {}
-        const itemRef = getSchemaRefName(itemsObj)
-        if (itemRef)
-          type = itemRef
-        else if (itemsObj.format || itemsObj.type)
-          type = simpleTypeMap(itemsObj.format || itemsObj.type, customerTypeMap)
-      }
-      // 非数组
-      else {
-        isArray = false
-        const refName = getSchemaRefName(schema)
-        if (refName)
-          type = refName
-        else if (schema.format || schema.type)
-          type = simpleTypeMap(schema.format || schema.type, customerTypeMap)
-      }
+      const schema = item.schema || selectContent(item.content)?.media?.schema || item
+      const resolved = resolver.resolve(schema)
+      let type = resolveTypeExpr(resolved.type, validNames)
       // 是 interface ，但是不存在于 interfaces.ts 中
-      if (typeIsInterface(type)) {
-        type = isExistInterface(type, allInterfaces) ? type : 'any'
-      }
-      const enums = item.enum && Array.isArray(item.enum)
-        ? item.enum
-        : (schema.enum && Array.isArray(schema.enum) ? schema.enum : undefined)
+      if (typeIsInterface(type) && !isExistInterface(type, allInterfaces))
+        type = 'any'
+      const enums = schema.enum && Array.isArray(schema.enum)
+        ? schema.enum
+        : (item.enum && Array.isArray(item.enum) ? item.enum : resolved.enums)
       return {
         name: handleWeirdName(item.name),
         originName: item.name,
         description: item.description || schema.description || '', // 注释
         in: item.in, // 可能值： body ,header, query, path, formData...
-        isArray,
+        isArray: resolved.isArray,
         type: type || 'any',
         enums,
       }

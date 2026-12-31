@@ -7,23 +7,124 @@ export interface ApiResponseComPageToDoEventResp {
 }
 export interface ApiResponseMapStringObject {
   code?: number
-  data?: any
+  data?: Record<string, ApiResponseMapStringObjectDataValue>
 }
+export interface ApiResponseMapStringObjectDataValue {}
 export interface ApiResponseObject {
   code?: number
-  data?: any
+  data?: ApiResponseObjectData
   success?: boolean
   timestamp?: string
 }
+export interface ApiResponseObjectData {}
 export interface ApiResponseUserResp {
   code?: number
   data?: UserResp
   msg?: string
 }
+export interface Attach {
+  fileUrl?: string
+}
+export interface CommentInfo {
+  attaches?: Attach[]
+  content?: string
+  type: string
+}
 export interface ComPageToDoEventResp {
   records?: ToDoEventResp[]
   size?: string
   total?: string
+}
+export interface EdgeComposition {
+  allOfProp?: EdgeCompositionAllOfProp
+  anyOfProp?: EdgeLeaf | string | null | number[]
+  constProp?: 'FIXED'
+  dependentProp?: EdgeCompositionDependentProp
+  discriminated?: CommentInfo | EventInfo
+  enumArray?: ('P' | 'Q')[]
+  enumProp?: 'X' | 'Y'
+  externalRef?: Ext1ExternalLeaf
+  formats?: EdgeCompositionFormats
+  ifThenElseProp?: EdgeLeaf | boolean
+  itemsObject?: EdgeCompositionItemsObjectItem[]
+  itemsUnion?: (EdgeLeaf | string)[]
+  mapAny?: Record<string, any>
+  mapFalse?: object
+  mapRef?: Record<string, EdgeLeaf>
+  nestedArray?: EdgeLeaf[][]
+  notProp?: any
+  nullableProp?: string | null
+  oneOfProp?: CommentInfo | ForwardInfo
+  prefixItems?: [EdgeLeaf, string]
+  recursive?: EdgeRecursive
+  topRefArray?: EdgeLeaf[]
+  topRefEnum?: 'RED' | 'GREEN'
+  topRefMap?: Record<string, EdgeLeaf>
+  topRefUnion?: EdgeLeaf | string | null
+  typeArrayProp?: string | number | null
+}
+export interface EdgeCompositionAllOfProp {
+  /** 只读ID @readonly */
+  baseId?: string
+  extra: 'A' | 'B'
+  nested?: boolean
+}
+export interface EdgeCompositionDependentProp {
+  detail?: EdgeLeaf
+  kind?: string
+}
+export interface EdgeCompositionFormats {
+  byteVal?: string
+  decimalVal?: string
+  emailVal?: string
+  /** @deprecated */
+  legacyVal?: string
+  passwordVal?: string
+  timeVal?: string
+  unknownFormatVal?: string
+  uuidVal?: string
+  /** @writeonly */
+  writeOnlyVal?: string
+}
+export interface EdgeCompositionItemsObjectItem {
+  title?: string
+}
+export interface EdgeLeaf {
+  code: number
+  label?: string | null
+}
+export interface EdgeRecursive {
+  children?: EdgeRecursive[]
+  name?: string
+}
+export interface EventInfo {
+  owners?: UserNamePair[]
+  snapshot?: ToDoDO
+  type: string
+  userId?: string
+}
+export interface Ext1ExternalInner {
+  extCode?: string
+}
+export interface Ext1ExternalLeaf {
+  extName?: string
+  local?: Ext1ExternalInner
+}
+export interface Ext1ExternalRoot {
+  leaf?: Ext1ExternalLeaf
+  main?: Ext2EdgeLeaf
+}
+export interface Ext2EdgeLeaf {
+  code: number
+  label?: string | null
+}
+export interface ForwardInfo {
+  /** 附件列表 */
+  attaches?: Attach[]
+  /** 转办说明 */
+  content?: string
+  curOwners?: ToDoOwner[]
+  type: string
 }
 export interface RecommendBusinessPlanDTO {
   distance?: string
@@ -36,17 +137,45 @@ export interface SpecialCommentResp {
   /** 内容：转办-#转办说明和附件{content,attaches} 评论-#评论内容和附件{content,attaches} 单人（关闭、完成、重启）-#操作对象id和姓名{userId,userName} 整体-无 */
   content?: string
 }
+export interface ToDoDO {
+  attaches?: Attach[]
+  created?: string
+  deadline?: string
+  extra?: ToDoExtraInfo
+  id?: string
+  isNotice?: boolean
+  priority?: number
+  state?: 'OPENING' | 'FINISHED' | 'CLOSED'
+  tenantType?: 'ENTERPRISE' | 'PLATFORM'
+  workload?: number
+}
+export interface ToDoEntryInfo {}
 export interface ToDoEventResp {
   /** 创建事件 */
   created?: string
   /** 事件ID */
   id?: string
   /** 事件类型: CREATED-创建，CREATED_SUB-创建子待办，FORWARD-转办，UPDATED-更新，FINISHED-完成，REOPENED-重启，COMMENTED-评论，DELETED-删除，CLOSED-关闭 */
-  identifier?: 'CLOSED' | 'CREATED' | 'FORWARDED'
+  identifier?: 'CREATED' | 'FORWARDED' | 'CLOSED'
   /** 操作人姓名 */
   operator?: string
-  payload?: any
+  payload?: CommentInfo | EventInfo | ForwardInfo
 }
+export interface ToDoExtraInfo {
+  /** 入口信息： 1.当入口为IM时：单聊-{imUserId, title, imMessageList}, 群聊-{groupType, groupId, title, imMessageList} 2.当入口为动态时 {title, trendInfo} */
+  entryInfo?: ToDoEntryInfo
+  /** 关联项目信息 */
+  relInfo?: ToDoRelInfo
+}
+export interface ToDoOwner {
+  /** 待办状态 */
+  toDoState?: 'OPENING' | 'FINISHED' | 'CLOSED'
+  /** 用户ID */
+  userId?: string
+  /** 用户姓名 */
+  userName?: string
+}
+export interface ToDoRelInfo {}
 export interface UpdateUserReq {
   /** 姓名 */
   name?: string
@@ -54,8 +183,12 @@ export interface UpdateUserReq {
 export interface UploadResult {
   url?: string
 }
+export interface UserNamePair {
+  userId?: string
+  userName?: string
+}
 export interface UserResp {
-  extra?: any
+  extra?: string | number
   /** 主键 */
   id?: string
   /** 姓名 */

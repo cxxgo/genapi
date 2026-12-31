@@ -1,20 +1,15 @@
 function ApiResponseObject() {
   return {
     code: 200,
-    data: '',
+    data: ApiResponseObjectData(),
     timestamp: '@datetime',
   }
 }
-function HappyPlanAddCustomerListReq() {
-  return {
-    customerType: '@string(5,50)',
-    id: '@guid',
-  }
-}
+function ApiResponseObjectData() {}
 function HappyPlanAddCustomerReq() {
   return {
-    'addCustomerList|1-20': [HappyPlanAddCustomerListReq()],
+    'addCustomerList|1-20': [''],
     'dateList|1-20': [''],
   }
 }
-module.exports = { ApiResponseObject, HappyPlanAddCustomerListReq, HappyPlanAddCustomerReq }
+module.exports = { ApiResponseObject, ApiResponseObjectData, HappyPlanAddCustomerReq }

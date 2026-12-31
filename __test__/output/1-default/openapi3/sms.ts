@@ -9,7 +9,7 @@ export function smsCreateVerificationEnumGet(
     // 唯一标示uuid
     uuid?: string
     // 业务类型
-    verificationEnum?: 'AUDIT_PASS' | 'LOGIN' | 'REGISTER'
+    verificationEnum?: 'LOGIN' | 'REGISTER' | 'AUDIT_PASS'
   },
   config?: any
 ): Promise<ApiResponseMapStringObject> {
