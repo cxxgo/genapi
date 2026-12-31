@@ -107,7 +107,7 @@ export default defineConfig(() => {
     httpTpl: 'const request:any=()=>{}',
     apiList: combos.flatMap(({ dirName, ...options }) => (Object.keys(docs) as Array<keyof typeof docs>).map((docKey) => {
       const station: UserConfig['apiList'][number] = {
-        swaggerUrl: docs[docKey],
+        docUrl: docs[docKey],
         outputDir: `./__test__/output/${dirName}/${docKey}`,
         gen: true,
         ...options,

@@ -81,10 +81,10 @@ export function initStatus(keys: string[]) {
 }
 
 /** 原地更新指定站点的状态行 */
-export function updateStatus(key: string, tone: StatusTone, message: string, swaggerUrl?: string) {
+export function updateStatus(key: string, tone: StatusTone, message: string, docUrl?: string) {
   const index = ensureLine(key)
-  const text = swaggerUrl ? `${message} (${decodeUrl(swaggerUrl)})` : message
-  lines[index] = { tone, text, uri: swaggerUrl && canUpdateInPlace ? toUri(swaggerUrl) : undefined }
+  const text = docUrl ? `${message} (${decodeUrl(docUrl)})` : message
+  lines[index] = { tone, text, uri: docUrl && canUpdateInPlace ? toUri(docUrl) : undefined }
 
   if (canUpdateInPlace) {
     render()
@@ -176,11 +176,11 @@ function decodeUrl(url: string) {
 }
 
 /** http(s) 地址原样使用，本地路径转为绝对 file:// URI */
-function toUri(swaggerUrl: string) {
-  if (/^https?:\/\//i.test(swaggerUrl)) {
-    return swaggerUrl
+function toUri(docUrl: string) {
+  if (/^https?:\/\//i.test(docUrl)) {
+    return docUrl
   }
-  return pathToFileURL(path.resolve(decodeUrl(swaggerUrl))).href
+  return pathToFileURL(path.resolve(decodeUrl(docUrl))).href
 }
 
 function sanitizeUri(uri: string) {

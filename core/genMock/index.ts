@@ -35,7 +35,7 @@ export async function genMock(data: IParsered[], mockConfig: IMock, options?: {
       updateStatus('mock', 'success', successText)
     }
     else {
-      data.forEach(item => updateStatus(item.outputDir, 'success', successText, item.swaggerUrl))
+      data.forEach(item => updateStatus(item.outputDir, 'success', successText, item.docUrl))
     }
   }
   catch (error) {
@@ -43,7 +43,7 @@ export async function genMock(data: IParsered[], mockConfig: IMock, options?: {
       updateStatus('mock', 'error', errorText)
     }
     else {
-      data.forEach(item => updateStatus(item.outputDir, 'error', errorText, item.swaggerUrl))
+      data.forEach(item => updateStatus(item.outputDir, 'error', errorText, item.docUrl))
     }
     throw new Error(`${errorText}: ${getErrorMessage(error)}`)
   }

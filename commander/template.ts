@@ -21,7 +21,7 @@ function getCommonTpl(needComment = false) {
     {
       apiList: [
         {
-          swaggerUrl: '', ${needComment ? '// swagger json 的 url 或 本地swagger.json路径' : ''}
+          docUrl: '', ${needComment ? '// 接口文档 json / yaml 的 url 或本地文件路径' : ''}
           outputDir: '/src/api', ${needComment ? '// 输出到哪个目录中' : ''}
         },
       ],

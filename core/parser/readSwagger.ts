@@ -9,12 +9,12 @@ const CWD = process.cwd()
 export class SwaggerReadError extends Error {}
 
 /** 读取接口文档（支持本地文件或 http(s) 地址、JSON 或 YAML 格式） */
-export async function readSwagger(swaggerUrl: string, options?: { headers?: Record<string, string> }) {
-  const errMsg = `swagger 读取失败 \n${swaggerUrl}`
+export async function readSwagger(docUrl: string, options?: { headers?: Record<string, string> }) {
+  const errMsg = `接口文档读取失败 \n${docUrl}`
   try {
     let text: string
-    if (/^https?:\/\//i.test(swaggerUrl)) {
-      const res = await axios.get(swaggerUrl, {
+    if (/^https?:\/\//i.test(docUrl)) {
+      const res = await axios.get(docUrl, {
         responseType: 'text',
         headers: options?.headers,
         timeout: 30000,
@@ -25,7 +25,7 @@ export async function readSwagger(swaggerUrl: string, options?: { headers?: Reco
       text = res.data
     }
     else {
-      const filePath = path.resolve(CWD, swaggerUrl)
+      const filePath = path.resolve(CWD, docUrl)
       text = fs.readFileSync(filePath, 'utf-8')
     }
     return parseDocText(text)

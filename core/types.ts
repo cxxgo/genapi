@@ -36,8 +36,8 @@ export interface IGenApiOptions {
   clean?: boolean
 }
 export interface IApiStation {
-  /** 接口文档 json 数据地址(可以是服务端地址也可以是 swagger json 本地文件路径) */
-  swaggerUrl: string
+  /** 接口文档 json / yaml 地址（服务端地址或本地文件路径，支持 Swagger 2.0 / OpenAPI 3.x） */
+  docUrl: string
   /** 生成结果的输出目录 */
   outputDir: string
   /** 是否生成(默认true, 设为false，则不生成 ) */

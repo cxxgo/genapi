@@ -68,7 +68,7 @@ genapi mock-server
 
 | 配置项     | 是否必传 | 类型                    | 默认值 | 说明                                                       |
 | ---------- | -------- | ----------------------- | ------ | ---------------------------------------------------------- |
-| swaggerUrl | Y        | String                  | /      | 接口文档 json / yaml 地址（服务端地址或本地文件路径）     |
+| docUrl     | Y        | String                  | /      | 接口文档 json / yaml 地址（服务端地址或本地文件路径，支持 Swagger 2.0 / OpenAPI 3.x） |
 | outputDir  | Y        | String                  | /      | 生成结果的输出目录，相对当前工作目录                       |
 | gen        | N        | boolean                 | true   | 是否生成该站点的 api（设为 false 则跳过）                  |
 | exclude    | N        | String 或 Regexp 或数组 | /      | 无需生成的接口，匹配接口原始路径                           |
@@ -266,7 +266,7 @@ import { type UserConfig } from '@cxxgo/genapi'
 const config: UserConfig = {
   apiList: [
     {
-      swaggerUrl: '', // 接口文档 json / yaml 地址或本地文件路径
+      docUrl: '', // 接口文档 json / yaml 地址或本地文件路径
       outputDir: '/src/api', // 生成结果的输出路径，相对项目根目录
     },
   ],
@@ -332,13 +332,13 @@ import { type UserConfig } from '@cxxgo/genapi'
 const config: UserConfig = {
   apiList: [
     {
-      swaggerUrl: 'http://xxx1',
+      docUrl: 'http://xxx1',
       outputDir: '/src/api1',
       gen: true,
       exclude: [/api\/test/, '/api/xxx/xxx'],
     },
     {
-      swaggerUrl: 'http://xxx2',
+      docUrl: 'http://xxx2',
       outputDir: '/src/api2',
       gen: true,
       include: [/api\/user/, '/api/dept/list'],

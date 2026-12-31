@@ -57,11 +57,11 @@ function parseParaller(apiList: IApiStation[], options: Required<IParseOptions>)
 }
 
 async function parseFn(apiStation: IApiStation, { showStatus, loadingText, errorText }: Required<IParseOptions>): Promise<IParsered | undefined> {
-  const { swaggerUrl, outputDir } = apiStation
+  const { docUrl, outputDir } = apiStation
   if (showStatus)
-    updateStatus(outputDir, 'loading', loadingText, swaggerUrl)
+    updateStatus(outputDir, 'loading', loadingText, docUrl)
   try {
-    const rawDoc = await readSwagger(swaggerUrl, { headers: apiStation.headers })
+    const rawDoc = await readSwagger(docUrl, { headers: apiStation.headers })
     const swaggerJson = await normalizeSpec(rawDoc, { docFormat: apiStation.docFormat, headers: apiStation.headers })
     let apis: IApiModel[] = []
     let interfaces: IInterface[] = []
@@ -87,10 +87,10 @@ async function parseFn(apiStation: IApiStation, { showStatus, loadingText, error
     }
   }
   catch (error) {
-    const message = error instanceof SwaggerReadError ? 'swagger 读取失败' : errorText
+    const message = error instanceof SwaggerReadError ? '接口文档读取失败' : errorText
     if (showStatus)
-      updateStatus(outputDir, 'error', message, swaggerUrl)
-    throw new Error(`${message} (${swaggerUrl}): ${getErrorMessage(error)}`)
+      updateStatus(outputDir, 'error', message, docUrl)
+    throw new Error(`${message} (${docUrl}): ${getErrorMessage(error)}`)
   }
 }
 
@@ -130,8 +130,8 @@ function validateApiConfig(apiConfig: UserConfig) {
   if (apiList.some(item => !item.outputDir)) {
     throw new Error('请配置输出路径 outputDir')
   }
-  if (apiList.some(item => !item.swaggerUrl)) {
-    throw new Error('请配置 swaggerUrl')
+  if (apiList.some(item => !item.docUrl)) {
+    throw new Error('请配置 docUrl')
   }
   if (
     (apiConfig.apiName && typeof apiConfig.apiName !== 'function')

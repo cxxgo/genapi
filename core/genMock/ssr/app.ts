@@ -26,7 +26,7 @@ export function createApp(allApiData?: IParsered[]) {
             word-break: break-all;
             font-size:16px;
             font-weight:bold;
-          ">{{item.swaggerUrl}}</div>
+          ">{{item.docUrl}}</div>
           <div v-for="(api,idx) in item.apis" :key="idx" style="
             display: flex;
             align-items: center;
