@@ -26,7 +26,7 @@
   "scripts": {
     "build": "node ./scripts/build.js",
     "test": "pnpm test:gen && pnpm test:mock-server",
-    "test:gen": "pnpm build && pnpm link --global && npx genapi now -c ./__test__/genapi.config.ts --clear",
+    "test:gen": "pnpm build && pnpm link --global && npx genapi now -c ./__test__/genapi.config.ts --clean",
     "test:init": "pnpm build && pnpm link --global && npx genapi init",
     "test:mock-server": "pnpm build && pnpm link --global && npx genapi mock-server -c ./__test__/genapi.config.ts linkInTool",
     "replace": "node ./scripts/replaceStr.js",
