@@ -70,6 +70,8 @@ scripts/build.js             Rollup 构建入口
 ## 代码风格与提交
 
 - 使用 `@antfu/eslint-config`：无分号、单引号、2 空格缩进；IDE 保存时由 ESLint 自动修复（见 `.vscode/settings.json`）。
+- 需要输出日志时统一使用项目自带的 `log`（`core/utils/log.ts` 的 `success` / `info` / `warn` / `error`），不要直接用 `console.*`，以保持日志徽章与状态行统一。
+- 改完代码后按实际情况判断是否同步更新 `README.md`：内部实现调整或小功能可不改；涉及需求描述、对外配置、默认类型映射、路由匹配等行为变化时必须同步更新文档，避免文档与实现不一致。
 - `eslint.config.js` 忽略 `./__test__` 与 `./README.md`；`lint-staged` 对暂存的 `*.{ts,js}` 执行 `eslint --fix`。
 - Git 钩子由 husky 管理：pre-commit 跑 `lint-staged`，commit-msg 跑 `@commitlint/config-conventional`（要求 conventional commit 格式）。
 - 提交信息使用中文描述：`<type>: <中文说明>`，如 `feat: 补充 swagger2 组合类型样本`；`<type>` 沿用 conventional 的英文前缀（`feat`、`fix`、`refactor` 等），subject 用中文，避免中英混写。

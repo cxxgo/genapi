@@ -1,9 +1,26 @@
 import Mock from 'better-mock'
+export function ApiResponseComPageProjectMemberResp() {
+  return {
+    current: '@integer(1,10)',
+    'records|1-20': [ProjectMemberResp()],
+    size: '20',
+    total: () => {
+      return +this?.size * 10 || 100
+    },
+  }
+}
 export function ApiResponseComPageToDoEventResp() {
   return {
     code: 200,
     data: ComPageToDoEventResp(),
     timestamp: '@integer(1600000000,1800000000)',
+  }
+}
+export function ApiResponseLegalProjectResp() {
+  return {
+    caseName: '@ctitle(5,10)',
+    closeInfo: '@string(5,50)',
+    'parties|1-20': ['@string(5,50)'],
   }
 }
 export function ApiResponseMapStringObject() {
@@ -18,6 +35,11 @@ export function ApiResponseObject() {
     data: '',
     success: '@boolean',
     timestamp: '@integer(1600000000,1800000000)',
+  }
+}
+export function ApiResponseStationBDetail() {
+  return {
+    stationBFlag: '@string(5,50)',
   }
 }
 export function ApiResponseUserResp() {
@@ -243,6 +265,12 @@ export function ForwardInfo() {
     content: '@ctitle(10,50)',
     'curOwners|1-20': [ToDoOwner()],
     type: '@string(5,50)',
+  }
+}
+export function ProjectMemberResp() {
+  return {
+    roleName: '@ctitle(5,10)',
+    userName: '@cname',
   }
 }
 export function RecommendBusinessPlanDTO() {

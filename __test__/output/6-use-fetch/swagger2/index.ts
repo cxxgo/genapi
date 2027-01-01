@@ -14,9 +14,12 @@ const useTrace = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions):
 
 import type {
   ApiResponseBoolean,
+  ApiResponseComPageProjectMemberResp,
   ApiResponseComPageXiLanHuaLieBiao,
+  ApiResponseLegalProjectResp,
   ApiResponseObject,
   ApiResponseResumeInfoMobileResp,
+  ApiResponseStationADetail,
   ApiResponseVoid,
   EarthDeptMetaRespeFanHuiMoXing,
   HappyPlanAddCustomerReq,
@@ -82,9 +85,27 @@ export function importBusinessConfigsBusinessKeyPut(
   return usePut<ApiResponseVoid>(`/api/import/business-configs/${businessKey}`, { file }, useFetchOptions)
 }
 
+/** 验证动态路径遮挡 */
+export function legalProjectIdGet(data: { id?: string }, useFetchOptions?: UseFetchOptions) {
+  const { id } = data
+  return useGet<ApiResponseLegalProjectResp>(`/api/legal-project/${id}`, undefined, useFetchOptions)
+}
+
+/** 验证动态路径遮挡 */
+export function legalProjectIdMembersGet(data: { id?: string }, useFetchOptions?: UseFetchOptions) {
+  const { id } = data
+  return useGet<ApiResponseComPageProjectMemberResp>(`/api/legal-project/${id}/members`, undefined, useFetchOptions)
+}
+
 /** 路径末尾有斜杠且无入参 */
 export function mobilePersonResumeGet(useFetchOptions?: UseFetchOptions) {
   return useGet<ApiResponseResumeInfoMobileResp>(`/api/mobile/person/resume/`, undefined, useFetchOptions)
+}
+
+/** 验证跨站点命中 */
+export function mockCollisionIdGet(data: { id?: string }, useFetchOptions?: UseFetchOptions) {
+  const { id } = data
+  return useGet<ApiResponseStationADetail>(`/api/mock-collision/${id}`, undefined, useFetchOptions)
 }
 
 /** 入参全部是 in path（多个路径参数） */

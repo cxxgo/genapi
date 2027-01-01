@@ -4,9 +4,12 @@ type CustomRequestConfig = { headers?: Record<string, string> }
 const myRequest: any = () => {}
 
 import type {
+  ApiResponseComPageProjectMemberResp,
   ApiResponseComPageToDoEventResp,
+  ApiResponseLegalProjectResp,
   ApiResponseMapStringObject,
   ApiResponseObject,
+  ApiResponseStationBDetail,
   ApiResponseUserResp,
   EdgeComposition,
   EdgeLeaf,
@@ -71,6 +74,29 @@ export function edgeTraceTrace(data: File, config?: CustomRequestConfig): Promis
     ...config,
     headers: { 'Content-Type': 'application/octet-stream', ...config?.headers },
   })
+}
+
+/** 验证动态路径命中 */
+export function legalProjectIdGet(
+  data: { id?: string },
+  config?: CustomRequestConfig
+): Promise<ApiResponseLegalProjectResp> {
+  const { id } = data
+  return myRequest.get(`/api/legal-project/${id}`, undefined, config)
+}
+
+/** 验证动态路径命中 */
+export function legalProjectIdMembersGet(
+  data: { id?: string },
+  config?: CustomRequestConfig
+): Promise<ApiResponseComPageProjectMemberResp> {
+  const { id } = data
+  return myRequest.get(`/api/legal-project/${id}/members`, undefined, config)
+}
+
+/** 验证跨站点命中 */
+export function mockCollisionSpecialGet(config?: CustomRequestConfig): Promise<ApiResponseStationBDetail> {
+  return myRequest.get('/api/mock-collision/special', undefined, config)
 }
 
 /** 入参全部是 in path（多个路径参数） */

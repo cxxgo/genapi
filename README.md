@@ -84,6 +84,8 @@ genapi mock-server
 | rewrite    | N        | Function                  | /      | mock 服务匹配接口路径时的重写规则                                    |
 | fieldRules | N        | Record<string, any>       | /      | 自定义 mock 生成规则，值可为字符串、数字、正则或函数，参考 [mockjs](http://mockjs.com/examples.html) |
 
+mock 服务按「精确匹配优先 → 动态占位符 `${id}` 仅匹配单个路径段」路由请求；多个动态路由都能命中时，静态段更多的优先。若存在路径与方法完全相同的接口，服务启动时会按重复路径逐行打印 `路径与方法完全相同的接口 x 个 METHOD /path` 告警，并按 `apiList` 顺序命中前者，建议通过 `pathRewrite` 或 `mock.rewrite` 为各接口添加不同前缀区分。
+
 ### 4. 配置项详解
 
 #### `apiBody` 自定义 api 结构

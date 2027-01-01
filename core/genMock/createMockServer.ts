@@ -4,13 +4,28 @@ import path from 'node:path'
 import Mock from 'better-mock'
 import { MOCK_SERVER_PORT } from '../constant'
 import { portIsOccupied } from '../utils'
+import { log } from '../utils/log'
 import { getMockPath } from './mockUtils'
 import { ssrServer } from './ssr/server'
 import { staticServer } from './ssr/staticServer'
 
+interface MockRoute {
+  method: string
+  url: string
+  regex?: RegExp
+  staticSegments: number
+  totalSegments: number
+  order: number
+  stationFlag: string
+  outputInterface: string
+  outputType: string
+}
+
 export async function createMockServer(mockConfig: IMock, allApiData: IParsered[]) {
   const MOCK_OUTPUT_DIR = await getMockPath()
   const port = await portIsOccupied(mockConfig.port || MOCK_SERVER_PORT)
+  const routes = buildMockRoutes(mockConfig, allApiData)
+  warnDuplicateRoutes(routes)
   const server = http.createServer()
 
   server.on('request', async (req, res) => {
@@ -37,32 +52,10 @@ export async function createMockServer(mockConfig: IMock, allApiData: IParsered[
         'Access-Control-Allow-Methods': '*',
       })
 
-      const obj: { url: string, method: string, outputInterface: string, outputType: string, stationFlag: string }
-        = {} as any
-      // 找到 url 相同的api
-      ;(allApiData || []).find((item) => {
-        // eslint-disable-next-line array-callback-return
-        return (item.apis || []).find((theOne) => {
-          if (
-            isSameApi(
-              { url: theOne.url.split('?')[0], method: theOne.method },
-              { url: req.url.split('?')[0], method: req.method },
-              mockConfig,
-            )
-          ) {
-            obj.url = theOne.url
-            obj.method = theOne.method
-            obj.outputInterface = theOne.outputInterface
-            obj.outputType = theOne.outputType
-            obj.stationFlag = item.stationFlag
-            return true
-          }
-        })
-      })
-
-      if (Object.keys(obj).length) {
+      const matched = findMockRoute(routes, req.url, _method)
+      if (matched) {
         try {
-          const { stationFlag, outputInterface, outputType } = obj
+          const { stationFlag, outputInterface, outputType } = matched
           const cmdInterfacePath = path.join(MOCK_OUTPUT_DIR, stationFlag, './_interfaces.cmd.js') // 'D:\____own____\genApi\mock' +  'station0'
           delete require.cache[require.resolve(cmdInterfacePath)] // 删除require缓存, 保证拿到最新的mock数据
           // eslint-disable-next-line ts/no-require-imports
@@ -100,35 +93,82 @@ export async function createMockServer(mockConfig: IMock, allApiData: IParsered[
 
   server.listen(port, () => {
     console.log()
-    console.log('\x1B[32m%s\x1B[0m', `mock 服务已启动: http://localhost:${port}`)
+    log.success('mock 服务已启动', `http://localhost:${port}`)
   })
 }
 
-/** 判断是否是同一个api */
-function isSameApi(theOne: { url: string, method: string }, req, mockConfig: IMock) {
-  const { url: reqUrl, method: reqMethod } = req
-  const method = theOne.method
-  let url = theOne.url
-  if (mockConfig?.rewrite && typeof mockConfig.rewrite === 'function') {
-    url = mockConfig.rewrite({ url })
-  }
+/** 启动时预编译所有站点的路由，rewrite 只执行一次 */
+function buildMockRoutes(mockConfig: IMock, allApiData: IParsered[]): MockRoute[] {
+  const routes: MockRoute[] = []
+  let order = 0
+  ;(allApiData || []).forEach((item) => {
+    (item.apis || []).forEach((theOne) => {
+      let url = theOne.url.split('?')[0]
+      if (mockConfig?.rewrite && typeof mockConfig.rewrite === 'function')
+        url = mockConfig.rewrite({ url })
+      url = url.split('?')[0]
+      const segments = url.split('/').filter(Boolean)
+      const dynamic = /\$\{[^}]+\}/.test(url)
+      routes.push({
+        method: theOne.method.toLowerCase(),
+        url,
+        regex: dynamic ? buildDynamicRouteRegex(url) : undefined,
+        staticSegments: segments.filter(segment => !segment.includes('${')).length,
+        totalSegments: segments.length,
+        order: order++,
+        stationFlag: item.stationFlag,
+        outputInterface: theOne.outputInterface,
+        outputType: theOne.outputType,
+      })
+    })
+  })
+  return routes
+}
 
-  const methodIsSame = method && reqMethod && method.toLowerCase() === reqMethod.toLowerCase()
+/** 转义正则元字符 */
+function escapeRegExp(str: string) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
 
-  if (!methodIsSame) {
-    return false
-  }
-  if (url === reqUrl) {
-    return true
-  }
+/** 把 /api/x/${id}/y 转成 ^/api/x/[^/]+/y$：占位符只匹配单个路径段，字面量按原样匹配 */
+function buildDynamicRouteRegex(url: string) {
+  const pattern = url
+    .split(/(\$\{[^}]+\})/g)
+    .map(part => /^\$\{[^}]+\}$/.test(part) ? '[^/]+' : escapeRegExp(part))
+    .join('')
+  return new RegExp(`^${pattern}$`)
+}
 
-  // url示例:  /api/v1/person/bank-record/${id}
-  // reqUrl示例: /api/v1/person/bank-record/123456
-  if (url.includes('${')) {
-    // 将 '/api/v1/person/bank-record/${id}'  处理成 '/api/v1/person/bank-record/(.*)?'
-    const regStr = url.replace(/\$\{(.*)?\}/g, '(.*)?')
-    const reg = new RegExp(regStr) //   /\/api\/v1\/person\/bank-record\/(.*)?/
-    return reg.test(reqUrl)
-  }
-  return false
+/** 精确匹配优先；动态匹配按静态段多、总段多、声明顺序兜底 */
+function findMockRoute(routes: MockRoute[], reqUrl: string, reqMethod: string) {
+  const url = reqUrl.split('?')[0]
+  const method = reqMethod.toLowerCase()
+  const candidates = routes.filter(route => route.method === method)
+  const exact = candidates.find(route => !route.regex && route.url === url)
+  if (exact)
+    return exact
+  return candidates
+    .filter(route => route.regex && route.regex.test(url))
+    .sort((a, b) => (b.staticSegments - a.staticSegments) || (b.totalSegments - a.totalSegments) || (a.order - b.order))[0]
+}
+
+/** 存在路径与方法完全相同的接口时给出告警，仍按 apiList 顺序命中前者 */
+function warnDuplicateRoutes(routes: MockRoute[]) {
+  const groups = new Map<string, MockRoute[]>()
+  routes.forEach((route) => {
+    const key = `${route.method} ${route.url}`
+    const list = groups.get(key)
+    if (list)
+      list.push(route)
+    else
+      groups.set(key, [route])
+  })
+  const duplicates = [...groups.values()].filter(list => list.length > 1)
+  if (!duplicates.length)
+    return
+  process.stdout.write('\n')
+  duplicates.forEach((list) => {
+    const route = list[0]
+    log.warn(`${list.length} 个接口路径与方法完全相同接口`, `${route.method.toUpperCase()} ${route.url}`)
+  })
 }

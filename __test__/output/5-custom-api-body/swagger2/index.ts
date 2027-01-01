@@ -5,9 +5,12 @@ const myRequest: any = () => {}
 
 import type {
   ApiResponseBoolean,
+  ApiResponseComPageProjectMemberResp,
   ApiResponseComPageXiLanHuaLieBiao,
+  ApiResponseLegalProjectResp,
   ApiResponseObject,
   ApiResponseResumeInfoMobileResp,
+  ApiResponseStationADetail,
   ApiResponseVoid,
   EarthDeptMetaRespeFanHuiMoXing,
   HappyPlanAddCustomerReq,
@@ -92,9 +95,36 @@ export function importBusinessConfigsBusinessKeyPut(
   )
 }
 
+/** 验证动态路径遮挡 */
+export function legalProjectIdGet(
+  data: { id?: string },
+  config?: CustomRequestConfig
+): Promise<ApiResponseLegalProjectResp> {
+  const { id } = data
+  return myRequest.get(`/api/legal-project/${id}`, undefined, config)
+}
+
+/** 验证动态路径遮挡 */
+export function legalProjectIdMembersGet(
+  data: { id?: string },
+  config?: CustomRequestConfig
+): Promise<ApiResponseComPageProjectMemberResp> {
+  const { id } = data
+  return myRequest.get(`/api/legal-project/${id}/members`, undefined, config)
+}
+
 /** 路径末尾有斜杠且无入参 */
 export function mobilePersonResumeGet(config?: CustomRequestConfig): Promise<ApiResponseResumeInfoMobileResp> {
   return myRequest.get('/api/mobile/person/resume/', undefined, config)
+}
+
+/** 验证跨站点命中 */
+export function mockCollisionIdGet(
+  data: { id?: string },
+  config?: CustomRequestConfig
+): Promise<ApiResponseStationADetail> {
+  const { id } = data
+  return myRequest.get(`/api/mock-collision/${id}`, undefined, config)
 }
 
 /** 入参全部是 in path（多个路径参数） */

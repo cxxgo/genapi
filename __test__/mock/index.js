@@ -10,6 +10,8 @@ import * as __test__output1defaultswagger2mobile from './__test__output1defaults
 import * as __test__output1defaultswagger2emoCenter from './__test__output1defaultswagger2/emoCenter.js'
 import * as __test__output1defaultswagger2import from './__test__output1defaultswagger2/import.js'
 import * as __test__output1defaultswagger2users from './__test__output1defaultswagger2/users.js'
+import * as __test__output1defaultswagger2legalProject from './__test__output1defaultswagger2/legalProject.js'
+import * as __test__output1defaultswagger2mockCollision from './__test__output1defaultswagger2/mockCollision.js'
 import * as __test__output1defaultopenapi3sample from './__test__output1defaultopenapi3/sample.js'
 import * as __test__output1defaultopenapi3test from './__test__output1defaultopenapi3/test.js'
 import * as __test__output1defaultopenapi3user from './__test__output1defaultopenapi3/user.js'
@@ -17,6 +19,8 @@ import * as __test__output1defaultopenapi3sms from './__test__output1defaultopen
 import * as __test__output1defaultopenapi3todo from './__test__output1defaultopenapi3/todo.js'
 import * as __test__output1defaultopenapi3users from './__test__output1defaultopenapi3/users.js'
 import * as __test__output1defaultopenapi3edge from './__test__output1defaultopenapi3/edge.js'
+import * as __test__output1defaultopenapi3legalProject from './__test__output1defaultopenapi3/legalProject.js'
+import * as __test__output1defaultopenapi3mockCollision from './__test__output1defaultopenapi3/mockCollision.js'
 import * as __test__output4noconfigmyrequestswagger2index from './__test__output4noconfigmyrequestswagger2/index.js'
 import * as __test__output4noconfigmyrequestopenapi3index from './__test__output4noconfigmyrequestopenapi3/index.js'
 import * as __test__output5customapibodyswagger2index from './__test__output5customapibodyswagger2/index.js'
@@ -76,6 +80,13 @@ Mock.mock(
   __test__output1defaultswagger2import.importBusinessConfigsBusinessKeyPut
 )
 Mock.mock(/\/api\/users\/.*/, 'get', __test__output1defaultswagger2users.usersIdGet)
+Mock.mock(/\/api\/legal-project\/.*/, 'get', __test__output1defaultswagger2legalProject.legalProjectIdGet)
+Mock.mock(
+  /\/api\/legal-project\/.*\/members/,
+  'get',
+  __test__output1defaultswagger2legalProject.legalProjectIdMembersGet
+)
+Mock.mock(/\/api\/mock-collision\/.*/, 'get', __test__output1defaultswagger2mockCollision.mockCollisionIdGet)
 Mock.mock(/\/api\/sample\/all-path\/.*\/.*/, 'get', __test__output1defaultopenapi3sample.sampleAllPathTenantIdUserIdGet)
 Mock.mock(/\/api\/sample\/body-array/, 'post', __test__output1defaultopenapi3sample.sampleBodyArrayPost)
 Mock.mock(/\/api\/sample\/body-object/, 'post', __test__output1defaultopenapi3sample.sampleBodyObjectPost)
@@ -113,6 +124,13 @@ Mock.mock(/\/api\/edge\/external\/.*/, 'delete', __test__output1defaultopenapi3e
 Mock.mock(/\/api\/edge\/head/, 'head', __test__output1defaultopenapi3edge.edgeHeadHead)
 Mock.mock(/\/api\/edge\/options/, 'options', __test__output1defaultopenapi3edge.edgeOptionsOptions)
 Mock.mock(/\/api\/edge\/trace/, 'trace', __test__output1defaultopenapi3edge.edgeTraceTrace)
+Mock.mock(/\/api\/legal-project\/.*/, 'get', __test__output1defaultopenapi3legalProject.legalProjectIdGet)
+Mock.mock(
+  /\/api\/legal-project\/.*\/members/,
+  'get',
+  __test__output1defaultopenapi3legalProject.legalProjectIdMembersGet
+)
+Mock.mock(/\/api\/mock-collision\/special/, 'get', __test__output1defaultopenapi3mockCollision.mockCollisionSpecialGet)
 Mock.mock(
   /\/emo-center\/api\/enterprise\/list/,
   'get',
@@ -144,7 +162,14 @@ Mock.mock(
   'put',
   __test__output4noconfigmyrequestswagger2index.importBusinessConfigsBusinessKeyPut
 )
+Mock.mock(/\/api\/legal-project\/.*/, 'get', __test__output4noconfigmyrequestswagger2index.legalProjectIdGet)
+Mock.mock(
+  /\/api\/legal-project\/.*\/members/,
+  'get',
+  __test__output4noconfigmyrequestswagger2index.legalProjectIdMembersGet
+)
 Mock.mock(/\/api\/mobile\/person\/resume\//, 'get', __test__output4noconfigmyrequestswagger2index.mobilePersonResumeGet)
+Mock.mock(/\/api\/mock-collision\/.*/, 'get', __test__output4noconfigmyrequestswagger2index.mockCollisionIdGet)
 Mock.mock(
   /\/api\/sample\/all-path\/.*\/.*/,
   'get',
@@ -193,6 +218,17 @@ Mock.mock(/\/api\/edge\/head/, 'head', __test__output4noconfigmyrequestopenapi3i
 Mock.mock(/\/api\/edge\/options/, 'options', __test__output4noconfigmyrequestopenapi3index.edgeOptionsOptions)
 Mock.mock(/\/api\/edge\/top-types/, 'patch', __test__output4noconfigmyrequestopenapi3index.edgeTopTypesPatch)
 Mock.mock(/\/api\/edge\/trace/, 'trace', __test__output4noconfigmyrequestopenapi3index.edgeTraceTrace)
+Mock.mock(/\/api\/legal-project\/.*/, 'get', __test__output4noconfigmyrequestopenapi3index.legalProjectIdGet)
+Mock.mock(
+  /\/api\/legal-project\/.*\/members/,
+  'get',
+  __test__output4noconfigmyrequestopenapi3index.legalProjectIdMembersGet
+)
+Mock.mock(
+  /\/api\/mock-collision\/special/,
+  'get',
+  __test__output4noconfigmyrequestopenapi3index.mockCollisionSpecialGet
+)
 Mock.mock(
   /\/api\/sample\/all-path\/.*\/.*/,
   'get',
@@ -271,7 +307,14 @@ Mock.mock(
   'put',
   __test__output5customapibodyswagger2index.importBusinessConfigsBusinessKeyPut
 )
+Mock.mock(/\/api\/legal-project\/.*/, 'get', __test__output5customapibodyswagger2index.legalProjectIdGet)
+Mock.mock(
+  /\/api\/legal-project\/.*\/members/,
+  'get',
+  __test__output5customapibodyswagger2index.legalProjectIdMembersGet
+)
 Mock.mock(/\/api\/mobile\/person\/resume\//, 'get', __test__output5customapibodyswagger2index.mobilePersonResumeGet)
+Mock.mock(/\/api\/mock-collision\/.*/, 'get', __test__output5customapibodyswagger2index.mockCollisionIdGet)
 Mock.mock(
   /\/api\/sample\/all-path\/.*\/.*/,
   'get',
@@ -308,6 +351,13 @@ Mock.mock(/\/api\/edge\/head/, 'head', __test__output5customapibodyopenapi3index
 Mock.mock(/\/api\/edge\/options/, 'options', __test__output5customapibodyopenapi3index.edgeOptionsOptions)
 Mock.mock(/\/api\/edge\/top-types/, 'patch', __test__output5customapibodyopenapi3index.edgeTopTypesPatch)
 Mock.mock(/\/api\/edge\/trace/, 'trace', __test__output5customapibodyopenapi3index.edgeTraceTrace)
+Mock.mock(/\/api\/legal-project\/.*/, 'get', __test__output5customapibodyopenapi3index.legalProjectIdGet)
+Mock.mock(
+  /\/api\/legal-project\/.*\/members/,
+  'get',
+  __test__output5customapibodyopenapi3index.legalProjectIdMembersGet
+)
+Mock.mock(/\/api\/mock-collision\/special/, 'get', __test__output5customapibodyopenapi3index.mockCollisionSpecialGet)
 Mock.mock(
   /\/api\/sample\/all-path\/.*\/.*/,
   'get',
@@ -370,7 +420,10 @@ Mock.mock(
   'put',
   __test__output6usefetchswagger2index.importBusinessConfigsBusinessKeyPut
 )
+Mock.mock(/\/api\/legal-project\/.*/, 'get', __test__output6usefetchswagger2index.legalProjectIdGet)
+Mock.mock(/\/api\/legal-project\/.*\/members/, 'get', __test__output6usefetchswagger2index.legalProjectIdMembersGet)
 Mock.mock(/\/api\/mobile\/person\/resume\//, 'get', __test__output6usefetchswagger2index.mobilePersonResumeGet)
+Mock.mock(/\/api\/mock-collision\/.*/, 'get', __test__output6usefetchswagger2index.mockCollisionIdGet)
 Mock.mock(/\/api\/sample\/all-path\/.*\/.*/, 'get', __test__output6usefetchswagger2index.sampleAllPathTenantIdUserIdGet)
 Mock.mock(/\/api\/sample\/body-array/, 'post', __test__output6usefetchswagger2index.sampleBodyArrayPost)
 Mock.mock(/\/api\/sample\/body-object/, 'post', __test__output6usefetchswagger2index.sampleBodyObjectPost)
@@ -399,6 +452,9 @@ Mock.mock(/\/api\/edge\/head/, 'head', __test__output6usefetchopenapi3index.edge
 Mock.mock(/\/api\/edge\/options/, 'options', __test__output6usefetchopenapi3index.edgeOptionsOptions)
 Mock.mock(/\/api\/edge\/top-types/, 'patch', __test__output6usefetchopenapi3index.edgeTopTypesPatch)
 Mock.mock(/\/api\/edge\/trace/, 'trace', __test__output6usefetchopenapi3index.edgeTraceTrace)
+Mock.mock(/\/api\/legal-project\/.*/, 'get', __test__output6usefetchopenapi3index.legalProjectIdGet)
+Mock.mock(/\/api\/legal-project\/.*\/members/, 'get', __test__output6usefetchopenapi3index.legalProjectIdMembersGet)
+Mock.mock(/\/api\/mock-collision\/special/, 'get', __test__output6usefetchopenapi3index.mockCollisionSpecialGet)
 Mock.mock(/\/api\/sample\/all-path\/.*\/.*/, 'get', __test__output6usefetchopenapi3index.sampleAllPathTenantIdUserIdGet)
 Mock.mock(/\/api\/sample\/body-array/, 'post', __test__output6usefetchopenapi3index.sampleBodyArrayPost)
 Mock.mock(/\/api\/sample\/body-object/, 'post', __test__output6usefetchopenapi3index.sampleBodyObjectPost)

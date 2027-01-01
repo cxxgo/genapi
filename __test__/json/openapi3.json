@@ -933,6 +933,57 @@
           }
         }
       }
+    },
+    "/api/legal-project/{id}": {
+      "get": {
+        "summary": "验证动态路径命中",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiResponseLegalProjectResp" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/legal-project/{id}/members": {
+      "get": {
+        "summary": "验证动态路径命中",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiResponseComPageProjectMemberResp" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mock-collision/special": {
+      "get": {
+        "summary": "验证跨站点命中",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ApiResponseStationBDetail" }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1672,6 +1723,36 @@
           { "$ref": "#/components/schemas/EdgeLeaf" },
           { "type": "string", "nullable": true }
         ]
+      },
+      "ApiResponseLegalProjectResp": {
+        "type": "object",
+        "properties": {
+          "caseName": { "type": "string" },
+          "closeInfo": { "type": "string" },
+          "parties": { "type": "array", "items": { "type": "string" } }
+        }
+      },
+      "ProjectMemberResp": {
+        "type": "object",
+        "properties": {
+          "userName": { "type": "string" },
+          "roleName": { "type": "string" }
+        }
+      },
+      "ApiResponseComPageProjectMemberResp": {
+        "type": "object",
+        "properties": {
+          "current": { "type": "integer", "format": "int32" },
+          "records": { "type": "array", "items": { "$ref": "#/components/schemas/ProjectMemberResp" } },
+          "size": { "type": "integer", "format": "int32" },
+          "total": { "type": "integer", "format": "int64" }
+        }
+      },
+      "ApiResponseStationBDetail": {
+        "type": "object",
+        "properties": {
+          "stationBFlag": { "type": "string" }
+        }
       }
     }
   }

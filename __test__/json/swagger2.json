@@ -912,6 +912,60 @@
           }
         }
       }
+    },
+    "/api/legal-project/{id}": {
+      "get": {
+        "summary": "验证动态路径遮挡",
+        "produces": ["application/json"],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "type": "string" }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ApiResponseLegalProjectResp",
+              "originalRef": "ApiResponseLegalProjectResp"
+            }
+          }
+        }
+      }
+    },
+    "/api/legal-project/{id}/members": {
+      "get": {
+        "summary": "验证动态路径遮挡",
+        "produces": ["application/json"],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "type": "string" }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ApiResponseComPageProjectMemberResp",
+              "originalRef": "ApiResponseComPageProjectMemberResp"
+            }
+          }
+        }
+      }
+    },
+    "/api/mock-collision/{id}": {
+      "get": {
+        "summary": "验证跨站点命中",
+        "produces": ["application/json"],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "type": "string" }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/ApiResponseStationADetail",
+              "originalRef": "ApiResponseStationADetail"
+            }
+          }
+        }
+      }
     }
   },
   "securityDefinitions": {
@@ -1245,6 +1299,36 @@
           "type": "string",
           "description": "内容：转办-#转办说明和附件{content,attaches}\n评论-#评论内容和附件{content,attaches}\n单人（关闭、完成、重启）-#操作对象id和姓名{userId,userName}\n整体-无"
         }
+      }
+    },
+    "ApiResponseLegalProjectResp": {
+      "type": "object",
+      "properties": {
+        "caseName": { "type": "string" },
+        "closeInfo": { "type": "string" },
+        "parties": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "ProjectMemberResp": {
+      "type": "object",
+      "properties": {
+        "userName": { "type": "string" },
+        "roleName": { "type": "string" }
+      }
+    },
+    "ApiResponseComPageProjectMemberResp": {
+      "type": "object",
+      "properties": {
+        "current": { "type": "integer", "format": "int32" },
+        "records": { "type": "array", "items": { "$ref": "#/definitions/ProjectMemberResp", "originalRef": "ProjectMemberResp" } },
+        "size": { "type": "integer", "format": "int32" },
+        "total": { "type": "integer", "format": "int64" }
+      }
+    },
+    "ApiResponseStationADetail": {
+      "type": "object",
+      "properties": {
+        "stationAFlag": { "type": "string" }
       }
     }
   }

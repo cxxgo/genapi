@@ -13,9 +13,12 @@ const useOptions = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions
 const useTrace = <T>(_url: string, _data?: unknown, _options?: UseFetchOptions): Promise<T> => Promise.resolve({} as T)
 
 import type {
+  ApiResponseComPageProjectMemberResp,
   ApiResponseComPageToDoEventResp,
+  ApiResponseLegalProjectResp,
   ApiResponseMapStringObject,
   ApiResponseObject,
+  ApiResponseStationBDetail,
   ApiResponseUserResp,
   EdgeComposition,
   EdgeLeaf,
@@ -67,6 +70,23 @@ export function edgeTopTypesPatch(useFetchOptions?: UseFetchOptions) {
 /** TRACE 方法、二进制请求体与顶层数组 schema 出参 */
 export function edgeTraceTrace(data?: MaybeRef<File>, useFetchOptions?: UseFetchOptions) {
   return useTrace<EdgeLeaf[]>(`/api/edge/trace`, data, useFetchOptions)
+}
+
+/** 验证动态路径命中 */
+export function legalProjectIdGet(data: { id?: string }, useFetchOptions?: UseFetchOptions) {
+  const { id } = data
+  return useGet<ApiResponseLegalProjectResp>(`/api/legal-project/${id}`, undefined, useFetchOptions)
+}
+
+/** 验证动态路径命中 */
+export function legalProjectIdMembersGet(data: { id?: string }, useFetchOptions?: UseFetchOptions) {
+  const { id } = data
+  return useGet<ApiResponseComPageProjectMemberResp>(`/api/legal-project/${id}/members`, undefined, useFetchOptions)
+}
+
+/** 验证跨站点命中 */
+export function mockCollisionSpecialGet(useFetchOptions?: UseFetchOptions) {
+  return useGet<ApiResponseStationBDetail>(`/api/mock-collision/special`, undefined, useFetchOptions)
 }
 
 /** 入参全部是 in path（多个路径参数） */

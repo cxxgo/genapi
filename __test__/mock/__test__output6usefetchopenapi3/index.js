@@ -1,8 +1,11 @@
 import Mock from 'better-mock'
 import {
+  ApiResponseComPageProjectMemberResp,
   ApiResponseComPageToDoEventResp,
+  ApiResponseLegalProjectResp,
   ApiResponseMapStringObject,
   ApiResponseObject,
+  ApiResponseStationBDetail,
   ApiResponseUserResp,
   EdgeComposition,
   EdgeLeaf,
@@ -29,6 +32,15 @@ export const edgeTopTypesPatch = () => Mock.mock(EdgeLeaf())
 
 /** TRACE 方法、二进制请求体与顶层数组 schema 出参 */
 export const edgeTraceTrace = () => Mock.mock({ 'theArray|1-10': [EdgeLeaf()] }).theArray
+
+/** 验证动态路径命中 */
+export const legalProjectIdGet = () => Mock.mock(ApiResponseLegalProjectResp())
+
+/** 验证动态路径命中 */
+export const legalProjectIdMembersGet = () => Mock.mock(ApiResponseComPageProjectMemberResp())
+
+/** 验证跨站点命中 */
+export const mockCollisionSpecialGet = () => Mock.mock(ApiResponseStationBDetail())
 
 /** 入参全部是 in path（多个路径参数） */
 export const sampleAllPathTenantIdUserIdGet = () => Mock.mock(ApiResponseObject())

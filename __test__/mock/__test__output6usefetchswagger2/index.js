@@ -1,9 +1,12 @@
 import Mock from 'better-mock'
 import {
   ApiResponseBoolean,
+  ApiResponseComPageProjectMemberResp,
   ApiResponseComPageXiLanHuaLieBiao,
+  ApiResponseLegalProjectResp,
   ApiResponseObject,
   ApiResponseResumeInfoMobileResp,
+  ApiResponseStationADetail,
   ApiResponseVoid,
   EarthDeptMetaRespeFanHuiMoXing,
   SpecialCommentResp,
@@ -31,8 +34,17 @@ export const importBusinessConfigsBusinessKeyGet = () => Mock.mock('')
 /** PUT 请求，入参既有 in path 又有 in formData，有 contentType */
 export const importBusinessConfigsBusinessKeyPut = () => Mock.mock(ApiResponseVoid())
 
+/** 验证动态路径遮挡 */
+export const legalProjectIdGet = () => Mock.mock(ApiResponseLegalProjectResp())
+
+/** 验证动态路径遮挡 */
+export const legalProjectIdMembersGet = () => Mock.mock(ApiResponseComPageProjectMemberResp())
+
 /** 路径末尾有斜杠且无入参 */
 export const mobilePersonResumeGet = () => Mock.mock(ApiResponseResumeInfoMobileResp())
+
+/** 验证跨站点命中 */
+export const mockCollisionIdGet = () => Mock.mock(ApiResponseStationADetail())
 
 /** 入参全部是 in path（多个路径参数） */
 export const sampleAllPathTenantIdUserIdGet = () => Mock.mock(ApiResponseObject())

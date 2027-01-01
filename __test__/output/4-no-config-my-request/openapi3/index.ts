@@ -2,9 +2,12 @@
 
 const myRequest: any = () => {}
 import type {
+  ApiResponseComPageProjectMemberResp,
   ApiResponseComPageToDoEventResp,
+  ApiResponseLegalProjectResp,
   ApiResponseMapStringObject,
   ApiResponseObject,
+  ApiResponseStationBDetail,
   ApiResponseUserResp,
   EdgeComposition,
   EdgeLeaf,
@@ -53,6 +56,23 @@ export function edgeTopTypesPatch(): Promise<EdgeLeaf | string | null> {
 /** TRACE 方法、二进制请求体与顶层数组 schema 出参 */
 export function edgeTraceTrace(data: File): Promise<EdgeLeaf[]> {
   return myRequest.trace('/api/edge/trace', data)
+}
+
+/** 验证动态路径命中 */
+export function legalProjectIdGet(data: { id?: string }): Promise<ApiResponseLegalProjectResp> {
+  const { id } = data
+  return myRequest.get(`/api/legal-project/${id}`)
+}
+
+/** 验证动态路径命中 */
+export function legalProjectIdMembersGet(data: { id?: string }): Promise<ApiResponseComPageProjectMemberResp> {
+  const { id } = data
+  return myRequest.get(`/api/legal-project/${id}/members`)
+}
+
+/** 验证跨站点命中 */
+export function mockCollisionSpecialGet(): Promise<ApiResponseStationBDetail> {
+  return myRequest.get('/api/mock-collision/special')
 }
 
 /** 入参全部是 in path（多个路径参数） */

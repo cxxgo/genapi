@@ -1,8 +1,25 @@
+function ApiResponseComPageProjectMemberResp() {
+  return {
+    current: '@integer(1,10)',
+    'records|1-20': [ProjectMemberResp()],
+    size: '20',
+    total: () => {
+      return +this?.size * 10 || 100
+    },
+  }
+}
 function ApiResponseComPageToDoEventResp() {
   return {
     code: 200,
     data: ComPageToDoEventResp(),
     timestamp: '@integer(1600000000,1800000000)',
+  }
+}
+function ApiResponseLegalProjectResp() {
+  return {
+    caseName: '@ctitle(5,10)',
+    closeInfo: '@string(5,50)',
+    'parties|1-20': ['@string(5,50)'],
   }
 }
 function ApiResponseMapStringObject() {
@@ -17,6 +34,11 @@ function ApiResponseObject() {
     data: '',
     success: '@boolean',
     timestamp: '@integer(1600000000,1800000000)',
+  }
+}
+function ApiResponseStationBDetail() {
+  return {
+    stationBFlag: '@string(5,50)',
   }
 }
 function ApiResponseUserResp() {
@@ -244,6 +266,12 @@ function ForwardInfo() {
     type: '@string(5,50)',
   }
 }
+function ProjectMemberResp() {
+  return {
+    roleName: '@ctitle(5,10)',
+    userName: '@cname',
+  }
+}
 function RecommendBusinessPlanDTO() {
   return {
     distance: '@float(1,1000)',
@@ -320,9 +348,12 @@ function UserResp() {
   }
 }
 module.exports = {
+  ApiResponseComPageProjectMemberResp,
   ApiResponseComPageToDoEventResp,
+  ApiResponseLegalProjectResp,
   ApiResponseMapStringObject,
   ApiResponseObject,
+  ApiResponseStationBDetail,
   ApiResponseUserResp,
   Attach,
   CommentInfo,
@@ -340,6 +371,7 @@ module.exports = {
   Ext1ExternalRoot,
   Ext2EdgeLeaf,
   ForwardInfo,
+  ProjectMemberResp,
   RecommendBusinessPlanDTO,
   SpecialCommentResp,
   ToDoDO,

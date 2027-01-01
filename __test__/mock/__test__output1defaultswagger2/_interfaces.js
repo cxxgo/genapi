@@ -6,11 +6,28 @@ export function ApiResponseBoolean() {
     timestamp: '@integer(1600000000,1800000000)',
   }
 }
+export function ApiResponseComPageProjectMemberResp() {
+  return {
+    current: '@integer(1,10)',
+    'records|1-20': [ProjectMemberResp()],
+    size: '20',
+    total: () => {
+      return +this?.size * 10 || 100
+    },
+  }
+}
 export function ApiResponseComPageXiLanHuaLieBiao() {
   return {
     code: 200,
     data: ComPageXiLanHuaLieBiao(),
     timestamp: '@integer(1600000000,1800000000)',
+  }
+}
+export function ApiResponseLegalProjectResp() {
+  return {
+    caseName: '@ctitle(5,10)',
+    closeInfo: '@string(5,50)',
+    'parties|1-20': ['@string(5,50)'],
   }
 }
 export function ApiResponseObject() {
@@ -78,6 +95,11 @@ export function ApiResponseResumeInfoMobileResp() {
     timestamp: '@integer(1600000000,1800000000)',
   }
 }
+export function ApiResponseStationADetail() {
+  return {
+    stationAFlag: '@string(5,50)',
+  }
+}
 export function ApiResponseVoid() {
   return {
     code: 200,
@@ -130,6 +152,12 @@ export function NvWaBuTianLaoBing() {
     certificateName: '@ctitle(5,10)',
     certificateStatus: /^[0-3]$/,
     workNature: '@string(5,50)',
+  }
+}
+export function ProjectMemberResp() {
+  return {
+    roleName: '@ctitle(5,10)',
+    userName: '@cname',
   }
 }
 export function ResumeInfoMobileResp() {

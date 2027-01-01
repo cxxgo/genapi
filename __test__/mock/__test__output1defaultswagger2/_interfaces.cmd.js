@@ -5,11 +5,28 @@ function ApiResponseBoolean() {
     timestamp: '@integer(1600000000,1800000000)',
   }
 }
+function ApiResponseComPageProjectMemberResp() {
+  return {
+    current: '@integer(1,10)',
+    'records|1-20': [ProjectMemberResp()],
+    size: '20',
+    total: () => {
+      return +this?.size * 10 || 100
+    },
+  }
+}
 function ApiResponseComPageXiLanHuaLieBiao() {
   return {
     code: 200,
     data: ComPageXiLanHuaLieBiao(),
     timestamp: '@integer(1600000000,1800000000)',
+  }
+}
+function ApiResponseLegalProjectResp() {
+  return {
+    caseName: '@ctitle(5,10)',
+    closeInfo: '@string(5,50)',
+    'parties|1-20': ['@string(5,50)'],
   }
 }
 function ApiResponseObject() {
@@ -77,6 +94,11 @@ function ApiResponseResumeInfoMobileResp() {
     timestamp: '@integer(1600000000,1800000000)',
   }
 }
+function ApiResponseStationADetail() {
+  return {
+    stationAFlag: '@string(5,50)',
+  }
+}
 function ApiResponseVoid() {
   return {
     code: 200,
@@ -131,6 +153,12 @@ function NvWaBuTianLaoBing() {
     workNature: '@string(5,50)',
   }
 }
+function ProjectMemberResp() {
+  return {
+    roleName: '@ctitle(5,10)',
+    userName: '@cname',
+  }
+}
 function ResumeInfoMobileResp() {
   return {
     age: /^\d{2}$/,
@@ -158,16 +186,20 @@ function XiLanHuaLieBiao() {
 }
 module.exports = {
   ApiResponseBoolean,
+  ApiResponseComPageProjectMemberResp,
   ApiResponseComPageXiLanHuaLieBiao,
+  ApiResponseLegalProjectResp,
   ApiResponseObject,
   ApiResponseObjectMockRules,
   ApiResponseResumeInfoMobileResp,
+  ApiResponseStationADetail,
   ApiResponseVoid,
   ComPageXiLanHuaLieBiao,
   EarthDeptMetaRespeFanHuiMoXing,
   HappyPlanAddCustomerListReq,
   HappyPlanAddCustomerReq,
   NvWaBuTianLaoBing,
+  ProjectMemberResp,
   ResumeInfoMobileResp,
   SpecialCommentResp,
   XiLanHuaLieBiao,

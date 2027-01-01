@@ -5,10 +5,21 @@ export interface ApiResponseBoolean {
   data?: boolean
   timestamp?: number
 }
+export interface ApiResponseComPageProjectMemberResp {
+  current?: number
+  records?: ProjectMemberResp[]
+  size?: number
+  total?: number
+}
 export interface ApiResponseComPageXiLanHuaLieBiao {
   code?: number
   data?: ComPageXiLanHuaLieBiao
   timestamp?: number
+}
+export interface ApiResponseLegalProjectResp {
+  caseName?: string
+  closeInfo?: string
+  parties?: string[]
 }
 export interface ApiResponseObject {
   code?: number
@@ -70,6 +81,9 @@ export interface ApiResponseResumeInfoMobileResp {
   data?: ResumeInfoMobileResp
   timestamp?: number
 }
+export interface ApiResponseStationADetail {
+  stationAFlag?: string
+}
 export interface ApiResponseVoid {
   code?: number
   timestamp?: number
@@ -108,6 +122,10 @@ export interface NvWaBuTianLaoBing {
   certificateStatus?: string
   /** 工作性质: UNLIMITED 不限,FULL-TIME 全职, PART-TIME 兼职 */
   workNature?: string
+}
+export interface ProjectMemberResp {
+  roleName?: string
+  userName?: string
 }
 export interface ResumeInfoMobileResp {
   /** 年龄 */
