@@ -169,6 +169,6 @@ function warnDuplicateRoutes(routes: MockRoute[]) {
   log.blank()
   duplicates.forEach((list) => {
     const route = list[0]
-    log.warn(`${list.length} 个接口路径与方法完全相同接口`, `${route.method.toUpperCase()} ${route.url}`)
+    log.warn(`${list.length} 个接口路径与方法完全相同`, `${route.method.toUpperCase()} ${route.url}`)
   })
 }
