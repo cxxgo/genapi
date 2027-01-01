@@ -70,6 +70,10 @@ export const log = {
   info: (prefix: string, ...args: unknown[]) => writeLog('info', prefix, args),
   warn: (prefix: string, ...args: unknown[]) => writeLog('warn', prefix, args),
   error: (prefix: string, ...args: unknown[]) => writeLog('error', prefix, args),
+  blank: () => {
+    clearRenderedStatus()
+    process.stdout.write('\n')
+  },
 }
 
 /** 初始化状态行（按站点顺序预留行） */

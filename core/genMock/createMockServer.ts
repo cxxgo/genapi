@@ -92,7 +92,7 @@ export async function createMockServer(mockConfig: IMock, allApiData: IParsered[
   })
 
   server.listen(port, () => {
-    console.log()
+    log.blank()
     log.success('mock 服务已启动', `http://localhost:${port}`)
   })
 }
@@ -166,7 +166,7 @@ function warnDuplicateRoutes(routes: MockRoute[]) {
   const duplicates = [...groups.values()].filter(list => list.length > 1)
   if (!duplicates.length)
     return
-  process.stdout.write('\n')
+  log.blank()
   duplicates.forEach((list) => {
     const route = list[0]
     log.warn(`${list.length} 个接口路径与方法完全相同接口`, `${route.method.toUpperCase()} ${route.url}`)

@@ -29,9 +29,9 @@ program
   .option('-c --config <configPath>', '配置文件路径')
   .option('--clean', '生成前清空输出文件夹', false)
   .action(async (options) => {
-    console.log()
+    log.blank()
     log.info(`当前版本: ${version}`)
-    console.log()
+    log.blank()
     await now(options)
   })
 

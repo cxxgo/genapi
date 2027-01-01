@@ -12,7 +12,7 @@ export async function mockServer(options: {
   try {
     const config = await loadUserConfig(options.config, 'mock')
 
-    process.stdout.write('\n')
+    log.blank()
     const allApiData = await parser(config, {
       loadingText: 'mock 数据生成中',
       errorText: 'mock数据生成失败',

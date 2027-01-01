@@ -2,7 +2,7 @@ import type { IApiGroup, IMock, IParsered } from '../types'
 import path from 'node:path'
 import { getErrorMessage, groupApiByFileName } from '../utils'
 import { cleanDir } from '../utils/file'
-import { finishStatus, initStatus, updateStatus } from '../utils/log'
+import { finishStatus, initStatus, log, updateStatus } from '../utils/log'
 import { getMockPath } from './mockUtils'
 import { writeMockApi } from './writeMockApi'
 import { writeMockIndex } from './writeMockIndex'
@@ -24,7 +24,7 @@ export async function genMock(data: IParsered[], mockConfig: IMock, options?: {
   const errorText = options?.errorText ?? 'mock 数据生成失败'
   MOCK_OUTPUT_DIR = await getMockPath()
   if (showStatus) {
-    process.stdout.write('\n')
+    log.blank()
     initStatus(['mock'])
     updateStatus('mock', 'loading', 'mock 数据生成中')
   }
