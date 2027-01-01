@@ -5,7 +5,7 @@ import type { ApiResponseComPageToDoEventResp } from './_interfaces.ts'
 
 /** 入参含 int32 与 int64，且出参为嵌套模型 */
 export function todoEventListGet(
-  data: { id?: string; page?: number },
+  data: { id?: number; page?: number },
   config?: any
 ): Promise<ApiResponseComPageToDoEventResp> {
   return request.get('/api/todo/event/list', data, config)

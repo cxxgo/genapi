@@ -1,5 +1,5 @@
 import type { IInterface } from '../../types'
-import { handleDescription, simpleTypeMap, toInterfaceName } from '../../utils'
+import { handleDescription, mapBasicType, mapFormatType, toInterfaceName } from '../../utils'
 import { formatTypeExpr, joinUnion, literalType } from '../../utils/typeExpr'
 
 type TypeMap = Record<string, string>
@@ -264,9 +264,9 @@ export class SchemaResolver {
     const mapped = types
       .filter(type => type !== 'null')
       .map((type) => {
-        // format 未知时回退到 type，避免无谓降级为 any
-        const byFormat = schema.format ? simpleTypeMap(schema.format, this.typeMap) : ''
-        return byFormat || simpleTypeMap(type, this.typeMap) || ''
+        // 仅字符串类 format 覆盖 type；数值类 format 遵循 type，避免把 number/integer 降级为 string
+        const byFormat = schema.format ? mapFormatType(schema.format, this.typeMap) : ''
+        return byFormat || mapBasicType(type, this.typeMap) || ''
       })
       .filter(Boolean)
     return mapped.length ? joinUnion(mapped) : ''

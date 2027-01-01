@@ -37,7 +37,7 @@ export function emoCenterApiEnterpriseListGet(
 }
 
 /** DELETE 请求，入参为单个 in path（int64） */
-export function emoCenterApiV1TastyWorkHistoryIdDelete(data: { id?: string }, useFetchOptions?: UseFetchOptions) {
+export function emoCenterApiV1TastyWorkHistoryIdDelete(data: { id?: number }, useFetchOptions?: UseFetchOptions) {
   const { id } = data
   return useDelete<ApiResponseBoolean>(`/emo-center/api/v1/tasty/work-history/${id}`, undefined, useFetchOptions)
 }
@@ -48,7 +48,7 @@ export function emoCenterAuthExecutePut(data?: MaybeRef<any>, useFetchOptions?: 
 }
 
 /** 入参为 int64 query，出参是数组 */
-export function emoCenterEffectiveDeptGet(data: { platformEnterpriseId?: string }, useFetchOptions?: UseFetchOptions) {
+export function emoCenterEffectiveDeptGet(data: { platformEnterpriseId?: number }, useFetchOptions?: UseFetchOptions) {
   return useGet<EarthDeptMetaRespeFanHuiMoXing[]>(`/api/emo-center/effective/dept`, data, useFetchOptions)
 }
 
@@ -147,7 +147,7 @@ export function sampleOutputEmptyGet(useFetchOptions?: UseFetchOptions) {
 
 /** 出参为 integer/int64，按 type 映射为 number */
 export function sampleOutputInt64Get(useFetchOptions?: UseFetchOptions) {
-  return useGet<string>(`/api/sample/output-int64`, undefined, useFetchOptions)
+  return useGet<number>(`/api/sample/output-int64`, undefined, useFetchOptions)
 }
 
 /** 出参为基础类型 number */
@@ -174,7 +174,7 @@ export function samplePrimitiveParamsGet(
   data: {
     createdAt?: string
     enabled?: boolean
-    id?: string
+    id?: number
     keyword?: string
     ratio?: number
     status?:

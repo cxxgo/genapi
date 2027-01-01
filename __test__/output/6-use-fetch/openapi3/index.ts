@@ -142,7 +142,7 @@ export function sampleOutputEmptyGet(useFetchOptions?: UseFetchOptions) {
 
 /** 出参为 integer/int64，按 type 映射为 number */
 export function sampleOutputInt64Get(useFetchOptions?: UseFetchOptions) {
-  return useGet<string>(`/api/sample/output-int64`, undefined, useFetchOptions)
+  return useGet<number>(`/api/sample/output-int64`, undefined, useFetchOptions)
 }
 
 /** 出参为基础类型 number */
@@ -166,7 +166,7 @@ export function samplePrimitiveParamsGet(
   data: {
     createdAt?: string
     enabled?: boolean
-    id?: string
+    id?: number
     keyword?: string
     ratio?: number
     status?:
@@ -229,7 +229,7 @@ export function testRecommendBusinessTestPost(
 }
 
 /** 入参含 int32 与 int64，且出参为嵌套模型 */
-export function todoEventListGet(data: { id?: string; page?: number }, useFetchOptions?: UseFetchOptions) {
+export function todoEventListGet(data: { id?: number; page?: number }, useFetchOptions?: UseFetchOptions) {
   return useGet<ApiResponseComPageToDoEventResp>(`/api/todo/event/list`, data, useFetchOptions)
 }
 

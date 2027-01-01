@@ -29,7 +29,7 @@ export function emoCenterApiEnterpriseListGet(
 
 /** DELETE 请求，入参为单个 in path（int64） */
 export function emoCenterApiV1TastyWorkHistoryIdDelete(
-  data: { id?: string },
+  data: { id?: number },
   config?: CustomRequestConfig
 ): Promise<ApiResponseBoolean> {
   const { id } = data
@@ -46,7 +46,7 @@ export function emoCenterAuthExecutePut(data: any, config?: CustomRequestConfig)
 
 /** 入参为 int64 query，出参是数组 */
 export function emoCenterEffectiveDeptGet(
-  data: { platformEnterpriseId?: string },
+  data: { platformEnterpriseId?: number },
   config?: CustomRequestConfig
 ): Promise<EarthDeptMetaRespeFanHuiMoXing[]> {
   return myRequest.get('/api/emo-center/effective/dept', data, config)
@@ -190,7 +190,7 @@ export function sampleOutputEmptyGet(config?: CustomRequestConfig): Promise<any>
 }
 
 /** 出参为 integer/int64，按 type 映射为 number */
-export function sampleOutputInt64Get(config?: CustomRequestConfig): Promise<string> {
+export function sampleOutputInt64Get(config?: CustomRequestConfig): Promise<number> {
   return myRequest.get('/api/sample/output-int64', undefined, config)
 }
 
@@ -221,7 +221,7 @@ export function samplePrimitiveParamsGet(
   data: {
     createdAt?: string
     enabled?: boolean
-    id?: string
+    id?: number
     keyword?: string
     ratio?: number
     status?:

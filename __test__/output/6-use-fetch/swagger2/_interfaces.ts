@@ -3,46 +3,95 @@
 export interface ApiResponseBoolean {
   code?: number
   data?: boolean
-  timestamp?: string
+  timestamp?: number
 }
 export interface ApiResponseComPageXiLanHuaLieBiao {
   code?: number
   data?: ComPageXiLanHuaLieBiao
-  timestamp?: string
+  timestamp?: number
 }
 export interface ApiResponseObject {
   code?: number
   data?: any
-  timestamp?: string
+  mockRules?: ApiResponseObjectMockRules
+  timestamp?: number
+}
+export interface ApiResponseObjectMockRules {
+  typeBooleanNoFormat_Enabled?: boolean
+  typeBooleanNoFormat_Valid?: boolean
+  typeNumberNoFormat_Age?: number
+  typeNumberNoFormat_Count?: number
+  typeNumberNoFormat_Distance?: number
+  typeNumberNoFormat_Hour?: number
+  typeNumberNoFormat_Id?: number
+  typeNumberNoFormat_Max?: number
+  typeNumberNoFormat_Min?: number
+  typeNumberNoFormat_Minute?: number
+  typeNumberNoFormat_Page?: number
+  typeNumberNoFormat_Price?: number
+  typeNumberNoFormat_Ratio?: number
+  typeNumberNoFormat_Score?: number
+  typeNumberNoFormat_Second?: number
+  typeNumberNoFormat_Size?: number
+  typeNumberNoFormat_Sort?: number
+  typeNumberNoFormat_Status?: number
+  typeNumberNoFormat_Timestamp?: number
+  typeNumberNoFormat_Year?: number
+  typeStringNoFormat_Address?: string
+  typeStringNoFormat_Area?: string
+  typeStringNoFormat_Avatar?: string
+  typeStringNoFormat_City?: string
+  typeStringNoFormat_Color?: string
+  typeStringNoFormat_Count?: string
+  typeStringNoFormat_County?: string
+  typeStringNoFormat_CreatedAt?: string
+  typeStringNoFormat_Department?: string
+  typeStringNoFormat_Description?: string
+  typeStringNoFormat_Distance?: string
+  typeStringNoFormat_Email?: string
+  typeStringNoFormat_Hour?: string
+  typeStringNoFormat_Id?: string
+  typeStringNoFormat_Ip?: string
+  typeStringNoFormat_Max?: string
+  typeStringNoFormat_Org?: string
+  typeStringNoFormat_Organization?: string
+  typeStringNoFormat_OrgName?: string
+  typeStringNoFormat_Phone?: string
+  typeStringNoFormat_Province?: string
+  typeStringNoFormat_Ratio?: string
+  typeStringNoFormat_Status?: string
+  typeStringNoFormat_Title?: string
+  typeStringNoFormat_Username?: string
+  typeStringNoFormat_Uuid?: string
 }
 export interface ApiResponseResumeInfoMobileResp {
   code?: number
   /** 水边信息响应 */
   data?: ResumeInfoMobileResp
-  timestamp?: string
+  timestamp?: number
 }
 export interface ApiResponseVoid {
   code?: number
-  timestamp?: string
+  timestamp?: number
 }
 export interface ComPageXiLanHuaLieBiao {
   records?: XiLanHuaLieBiao[]
-  size?: string
-  total?: string
+  size?: number
+  total?: number
 }
 export interface EarthDeptMetaRespeFanHuiMoXing {
   /** 下级塔列表 */
   childDeptList?: EarthDeptMetaRespeFanHuiMoXing[]
   deptName?: string
-  id?: string
+  id?: number
   mainDept?: boolean
-  parentId?: string
+  parentId?: number
 }
 export interface HappyPlanAddCustomerListReq {
   /** 机器人类型 */
   customerType?: string
   /** 机器人ID */
-  id?: string
+  id?: number
 }
 export interface HappyPlanAddCustomerReq {
   /** 待添加机器人数据 */
@@ -52,7 +101,7 @@ export interface HappyPlanAddCustomerReq {
 }
 export interface NvWaBuTianLaoBing {
   /** 行为数量 */
-  blacklistRecordCnt?: string
+  blacklistRecordCnt?: number
   /** 门牌号名 */
   certificateName?: string
   /** 门牌号状态: IDLE 闲置中,PASSED-BUT-NOT-RECEIVED 已考过,未拿证,CONTRACT-WILL-EXPIRE 合同将到期 */
@@ -84,7 +133,7 @@ export interface XiLanHuaLieBiao {
   /** 首次合作时间 */
   firstCooperationTime?: string
   /** 西蓝花ID */
-  id?: string
+  id?: number
   /** 投资金额 */
   investment?: number
   /** 西蓝花名称 */

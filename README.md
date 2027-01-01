@@ -18,7 +18,7 @@ genapi init
 
 可选参数：
 
-- `--force`：本地已存在 `genapi.config.ts` 或 `genapi.config.js` 时，覆盖原配置文件。
+- `--force`：本地已存在 `genapi.config.ts`，覆盖原配置文件。
 
 ### 2. 生成 api
 
@@ -205,22 +205,22 @@ import { createApiBody } from '@cxxgo/genapi'
 
 #### `typeMap` 自定义服务端数据类型和前端类型的映射
 
-默认映射关系（`simpleTypeMap` 按文档中的 `type` 或 `format` 取值）：
+默认按 OpenAPI 3 标准以 `type` 决定 JSON 类型；`format` 仅对字符串类格式（如 `date`、`date-time`、`uuid`、`binary` 等）生效，`double`、`int64`、`uint64`、`decimal` 等数值类 format 不会把 `number` / `integer` 降级为 `string`：
 
 | 服务端类型 / format | 前端 ts 类型 |
 | ------------------- | ------------ |
-| integer、int32、Int32、float、number | number |
-| long、int64、Int64、double、string、String、byte、uuid、date、date-time、Date、uri、url | string |
+| integer、int32、Int32、int8、int16、uint32、uint64、long、int64、Int64、float、double、decimal、number | number |
+| string、String、byte、uuid、date、date-time、Date、time、uri、url、email、password、hostname、ipv4、ipv6 | string |
 | boolean、Boolean | boolean |
 | file、binary | File |
 | object、Object | any |
 
-自定义示例（顶层或站点级均可配置）：
+自定义示例（顶层或站点级均可配置；若后端把 `int64` / `decimal` 序列化为字符串，可用 `typeMap` 覆盖回 `string`）：
 
 ```ts
 {
   typeMap: {
-    int64: 'number', // int64 类型的字段将被定义成 number
+    int64: 'string', // int64 类型的字段将被定义成 string
   },
 }
 ```

@@ -29,7 +29,6 @@
     "test:gen": "pnpm build && pnpm link --global && npx genapi now -c ./__test__/genapi.config.ts --clean",
     "test:init": "pnpm build && pnpm link --global && npx genapi init",
     "test:mock-server": "pnpm build && pnpm link --global && npx genapi mock-server -c ./__test__/genapi.config.ts linkInTool",
-    "replace": "node ./scripts/replaceStr.js",
     "prepare": "husky install",
     "prepublishOnly": "pnpm build",
     "release": "bumpp -x \"pnpm run changelog\" --all && pnpm publish",

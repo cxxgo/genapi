@@ -125,7 +125,7 @@ export function sampleOutputEmptyGet(): Promise<any> {
 }
 
 /** 出参为 integer/int64，按 type 映射为 number */
-export function sampleOutputInt64Get(): Promise<string> {
+export function sampleOutputInt64Get(): Promise<number> {
   return myRequest.get('/api/sample/output-int64')
 }
 
@@ -149,7 +149,7 @@ export function samplePathBodyIdPost(data: { id?: string; req?: UpdateUserReq })
 export function samplePrimitiveParamsGet(data: {
   createdAt?: string
   enabled?: boolean
-  id?: string
+  id?: number
   keyword?: string
   ratio?: number
   status?:
@@ -203,7 +203,7 @@ export function testRecommendBusinessTestPost(data: RecommendBusinessPlanDTO): P
 }
 
 /** 入参含 int32 与 int64，且出参为嵌套模型 */
-export function todoEventListGet(data: { id?: string; page?: number }): Promise<ApiResponseComPageToDoEventResp> {
+export function todoEventListGet(data: { id?: number; page?: number }): Promise<ApiResponseComPageToDoEventResp> {
   return myRequest.get('/api/todo/event/list', data)
 }
 

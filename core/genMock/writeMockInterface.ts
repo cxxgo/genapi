@@ -125,6 +125,8 @@ function getInterfaceMock(
         const { mockStr, isCustome } = getFieldMockStr({ name, type: branch.type, fieldRules })
         _mockStr = mockStr
         _isCustome = isCustome
+        if (typeof mockStr === 'string' && mockStr.startsWith('/'))
+          isCode = true
       }
     }
   }

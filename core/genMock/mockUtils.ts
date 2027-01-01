@@ -1,119 +1,232 @@
 import path from 'node:path'
 import { getRunEnv } from '../utils/index'
-import { log } from '../utils/log'
+
+interface BuiltinMockRule {
+  /** 针对归一化字段名（camelCase/snake_case 统一为下划线小写）的匹配 */
+  pattern: RegExp
+  /** 适用的 TS 类型；省略表示任意类型由 mock 函数内部区分 */
+  types?: string[]
+  mock: string | ((name: string, type: string) => string)
+}
+
+/** 把 userId / user_id / typeNumberFormatDouble 统一成 user_id / type_number_format_double */
+function normalizeFieldName(name: string) {
+  return String(name || '')
+    .replace(/([a-z\d])([A-Z])/g, '$1_$2')
+    .replace(/([A-Z])([A-Z][a-z])/g, '$1_$2')
+    .toLowerCase()
+}
+
+/** 内置规则按优先级从高到低排列；用户自定义 fieldRules 优先级最高 */
+const BUILTIN_MOCK_RULES: BuiltinMockRule[] = [
+  {
+    pattern: /(^|_)(datetime|timestamp|date|time)($|_)|(^|_)(createdat|updatedat|createtime|updatetime|expiretime|birthday|deletedat|lastlogin|lastmodified)($|_)|(^|_)(created|updated|create|update|expire|deleted)_(at|time|date)($|_)/,
+    types: ['string', 'number'],
+    mock: (_name, type) => type === 'number' ? '@integer(1600000000,1800000000)' : '@datetime',
+  },
+  {
+    pattern: /(^|_)(id|uuid|guid)($|_)/,
+    types: ['string', 'number'],
+    mock: (_name, type) => type === 'number' ? '@integer(1,10000)' : '@guid',
+  },
+  {
+    pattern: /(^|_)(username|realname|nickname|fullname|author|creator|operator|handler|owner|user)($|_)/,
+    types: ['string'],
+    mock: '@cname',
+  },
+  {
+    pattern: /(^|_)(department|dept|org|organization)($|_)/,
+    types: ['string'],
+    mock: getRandomOneFromArr('财务部|研发部|产品部|设计部|技术部|测试部|运维部|品牌部|企划部|人事部'),
+  },
+  {
+    pattern: /(^|_)(province)($|_)/,
+    types: ['string'],
+    mock: '@province',
+  },
+  {
+    pattern: /(^|_)(city)($|_)/,
+    types: ['string'],
+    mock: '@city',
+  },
+  {
+    pattern: /(^|_)(county)($|_)/,
+    types: ['string'],
+    mock: '@county',
+  },
+  {
+    pattern: /(^|_)(area|region)($|_)/,
+    types: ['string'],
+    mock: '@city(true)',
+  },
+  {
+    pattern: /(^|_)(address|addr)($|_)/,
+    types: ['string'],
+    mock: '@county(true)',
+  },
+  {
+    pattern: /(^|_)(email|mail)($|_)/,
+    types: ['string'],
+    mock: '@email',
+  },
+  {
+    pattern: /(^|_)(phone|mobile|tel|telephone)($|_)/,
+    types: ['string'],
+    mock: '/1[3-9]\\d{9}/',
+  },
+  {
+    pattern: /(^|_)(url|link|avatar|img|image|pic|picture|icon|logo|thumbnail|cover|photo)($|_)/,
+    types: ['string'],
+    mock: '@image(200x100, @color, @color)',
+  },
+  {
+    pattern: /(^|_)(color|colour)($|_)/,
+    types: ['string'],
+    mock: '@color',
+  },
+  {
+    pattern: /(^|_)(ip|ipaddress|ipv4|ipv6)($|_)/,
+    types: ['string'],
+    mock: '@ip',
+  },
+  {
+    pattern: /(^|_)(description|desc|remark|content|summary|detail|note|message|msg|comment|intro)($|_)/,
+    types: ['string'],
+    mock: '@ctitle(10,50)',
+  },
+  {
+    pattern: /(^|_)(name|title|label)($|_)/,
+    types: ['string'],
+    mock: '@ctitle(5,10)',
+  },
+  {
+    pattern: /(^|_)(ratio|percent|rate|proportion)($|_)/,
+    types: ['number', 'string'],
+    mock: (_name, type) => type === 'number' ? '@float(0,1)' : '/^(?:0|1|0\\.\\d+)$/',
+  },
+  {
+    pattern: /(^|_)(count|counts|amount|total|sum|quantity|num)($|_)/,
+    types: ['number', 'string'],
+    mock: (_name, type) => type === 'number' ? '@integer(10,10000)' : '/^(?:[1-9]\\d{1,3}|10000)$/',
+  },
+  {
+    pattern: /(^|_)(size|limit|pagesize)($|_)/,
+    types: ['number', 'string'],
+    mock: (_name, type) => type === 'number' ? '@integer(10,50)' : '/^[1-9]\\d?$/',
+  },
+  {
+    pattern: /(^|_)(page|current|pageno|pagenum|pageindex)($|_)/,
+    types: ['number', 'string'],
+    mock: (_name, type) => type === 'number' ? '@integer(1,10)' : '/^(?:[1-9]|10)$/',
+  },
+  {
+    pattern: /(^|_)(price|cost|fee|balance|money|salary)($|_)/,
+    types: ['number', 'string'],
+    mock: (_name, type) => type === 'number' ? '@float(1,1000)' : '/^\\d{1,4}\\.\\d{1,2}$/',
+  },
+  {
+    pattern: /(^|_)(score|rating|grade)($|_)/,
+    types: ['number', 'string'],
+    mock: (_name, type) => type === 'number' ? '@integer(60,100)' : '/^\\d{2,3}$/',
+  },
+  {
+    pattern: /(^|_)(age)($|_)/,
+    types: ['number', 'string'],
+    mock: (_name, type) => type === 'number' ? '@integer(18,60)' : '/^\\d{2}$/',
+  },
+  {
+    pattern: /(^|_)(year)($|_)/,
+    types: ['number', 'string'],
+    mock: (_name, type) => type === 'number' ? '@integer(2000,2027)' : '/^20\\d{2}$/',
+  },
+  {
+    pattern: /(^|_)(sort|order|weight|priority|rank|index)($|_)/,
+    types: ['number', 'string'],
+    mock: (_name, type) => type === 'number' ? '@integer(1,100)' : '/^[1-9]\\d?$/',
+  },
+  {
+    pattern: /(^|_)(hour|hours|minute|minutes|second|seconds|sec|secs)($|_)/,
+    types: ['number', 'string'],
+    mock: (_name, type) => type === 'number' ? '@integer(0,300)' : '/^(?:[0-9]|[1-9]\\d|[12]\\d{2}|300)$/',
+  },
+  {
+    pattern: /(^|_)(distance|duration|height|width|length)($|_)/,
+    types: ['number', 'string'],
+    mock: (_name, type) => type === 'number' ? '@float(1,1000)' : '/^\\d{1,4}(\\.\\d{1,2})?$/',
+  },
+  {
+    pattern: /(^|_)(min|mins|max)($|_)/,
+    types: ['number', 'string'],
+    mock: (_name, type) => type === 'number' ? '@integer(0,300)' : '/^(?:[0-9]|[1-9]\\d|[12]\\d{2}|300)$/',
+  },
+  {
+    pattern: /(^|_)(status|state|level)($|_)/,
+    types: ['number', 'string'],
+    mock: (_name, type) => type === 'number' ? '@integer(0,3)' : '/^[0-3]$/',
+  },
+  {
+    pattern: /(^|_)(is|has|enabled|disabled|active|deleted|visible|success|valid|available|allow)($|_)/,
+    types: ['boolean'],
+    mock: '@boolean',
+  },
+]
 
 /** 获取简单数据类型的 mock */
 export function getFieldMockStr({ name, type, fieldRules }) {
-  const lowerCaseName = name.toLowerCase()
-  let mockStr = ''
-  let isCustome = false // 使用用户自定义规则
-  const customeMockStr = getCustomeMockStr(name, fieldRules)
-  // 处理用户自定义的 mock 规则
-  if (customeMockStr) {
-    mockStr = customeMockStr
-    isCustome = true
+  const customeMockStr = getCustomMockStr(name, fieldRules)
+  if (customeMockStr !== undefined && customeMockStr !== false)
+    return { mockStr: customeMockStr, isCustome: true }
+
+  const normalizedName = normalizeFieldName(name)
+  for (const rule of BUILTIN_MOCK_RULES) {
+    if (rule.types && !rule.types.includes(type))
+      continue
+    if (!rule.pattern.test(normalizedName))
+      continue
+    const mockStr = typeof rule.mock === 'function' ? rule.mock(normalizedName, type) : rule.mock
+    return { mockStr, isCustome: false }
   }
-  // 一些内置的 mock处理规则
-  else if (
-    lowerCaseName === 'timestamp'
-    || lowerCaseName === 'datetime'
-    || lowerCaseName === 'time'
-    || lowerCaseName === 'date'
-    || (type === 'string' && /(.*)Date|(.*)Time/.test(name))
-  ) {
-    mockStr = '@datetime' // 处理成日期
-  }
-  else if (/(.*)id$/.test(lowerCaseName)) {
-    mockStr = '@guid' // 处理成 id
-  }
-  else if (type === 'string' && /color/.test(lowerCaseName)) {
-    mockStr = '@color'
-  }
-  else if (type === 'string' && /province/.test(lowerCaseName)) {
-    mockStr = '@province'
-  }
-  else if (type === 'string' && /city/.test(lowerCaseName)) {
-    mockStr = '@city'
-  }
-  else if (type === 'string' && /county/.test(lowerCaseName)) {
-    mockStr = '@county'
-  }
-  else if (type === 'number' && /Ratio|Percent|Rate/.test(name)) {
-    mockStr = '@float(0,1)' // 比例
-  }
-  else if (type === 'number' && /Count|Amount/.test(lowerCaseName)) {
-    mockStr = '@integer(10,10000)' // 数量
-  }
-  else if (type === 'string' && /username/.test(lowerCaseName)) {
-    mockStr = '@cname'
-  }
-  else if (type === 'string' && /department/.test(lowerCaseName)) {
-    mockStr = getRandomOneFromArr('财务部|研发部|市场部|运维部|测试部')
-  }
-  else if (type === 'string' && /url|link|avatar/.test(lowerCaseName)) {
-    mockStr = '@image(200x100, @color, @color)' // 生成一张图片地址
-  }
-  else if (type === 'string' && /phone/.test(lowerCaseName)) {
-    mockStr = '@integer(13100000000,18999999999)' // 电话号码
-  }
-  else if (type === 'string' && /email/.test(lowerCaseName)) {
-    mockStr = '@email' // 邮箱
-  }
-  else if (type === 'string' && /name|title/.test(lowerCaseName)) {
-    mockStr = '@ctitle(5,10)'
-  }
+
   // 根据类型简单处理
-  else if (type === 'number') {
-    mockStr = '@integer(3,1000)'
-  }
-  else if (type === 'string') {
-    mockStr = '@string(5,50)'
-  }
-  else if (type === 'boolean') {
-    mockStr = '@boolean'
-  }
-  else if (type === 'any' || type === 'File') {
-    mockStr = ''
-  }
-  else {
-    log.warn('未处理的类型？')
-    mockStr = '@string(5,50)'
-  }
-  return {
-    mockStr,
-    isCustome,
-  }
+  if (type === 'number')
+    return { mockStr: '@integer(3,1000)', isCustome: false }
+  if (type === 'string')
+    return { mockStr: '@string(5,50)', isCustome: false }
+  if (type === 'boolean')
+    return { mockStr: '@boolean', isCustome: false }
+  return { mockStr: '', isCustome: false }
 }
 
 /** 用户自定义的 mock 规则 */
-export function getCustomeMockStr(name, fieldRules) {
+export function getCustomMockStr(name, fieldRules) {
   // 不存在用户自定义的 mock 规则
-  if (!fieldRules || !Object.keys(fieldRules).length) {
+  if (!fieldRules || !Object.keys(fieldRules).length)
     return false
-  }
 
   const findRule = Object.keys(fieldRules).find((rule) => {
-    let matched = false
-    // 正则 '/url/': 'Mock.mock("@url")'
-    if (rule.startsWith('/') && rule.endsWith('/')) {
-      const reg = new RegExp(rule.replace(/\//g, ''))
-      reg.test(name) && (matched = true)
+    // 正则 '/url/' 或 '/url/i'
+    if (rule.startsWith('/')) {
+      const lastSlash = rule.lastIndexOf('/')
+      if (lastSlash > 0) {
+        try {
+          return new RegExp(rule.slice(1, lastSlash), rule.slice(lastSlash + 1)).test(name)
+        }
+        catch {
+          return false
+        }
+      }
     }
-    // 完全匹配  'userName':'@cname'
-    else if (rule === name) {
-      matched = true
-    }
-    return matched
+    // 完全匹配 'userName': '@cname'
+    return rule === name
   })
-  if (findRule) {
-    const res = fieldRules[findRule] || ''
-    // 如果是字符串,加个引号,
-    if (typeof res === 'string') {
-      return `\'${res}\'`
-    }
-    // 其它情况（数字，正则，函数），直接返回
-    return res
-  }
+  if (findRule === undefined)
+    return undefined
+
+  const res = fieldRules[findRule]
+  // 字符串加引号并转义，其它情况（数字，正则，函数）直接返回
+  if (typeof res === 'string')
+    return `'${res.replace(/\\/g, '\\\\').replace(/'/g, '\\\'')}'`
+  return res
 }
 
 /**

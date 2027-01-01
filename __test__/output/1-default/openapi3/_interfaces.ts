@@ -3,7 +3,7 @@
 export interface ApiResponseComPageToDoEventResp {
   code?: number
   data?: ComPageToDoEventResp
-  timestamp?: string
+  timestamp?: number
 }
 export interface ApiResponseMapStringObject {
   code?: number
@@ -13,7 +13,7 @@ export interface ApiResponseObject {
   code?: number
   data?: any
   success?: boolean
-  timestamp?: string
+  timestamp?: number
 }
 export interface ApiResponseUserResp {
   code?: number
@@ -30,8 +30,8 @@ export interface CommentInfo {
 }
 export interface ComPageToDoEventResp {
   records?: ToDoEventResp[]
-  size?: string
-  total?: string
+  size?: number
+  total?: number
 }
 export interface EdgeComposition {
   allOfProp?: EdgeCompositionAllOfProp
@@ -79,6 +79,84 @@ export interface EdgeCompositionFormats {
   legacyVal?: string
   passwordVal?: string
   timeVal?: string
+  typeBooleanNoFormat?: boolean
+  typeBooleanNoFormat_Enabled?: boolean
+  typeBooleanNoFormat_Valid?: boolean
+  typeIntegerFormatInt8?: number
+  typeIntegerFormatInt16?: number
+  typeIntegerFormatInt32?: number
+  typeIntegerFormatInt64?: number
+  typeIntegerFormatUint32?: number
+  typeIntegerFormatUint64?: number
+  typeIntegerNoFormat?: number
+  typeNumberFormatCustom?: number
+  typeNumberFormatDecimal?: number
+  typeNumberFormatDecimal128?: number
+  typeNumberFormatDouble?: number
+  typeNumberFormatFloat?: number
+  typeNumberFormatInt64?: number
+  typeNumberNoFormat?: number
+  typeNumberNoFormat_Age?: number
+  typeNumberNoFormat_Count?: number
+  typeNumberNoFormat_Distance?: number
+  typeNumberNoFormat_Hour?: number
+  typeNumberNoFormat_Id?: number
+  typeNumberNoFormat_Max?: number
+  typeNumberNoFormat_Min?: number
+  typeNumberNoFormat_Minute?: number
+  typeNumberNoFormat_Page?: number
+  typeNumberNoFormat_Price?: number
+  typeNumberNoFormat_Ratio?: number
+  typeNumberNoFormat_Score?: number
+  typeNumberNoFormat_Second?: number
+  typeNumberNoFormat_Size?: number
+  typeNumberNoFormat_Sort?: number
+  typeNumberNoFormat_Status?: number
+  typeNumberNoFormat_Timestamp?: number
+  typeNumberNoFormat_Year?: number
+  typeStringFormatBinary?: File
+  typeStringFormatByte?: string
+  typeStringFormatCustom?: string
+  typeStringFormatDate?: string
+  typeStringFormatDateTime?: string
+  typeStringFormatDecimal?: string
+  typeStringFormatDouble?: string
+  typeStringFormatEmail?: string
+  typeStringFormatHostname?: string
+  typeStringFormatInt64?: string
+  typeStringFormatIpv4?: string
+  typeStringFormatPassword?: string
+  typeStringFormatTime?: string
+  typeStringFormatUint64?: string
+  typeStringFormatUri?: string
+  typeStringFormatUrl?: string
+  typeStringFormatUuid?: string
+  typeStringNoFormat?: string
+  typeStringNoFormat_Address?: string
+  typeStringNoFormat_Area?: string
+  typeStringNoFormat_Avatar?: string
+  typeStringNoFormat_City?: string
+  typeStringNoFormat_Color?: string
+  typeStringNoFormat_Count?: string
+  typeStringNoFormat_CreatedAt?: string
+  typeStringNoFormat_Department?: string
+  typeStringNoFormat_Description?: string
+  typeStringNoFormat_Distance?: string
+  typeStringNoFormat_Email?: string
+  typeStringNoFormat_Hour?: string
+  typeStringNoFormat_Id?: string
+  typeStringNoFormat_Ip?: string
+  typeStringNoFormat_Max?: string
+  typeStringNoFormat_Org?: string
+  typeStringNoFormat_Organization?: string
+  typeStringNoFormat_OrgName?: string
+  typeStringNoFormat_Phone?: string
+  typeStringNoFormat_Province?: string
+  typeStringNoFormat_Ratio?: string
+  typeStringNoFormat_Status?: string
+  typeStringNoFormat_Title?: string
+  typeStringNoFormat_Username?: string
+  typeStringNoFormat_Uuid?: string
   unknownFormatVal?: string
   uuidVal?: string
   /** @writeonly */
@@ -99,10 +177,10 @@ export interface EventInfo {
   owners?: UserNamePair[]
   snapshot?: ToDoDO
   type?: string
-  userId?: string
+  userId?: number
 }
 export interface Ext1ExternalInner {
-  extCode?: string
+  extCode?: number
 }
 export interface Ext1ExternalLeaf {
   extName?: string
@@ -125,11 +203,11 @@ export interface ForwardInfo {
   type?: string
 }
 export interface RecommendBusinessPlanDTO {
-  distance?: string
+  distance?: number
   handlerName?: string
   maxCount?: number
   planDate?: string
-  tenantId?: string
+  tenantId?: number
 }
 export interface SpecialCommentResp {
   /** 内容：转办-#转办说明和附件{content,attaches} 评论-#评论内容和附件{content,attaches} 单人（关闭、完成、重启）-#操作对象id和姓名{userId,userName} 整体-无 */
@@ -140,7 +218,7 @@ export interface ToDoDO {
   created?: string
   deadline?: string
   extra?: ToDoExtraInfo
-  id?: string
+  id?: number
   isNotice?: boolean
   priority?: number
   state?: 'OPENING' | 'FINISHED' | 'CLOSED'
@@ -151,7 +229,7 @@ export interface ToDoEventResp {
   /** 创建事件 */
   created?: string
   /** 事件ID */
-  id?: string
+  id?: number
   /** 事件类型: CREATED-创建，CREATED_SUB-创建子待办，FORWARD-转办，UPDATED-更新，FINISHED-完成，REOPENED-重启，COMMENTED-评论，DELETED-删除，CLOSED-关闭 */
   identifier?: 'CREATED' | 'FORWARDED' | 'CLOSED'
   /** 操作人姓名 */
@@ -168,7 +246,7 @@ export interface ToDoOwner {
   /** 待办状态 */
   toDoState?: 'OPENING' | 'FINISHED' | 'CLOSED'
   /** 用户ID */
-  userId?: string
+  userId?: number
   /** 用户姓名 */
   userName?: string
 }
@@ -180,13 +258,13 @@ export interface UploadResult {
   url?: string
 }
 export interface UserNamePair {
-  userId?: string
+  userId?: number
   userName?: string
 }
 export interface UserResp {
   extra?: string | number
   /** 主键 */
-  id?: string
+  id?: number
   /** 姓名 */
   name?: string
   status?: 'ACTIVE' | 'DISABLED'

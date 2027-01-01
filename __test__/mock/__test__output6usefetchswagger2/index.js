@@ -65,7 +65,7 @@ export const sampleOutputBooleanGet = () => Mock.mock('@boolean')
 export const sampleOutputEmptyGet = () => Mock.mock('')
 
 /** 出参为 integer/int64，按 type 映射为 number */
-export const sampleOutputInt64Get = () => Mock.mock('@string(5,50)')
+export const sampleOutputInt64Get = () => Mock.mock('@integer(3,1000)')
 
 /** 出参为基础类型 number */
 export const sampleOutputNumberGet = () => Mock.mock('@integer(3,1000)')

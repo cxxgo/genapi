@@ -42,7 +42,7 @@ export async function writeMockApi(apiGroup: IApiGroup[], { absOutputDir, fieldR
         }
         else {
           const { isCustome, mockStr } = getFieldMockStr({ name, type: branch.type || 'any', fieldRules })
-          _outputInterface = isCustome ? mockStr : `\'${mockStr}\'`
+          _outputInterface = isCustome || (typeof mockStr === 'string' && mockStr.startsWith('/')) ? mockStr : `\'${mockStr}\'`
         }
       }
 

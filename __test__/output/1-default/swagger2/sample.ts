@@ -68,7 +68,7 @@ export function sampleOutputEmptyGet(config?: any): Promise<any> {
 }
 
 /** 出参为 integer/int64，按 type 映射为 number */
-export function sampleOutputInt64Get(config?: any): Promise<string> {
+export function sampleOutputInt64Get(config?: any): Promise<number> {
   return request.get('/api/sample/output-int64', undefined, config)
 }
 
@@ -96,7 +96,7 @@ export function samplePrimitiveParamsGet(
   data: {
     createdAt?: string
     enabled?: boolean
-    id?: string
+    id?: number
     keyword?: string
     ratio?: number
     status?:

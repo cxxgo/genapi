@@ -1,5 +1,5 @@
 import type { IInterface } from '../types'
-import { simpleTypeMap, toInterfaceName } from '../utils'
+import { isBasicTypeName, toInterfaceName } from '../utils'
 import { SchemaResolver } from './normalize/schema'
 
 type TypeMap = Record<string, string>
@@ -15,7 +15,7 @@ export function handleInterface(schemas: Record<string, any>, customerTypeMap?: 
   const defs: IInterface[] = []
   Object.keys(schemas || {}).forEach((key) => {
     const interfaceName = toInterfaceName(key)
-    if (!interfaceName || simpleTypeMap(interfaceName, typeMap))
+    if (!interfaceName || isBasicTypeName(interfaceName, typeMap))
       return
     const modal = resolver.buildInterface(interfaceName, schemas[key] || {})
     if (modal)

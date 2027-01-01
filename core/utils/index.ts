@@ -219,53 +219,73 @@ export function hasChinese(str) {
   return /[\u4E00-\u9FA5]+/.test(str)
 }
 
-/**
- * 类型映射
- * @param origintype 接口文档中的类型
- * @param customerMap 自定义映射
- */
-export function simpleTypeMap(origintype, customerMap?: { [key: string]: string }) {
-  const defaultTypeEnum = {
-    'integer': 'number',
-    'float': 'number',
-    'string': 'string',
-    'long': 'string',
-    'boolean': 'boolean',
-    'Boolean': 'boolean',
-    'number': 'number',
-    // array: '[]',
-    'Object': 'any',
-    'object': 'any',
-    'double': 'string',
-    'Int64': 'string',
-    'int64': 'string',
-    'Int32': 'number',
-    'int32': 'number',
-    'String': 'string',
-    'date-time': 'string',
-    'Date': 'string',
-    'date': 'string',
-    'time': 'string',
-    'file': 'File',
-    'binary': 'File',
-    'byte': 'string',
-    'uuid': 'string',
-    'email': 'string',
-    'password': 'string',
-    'decimal': 'string',
-    'int8': 'number',
-    'int16': 'number',
-    'uint32': 'number',
-    'uint64': 'string',
-    // "properties": {
-    //   "uri": { "type": "string", "format": "uri" },
-    //   "url": { "type": "string", "format": "url" },
-    // },
-    'uri': 'string',
-    'url': 'string',
-  }
-  const typeEnum = Object.assign({}, defaultTypeEnum, customerMap || {})
-  return typeEnum[origintype] || ''
+/** OpenAPI type（含 Swagger 2 的 file 与历史大小写别名）→ TS 类型 */
+const BASIC_TYPE_MAP = {
+  integer: 'number',
+  number: 'number',
+  string: 'string',
+  String: 'string',
+  boolean: 'boolean',
+  Boolean: 'boolean',
+  object: 'any',
+  Object: 'any',
+  file: 'File',
+}
+
+/** 会覆盖 type 的字符串/文件类 format */
+const STRING_FORMAT_MAP = {
+  'date': 'string',
+  'Date': 'string',
+  'date-time': 'string',
+  'time': 'string',
+  'byte': 'string',
+  'binary': 'File',
+  'uuid': 'string',
+  'email': 'string',
+  'password': 'string',
+  'uri': 'string',
+  'url': 'string',
+  'hostname': 'string',
+  'ipv4': 'string',
+  'ipv6': 'string',
+}
+
+/** 数值类 format 不覆盖 type，但仍属于已知基础类型名（避免被当成 interface） */
+const NUMERIC_FORMAT_NAMES = new Set([
+  'int8',
+  'int16',
+  'int32',
+  'Int32',
+  'int64',
+  'Int64',
+  'uint32',
+  'uint64',
+  'long',
+  'float',
+  'double',
+  'decimal',
+  'decimal128',
+])
+
+function getCustomType(name: string, customerMap?: { [key: string]: string }) {
+  if (customerMap && Object.prototype.hasOwnProperty.call(customerMap, name))
+    return customerMap[name]
+  return ''
+}
+
+/** 按 OpenAPI type 映射 TS 类型，自定义 typeMap 优先 */
+export function mapBasicType(type, customerMap?: { [key: string]: string }) {
+  return getCustomType(type, customerMap) || BASIC_TYPE_MAP[type] || ''
+}
+
+/** 按 format 映射 TS 类型（仅字符串/文件类 format 生效），自定义 typeMap 优先 */
+export function mapFormatType(format, customerMap?: { [key: string]: string }) {
+  return getCustomType(format, customerMap) || STRING_FORMAT_MAP[format] || ''
+}
+
+/** 判断 schema 名称是否为基础类型或格式名，避免误生成 interface */
+export function isBasicTypeName(name, customerMap?: { [key: string]: string }) {
+  return Boolean(mapBasicType(name, customerMap) || mapFormatType(name, customerMap) || NUMERIC_FORMAT_NAMES.has(name))
 }
 
 export function isJsType(type) {

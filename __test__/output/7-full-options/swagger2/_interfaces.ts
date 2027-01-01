@@ -3,7 +3,56 @@
 export interface ApiResponseObject {
   code?: string
   data?: any
+  mockRules?: ApiResponseObjectMockRules
   timestamp?: number
+}
+export interface ApiResponseObjectMockRules {
+  typeBooleanNoFormat_Enabled?: boolean
+  typeBooleanNoFormat_Valid?: boolean
+  typeNumberNoFormat_Age?: number
+  typeNumberNoFormat_Count?: number
+  typeNumberNoFormat_Distance?: number
+  typeNumberNoFormat_Hour?: number
+  typeNumberNoFormat_Id?: number
+  typeNumberNoFormat_Max?: number
+  typeNumberNoFormat_Min?: number
+  typeNumberNoFormat_Minute?: number
+  typeNumberNoFormat_Page?: number
+  typeNumberNoFormat_Price?: number
+  typeNumberNoFormat_Ratio?: number
+  typeNumberNoFormat_Score?: number
+  typeNumberNoFormat_Second?: number
+  typeNumberNoFormat_Size?: number
+  typeNumberNoFormat_Sort?: number
+  typeNumberNoFormat_Status?: number
+  typeNumberNoFormat_Timestamp?: number
+  typeNumberNoFormat_Year?: number
+  typeStringNoFormat_Address?: string
+  typeStringNoFormat_Area?: string
+  typeStringNoFormat_Avatar?: string
+  typeStringNoFormat_City?: string
+  typeStringNoFormat_Color?: string
+  typeStringNoFormat_Count?: string
+  typeStringNoFormat_County?: string
+  typeStringNoFormat_CreatedAt?: string
+  typeStringNoFormat_Department?: string
+  typeStringNoFormat_Description?: string
+  typeStringNoFormat_Distance?: string
+  typeStringNoFormat_Email?: string
+  typeStringNoFormat_Hour?: string
+  typeStringNoFormat_Id?: string
+  typeStringNoFormat_Ip?: string
+  typeStringNoFormat_Max?: string
+  typeStringNoFormat_Org?: string
+  typeStringNoFormat_Organization?: string
+  typeStringNoFormat_OrgName?: string
+  typeStringNoFormat_Phone?: string
+  typeStringNoFormat_Province?: string
+  typeStringNoFormat_Ratio?: string
+  typeStringNoFormat_Status?: string
+  typeStringNoFormat_Title?: string
+  typeStringNoFormat_Username?: string
+  typeStringNoFormat_Uuid?: string
 }
 export interface HappyPlanAddCustomerListReq {
   /** 机器人类型 */

@@ -23,7 +23,7 @@ export function emoCenterApiEnterpriseListGet(data: {
 }
 
 /** DELETE 请求，入参为单个 in path（int64） */
-export function emoCenterApiV1TastyWorkHistoryIdDelete(data: { id?: string }): Promise<ApiResponseBoolean> {
+export function emoCenterApiV1TastyWorkHistoryIdDelete(data: { id?: number }): Promise<ApiResponseBoolean> {
   const { id } = data
   return myRequest.delete(`/emo-center/api/v1/tasty/work-history/${id}`)
 }
@@ -35,7 +35,7 @@ export function emoCenterAuthExecutePut(data: any): Promise<ApiResponseVoid> {
 
 /** 入参为 int64 query，出参是数组 */
 export function emoCenterEffectiveDeptGet(data: {
-  platformEnterpriseId?: string
+  platformEnterpriseId?: number
 }): Promise<EarthDeptMetaRespeFanHuiMoXing[]> {
   return myRequest.get('/api/emo-center/effective/dept', data)
 }
@@ -129,7 +129,7 @@ export function sampleOutputEmptyGet(): Promise<any> {
 }
 
 /** 出参为 integer/int64，按 type 映射为 number */
-export function sampleOutputInt64Get(): Promise<string> {
+export function sampleOutputInt64Get(): Promise<number> {
   return myRequest.get('/api/sample/output-int64')
 }
 
@@ -153,7 +153,7 @@ export function samplePathBodyIdPost(data: { id?: string; req?: HappyPlanAddCust
 export function samplePrimitiveParamsGet(data: {
   createdAt?: string
   enabled?: boolean
-  id?: string
+  id?: number
   keyword?: string
   ratio?: number
   status?:
