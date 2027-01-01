@@ -29,8 +29,8 @@ export async function createMockServer(mockConfig: IMock, allApiData: IParsered[
   const server = http.createServer()
 
   server.on('request', async (req, res) => {
-    const _url = req.url.split('?')[0]
-    const _method = req.method
+    const _url = (req.url || '').split('?')[0]
+    const _method = req.method || ''
 
     // 访问首页
     if (_url === '/') {
@@ -52,7 +52,7 @@ export async function createMockServer(mockConfig: IMock, allApiData: IParsered[
         'Access-Control-Allow-Methods': '*',
       })
 
-      const matched = findMockRoute(routes, req.url, _method)
+      const matched = findMockRoute(routes, req.url || '', _method)
       if (matched) {
         try {
           const { stationFlag, outputInterface, outputType } = matched

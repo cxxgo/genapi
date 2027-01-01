@@ -1,9 +1,10 @@
+import type { ServerResponse } from 'node:http'
 import type { IMock, IParsered } from '../../types'
 import { renderToString } from 'vue/server-renderer'
 import { createApp } from './app'
 
 /** ssr 服务 */
-export function ssrServer(allApiData: IParsered[], mockConfig: IMock, res) {
+export function ssrServer(allApiData: IParsered[], mockConfig: IMock, res: ServerResponse) {
   res.writeHead(200, {
     'Content-Type': 'text/html',
   })

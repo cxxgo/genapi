@@ -14,7 +14,7 @@ export async function writeMockApi(apiGroup: IApiGroup[], { absOutputDir, fieldR
   for (const item of apiGroup) {
     const fileName = item.fileName
     let apiStr = ''
-    let fileUsedInterface = [] // 当前文件用到的 interface
+    let fileUsedInterface: string[] = [] // 当前文件用到的 interface
 
     sortByName(item.apis, 'name').forEach((api) => {
       const { name, summary, outputInterface, outputType } = api

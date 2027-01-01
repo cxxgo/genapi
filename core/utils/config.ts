@@ -1,4 +1,4 @@
-import type { UserConfig } from '../types'
+import type { IApiStation, UserConfig } from '../types'
 import fs from 'node:fs'
 import { loadConfig as unconfigLoad } from 'unconfig'
 import { DEFAULT_CONFIG_PATH } from '../constant'
@@ -60,7 +60,7 @@ export async function loadUserConfig(optionConfig?: string, target: 'api' | 'moc
   if (!config.apiList.length) {
     throw new Error(`没有需要生成的${subject}：apiList 为空，请至少配置一个接口文档站点`)
   }
-  if (config.apiList.every(item => item.gen === false)) {
+  if (config.apiList.every((item: IApiStation) => item.gen === false)) {
     throw new Error(`没有需要生成的${subject}：apiList 中所有站点均设置了 gen: false，请至少为一个站点配置 gen: true`)
   }
   return config

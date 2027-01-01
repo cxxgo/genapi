@@ -1,4 +1,4 @@
-import type { IApiGroup, IApiModel, IInterface } from '../types'
+import type { FileNameFnParam, IApiGroup, IApiModel, IInterface } from '../types'
 import { exec } from 'node:child_process'
 import fs from 'node:fs'
 import net from 'node:net'
@@ -69,7 +69,7 @@ const jsKeyWords = [
  * "/abc/def/{taskId}"   => `/abc/def/${taskId}`
  * "/api/abc-defg/v1/{type}/list/filter"  => `/api/abc-defg/v1/${type}/list/filter`
  */
-export function getUrl(url) {
+export function getUrl(url: string) {
   return url.replace(/\{/g, '${')
 }
 
@@ -110,7 +110,7 @@ export function getApiName(url: string, method: string) {
 }
 
 /** 获取接口所属文件名称 */
-export function getFileName(data: { url: string, originUrl: string, userFileName: string | Function }) {
+export function getFileName(data: { url: string, originUrl: string, userFileName?: string | ((data: FileNameFnParam) => string) }) {
   const { url, userFileName, originUrl } = data
   // 默认的文件名称生成规则, 如 /api/user-center/create 处理成 userCenter
   const defaultFileName = getDefaultFileName(originUrl)
@@ -139,7 +139,7 @@ export function getDefaultFileName(originUrl: string) {
 /**
  * 获取接口方法
  */
-export function getMethod(obj) {
+export function getMethod(obj: Record<string, any>) {
   const methods = [
     'get',
     'post',
@@ -164,13 +164,13 @@ export function getMethod(obj) {
  * 处理一些奇奇怪怪的 interface 或 入参 name，去除特殊字符，并将中文转英文
  * 如： ApiResponse«List«我的数据对象GroupResp«long»»»， 将被处理成 ApiResponseWoDeShuJuDuiXiangGroupRespLong
  */
-export function handleWeirdName(originKey) {
+export function handleWeirdName(originKey: string) {
   if (!originKey || !originKey.trim())
     return ''
 
   let str = originKey
     .replace(/\s/g, '') // 去除所有空格
-    .replace(/«([a-z])/gi, (match, char) => `/${char.toUpperCase()}`) // «后字母转大写
+    .replace(/«([a-z])/gi, (_match: string, char: string) => `/${char.toUpperCase()}`) // «后字母转大写
 
   // 汉字转拼音 历史消息=>LiShiXiaoXi
   if (hasChinese(str)) {
@@ -210,17 +210,17 @@ export function handleDescription(desc?: string) {
 }
 
 /** 首字母大写 */
-export function upperCaseFirstLetter(str) {
+export function upperCaseFirstLetter(str: string) {
   return str.slice(0, 1).toUpperCase() + str.slice(1)
 }
 
 /** 判断字符串是否包含中文 */
-export function hasChinese(str) {
+export function hasChinese(str: string) {
   return /[\u4E00-\u9FA5]+/.test(str)
 }
 
 /** OpenAPI type（含 Swagger 2 的 file 与历史大小写别名）→ TS 类型 */
-const BASIC_TYPE_MAP = {
+const BASIC_TYPE_MAP: Record<string, string> = {
   integer: 'number',
   number: 'number',
   string: 'string',
@@ -233,7 +233,7 @@ const BASIC_TYPE_MAP = {
 }
 
 /** 会覆盖 type 的字符串/文件类 format */
-const STRING_FORMAT_MAP = {
+const STRING_FORMAT_MAP: Record<string, string> = {
   'date': 'string',
   'Date': 'string',
   'date-time': 'string',
@@ -274,21 +274,21 @@ function getCustomType(name: string, customerMap?: { [key: string]: string }) {
 }
 
 /** 按 OpenAPI type 映射 TS 类型，自定义 typeMap 优先 */
-export function mapBasicType(type, customerMap?: { [key: string]: string }) {
+export function mapBasicType(type: string, customerMap?: { [key: string]: string }) {
   return getCustomType(type, customerMap) || BASIC_TYPE_MAP[type] || ''
 }
 
 /** 按 format 映射 TS 类型（仅字符串/文件类 format 生效），自定义 typeMap 优先 */
-export function mapFormatType(format, customerMap?: { [key: string]: string }) {
+export function mapFormatType(format: string, customerMap?: { [key: string]: string }) {
   return getCustomType(format, customerMap) || STRING_FORMAT_MAP[format] || ''
 }
 
 /** 判断 schema 名称是否为基础类型或格式名，避免误生成 interface */
-export function isBasicTypeName(name, customerMap?: { [key: string]: string }) {
+export function isBasicTypeName(name: string, customerMap?: { [key: string]: string }) {
   return Boolean(mapBasicType(name, customerMap) || mapFormatType(name, customerMap) || NUMERIC_FORMAT_NAMES.has(name))
 }
 
-export function isJsType(type) {
+export function isJsType(type: string) {
   return ['number', 'string', 'boolean', 'object', 'File'].includes(type)
 }
 
@@ -351,7 +351,7 @@ export async function writeAndPrettify(data: { targetFile: string, content: stri
 }
 
 /** 判断端口是否被占用, 如果占用，返回新的可用端口号 */
-export function portIsOccupied(port) {
+export function portIsOccupied(port: number): Promise<number> {
   const server = net.createServer().listen(port)
   return new Promise((resolve, reject) => {
     server.on('listening', () => {
@@ -393,7 +393,9 @@ export function getRunEnv() {
 }
 
 export function sortByName<T>(arr: T[], key?: string): T[] {
-  return key ? arr.sort((a, b) => mixedTypeCompare(a[key], b[key])) : arr.sort((a, b) => mixedTypeCompare(a, b))
+  return key
+    ? arr.sort((a, b) => mixedTypeCompare((a as Record<string, any>)[key], (b as Record<string, any>)[key]))
+    : arr.sort((a, b) => mixedTypeCompare(a, b))
 }
 
 export function mixedTypeCompare(a: any, b: any) {

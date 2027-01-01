@@ -1,4 +1,4 @@
-import type { IInterface } from '../types'
+import type { IInterface, IMock } from '../types'
 import type { IMockBranch } from './mockTypeUtils'
 import path from 'node:path'
 import { isExistInterface, sortByName, writeAndPrettify } from '../utils'
@@ -7,7 +7,7 @@ import { pickMockBranch } from './mockTypeUtils'
 import { getFieldMockStr } from './mockUtils'
 
 /** interface 写入 */
-export async function writeMockInterface(interfaces: IInterface[], { outputDir, cmd = false, fieldRules }) {
+export async function writeMockInterface(interfaces: IInterface[], { outputDir, cmd = false, fieldRules }: { outputDir: string, cmd?: boolean, fieldRules?: IMock['fieldRules'] }) {
   const validNames = new Set(interfaces.map(item => item.name))
   let str = cmd ? '' : 'import Mock from "better-mock"\n'
   sortByName(interfaces, 'name').forEach((item) => {
@@ -71,8 +71,8 @@ export async function writeMockInterface(interfaces: IInterface[], { outputDir, 
  */
 function getInterfaceMock(
   model: IInterface,
-  fieldRules,
-  parentInterface,
+  fieldRules: IMock['fieldRules'],
+  parentInterface: string,
   allInterfaces: IInterface[],
   validNames: Set<string>,
   depth = 0,
@@ -122,7 +122,7 @@ function getInterfaceMock(
         isCode = true
       }
       else {
-        const { mockStr, isCustome } = getFieldMockStr({ name, type: branch.type, fieldRules })
+        const { mockStr, isCustome } = getFieldMockStr({ name, type: branch.type || 'any', fieldRules })
         _mockStr = mockStr
         _isCustome = isCustome
         if (typeof mockStr === 'string' && mockStr.startsWith('/'))
@@ -150,7 +150,7 @@ function getInterfaceMock(
 }
 
 /** 把联合/map 内部表达式转成合法的 mock 代码片段 */
-export function getBranchMock(expr: string, fieldRules, validNames: Set<string>, depth = 0): string {
+export function getBranchMock(expr: string, fieldRules: IMock['fieldRules'], validNames: Set<string>, depth = 0): string {
   if (depth > 4)
     return '\'\''
   const branch: IMockBranch = pickMockBranch(expr, validNames)
@@ -165,8 +165,8 @@ export function getBranchMock(expr: string, fieldRules, validNames: Set<string>,
   if (branch.kind === 'primitive') {
     if (branch.type === 'object')
       return '{}'
-    const { mockStr, isCustome } = getFieldMockStr({ name: 'value', type: branch.type, fieldRules })
-    if (isCustome || mockStr.startsWith('/'))
+    const { mockStr, isCustome } = getFieldMockStr({ name: 'value', type: branch.type || 'any', fieldRules })
+    if (isCustome || (typeof mockStr === 'string' && mockStr.startsWith('/')))
       return mockStr
     return mockStr ? `'${mockStr}'` : '\'\''
   }

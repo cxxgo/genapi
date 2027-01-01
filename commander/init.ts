@@ -6,9 +6,10 @@ import { apiConfigTpl_ts } from './template'
 
 /**
  * 初始化配置文件
- * @param options 初始化选项，force 为 true 时强制覆盖本地配置文件
+ * @param options 初始化选项
+ * @param options.force 为 true 时强制覆盖本地配置文件
  */
-export async function init(options) {
+export async function init(options: { force?: boolean }) {
   const configFilePath = DEFAULT_CONFIG_PATH.ts
 
   try {
@@ -26,7 +27,7 @@ export async function init(options) {
 }
 
 /** 将 apiconfig 写入到本地 */
-async function writeConfigFile(configFilePath) {
+async function writeConfigFile(configFilePath: string) {
   try {
     await writeAndPrettify({ targetFile: configFilePath, content: apiConfigTpl_ts })
     log.success('配置文件创建成功')

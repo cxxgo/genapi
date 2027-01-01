@@ -17,7 +17,7 @@ export async function mockServer(options: {
       loadingText: 'mock 数据生成中',
       errorText: 'mock数据生成失败',
     })
-    await genMock(allApiData, config.mock, {
+    await genMock(allApiData, config.mock || {}, {
       showStatus: false,
       successText: 'mock 数据生成成功',
       errorText: 'mock数据生成失败',

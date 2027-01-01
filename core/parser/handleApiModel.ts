@@ -153,7 +153,11 @@ function getRequestBodyParams(
 }
 
 /** 判断某个接口是否需要生成 */
-function needGen({ exclude, include, apiPath }) {
+function needGen({ exclude, include, apiPath }: {
+  exclude?: IApiStation['exclude']
+  include?: IApiStation['include']
+  apiPath: string
+}) {
   const excludeArr = exclude ? (Array.isArray(exclude) ? exclude : [exclude]) : []
   const includeArr = include ? (Array.isArray(include) ? include : [include]) : []
   const hasExclude = excludeArr.length > 0

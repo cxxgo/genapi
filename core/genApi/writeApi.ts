@@ -40,7 +40,8 @@ export async function writeApi(
       )
 
       const paramGroups = buildParamGroups(parameters)
-      const apiBodyStr = apiBody(createApiBodyContext({
+      // eslint-disable-next-line ts/no-use-before-define
+      const apiBodyStr = (apiBody || defaultApiBody)(createApiBodyContext({
         name,
         url,
         originUrl,

@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 /** 清空某个目录下所有的文件/文件夹 */
-export function cleanDir(folderPath) {
+export function cleanDir(folderPath: string) {
   // 判断文件夹是否存在
   if (fs.existsSync(folderPath)) {
     fs.readdirSync(folderPath).forEach((file, index, arr) => {

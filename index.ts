@@ -11,5 +11,5 @@ interface IDefineConfig {
   version: string
 }
 export async function defineConfig(config: UserConfig | ((data: IDefineConfig) => UserConfig) | ((data: IDefineConfig) => Promise<UserConfig>) | Promise<UserConfig>) {
-  return typeof config === 'function' ? await config({ version: process.env.genapiVersion }) : config
+  return typeof config === 'function' ? await config({ version: process.env.genapiVersion || '' }) : config
 }

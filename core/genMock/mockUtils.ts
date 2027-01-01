@@ -1,3 +1,4 @@
+import type { IMock } from '../types'
 import path from 'node:path'
 import { getRunEnv } from '../utils/index'
 
@@ -172,7 +173,7 @@ const BUILTIN_MOCK_RULES: BuiltinMockRule[] = [
 ]
 
 /** 获取简单数据类型的 mock */
-export function getFieldMockStr({ name, type, fieldRules }) {
+export function getFieldMockStr({ name, type, fieldRules }: { name: string, type: string, fieldRules?: IMock['fieldRules'] }) {
   const customeMockStr = getCustomMockStr(name, fieldRules)
   if (customeMockStr !== undefined && customeMockStr !== false)
     return { mockStr: customeMockStr, isCustome: true }
@@ -198,7 +199,7 @@ export function getFieldMockStr({ name, type, fieldRules }) {
 }
 
 /** 用户自定义的 mock 规则 */
-export function getCustomMockStr(name, fieldRules) {
+export function getCustomMockStr(name: string, fieldRules?: IMock['fieldRules']) {
   // 不存在用户自定义的 mock 规则
   if (!fieldRules || !Object.keys(fieldRules).length)
     return false
@@ -234,7 +235,7 @@ export function getCustomMockStr(name, fieldRules) {
  * @param str 竖线分隔的字符串，如： 'FORWARD|REPLY|'
  * @return 正则： /FORWARD|REPLY|/
  */
-function getRandomOneFromArr(str) {
+function getRandomOneFromArr(str: string) {
   return `/${str}/`
 }
 
