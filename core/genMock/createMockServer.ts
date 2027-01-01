@@ -37,7 +37,7 @@ export async function createMockServer(mockConfig: IMock, allApiData: IParsered[
       ssrServer(allApiData, mockConfig, res)
     }
     else if (_url === '/favicon.ico') {
-      res.end()
+      staticServer('/static/favicon.ico', res)
     }
     // 访问静态资源目录
     else if (_url.split('/')[1] === 'static') {

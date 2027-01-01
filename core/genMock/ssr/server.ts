@@ -16,7 +16,7 @@ export function ssrServer(allApiData: IParsered[], mockConfig: IMock, res: Serve
       <html>
         <head>
           <meta charset="UTF-8">
-          <link ref="icon' href="/static/favicon.ico">
+          <link rel="icon" type="image/x-icon" href="/favicon.ico">
           <title>mock</title>
         </head>
         <script type="importmap">

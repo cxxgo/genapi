@@ -2,12 +2,22 @@ import type { ServerResponse } from 'node:http'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const CWD = process.cwd()
+/** 静态资源目录始终指向包内 static，避免使用者项目 cwd 下找不到资源 */
+const STATIC_DIR = [
+  path.resolve(__dirname, '../static'), // dist/index.js -> <包根目录>/static
+  path.resolve(__dirname, '../../../static'), // core/genMock/ssr/staticServer.ts -> <包根目录>/static
+].find(dir => fs.existsSync(dir)) || path.join(process.cwd(), 'static')
 
 /** 静态资源托管, 直接返回文件内容 */
 export async function staticServer(reqUrl: string, res: ServerResponse) {
   try {
-    const fileUrl = path.join(CWD, reqUrl) // http://localhost:8088/static
+    const relative = decodeURIComponent(reqUrl.split('?')[0]).replace(/^\/static\/?/, '')
+    const fileUrl = path.resolve(STATIC_DIR, relative)
+    if (fileUrl !== STATIC_DIR && !fileUrl.startsWith(STATIC_DIR + path.sep)) {
+      res.statusCode = 403
+      res.end('forbidden')
+      return
+    }
     // 读取资源的信息, fs.Stats对象
     const stat = await fs.promises.stat(fileUrl)
 
@@ -38,6 +48,7 @@ export async function sendFile(res: ServerResponse, pathname: string) {
   const ext = pathname.split('.').pop()
   const contentTypeMap: Record<string, string> = {
     js: 'application/javascript',
+    ico: 'image/x-icon',
   }
   res.writeHead(200, {
     'Content-Type': (ext && contentTypeMap[ext]) || '',
@@ -47,8 +58,8 @@ export async function sendFile(res: ServerResponse, pathname: string) {
 
 export async function sendDirectory(res: ServerResponse, pathname: string) {
   const fileList = await fs.promises.readdir(pathname, { withFileTypes: true })
-  // 相对路径，如 http://localhost:8088/static/example 相对 http://localhost:8088 的结果为 'static/example'
-  const relativePath = path.relative(process.cwd(), pathname)
+  // 相对路径，如 http://localhost:8088/static/example 相对包根目录的结果为 'static/example'
+  const relativePath = path.relative(path.dirname(STATIC_DIR), pathname)
 
   // 构造返回的html结构体
   let content = '<ul>'
