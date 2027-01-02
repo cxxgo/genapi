@@ -46,7 +46,6 @@
     "prettier": "^3.6.1",
     "swagger2openapi": "^7.0.8",
     "unconfig": "^0.3.11",
-    "vue": "^3.4.15",
     "yaml": "^2.9.1"
   },
   "devDependencies": {

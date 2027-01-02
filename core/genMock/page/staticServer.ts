@@ -5,7 +5,7 @@ import path from 'node:path'
 /** 静态资源目录始终指向包内 static，避免使用者项目 cwd 下找不到资源 */
 const STATIC_DIR = [
   path.resolve(__dirname, '../static'), // dist/index.js -> <包根目录>/static
-  path.resolve(__dirname, '../../../static'), // core/genMock/ssr/staticServer.ts -> <包根目录>/static
+  path.resolve(__dirname, '../../../static'), // core/genMock/page/staticServer.ts -> <包根目录>/static
 ].find(dir => fs.existsSync(dir)) || path.join(process.cwd(), 'static')
 
 /** 静态资源托管, 直接返回文件内容 */

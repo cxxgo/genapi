@@ -10,7 +10,7 @@
 
 | 命令 | 说明 |
 | ---- | ---- |
-| `pnpm build` | 通过 `scripts/build.js` 调用 Rollup 打包 `dist/index.js`、`dist/type.d.ts`、`static/client.js` |
+| `pnpm build` | 通过 `scripts/build.js` 调用 Rollup 打包 `dist/index.js`、`dist/type.d.ts` |
 | `pnpm test` | `test:gen` + `test:mock-server` 的完整回归：build、`pnpm link --global`、用 `__test__/genapi.config.ts --clean` 重新生成全部输出与 mock 快照 |
 | `pnpm test:gen` | 仅重新生成接口输出（build + link + `--clean`），不生成 mock |
 | `pnpm test:mock-server` | 按测试配置生成 mock 服务数据 |
@@ -75,7 +75,7 @@ scripts/build.js             Rollup 构建入口
 - `eslint.config.js` 忽略 `./__test__` 与 `./README.md`；`lint-staged` 对暂存的 `*.{ts,js}` 执行 `eslint --fix`。
 - Git 钩子由 husky 管理：pre-commit 跑 `lint-staged`，commit-msg 跑 `@commitlint/config-conventional`（要求 conventional commit 格式）。
 - 提交信息使用中文描述：`<type>: <中文说明>`，如 `feat: 补充 swagger2 组合类型样本`；`<type>` 沿用 conventional 的英文前缀（`feat`、`fix`、`refactor` 等），subject 用中文，避免中英混写。
-- `.gitignore` 已忽略 `dist`、`temp`、`mock`、`static/client.js`、根目录 `genapi.config.ts` 等生成或本地文件。
+- `.gitignore` 已忽略 `dist`、`temp`、`mock`、根目录 `genapi.config.ts` 等生成或本地文件。
 
 ## 扩充回归样本的方针
 

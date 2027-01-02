@@ -6,8 +6,8 @@ import { MOCK_SERVER_PORT } from '../constant'
 import { portIsOccupied } from '../utils'
 import { log } from '../utils/log'
 import { getMockPath } from './mockUtils'
-import { ssrServer } from './ssr/server'
-import { staticServer } from './ssr/staticServer'
+import { mockPageServer } from './page/server'
+import { staticServer } from './page/staticServer'
 
 interface MockRoute {
   method: string
@@ -34,7 +34,7 @@ export async function createMockServer(mockConfig: IMock, allApiData: IParsered[
 
     // 访问首页
     if (_url === '/') {
-      ssrServer(allApiData, mockConfig, res)
+      mockPageServer(allApiData, mockConfig, res)
     }
     else if (_url === '/favicon.ico') {
       staticServer('/static/favicon.ico', res)
