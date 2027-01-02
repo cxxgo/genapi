@@ -56,10 +56,10 @@ export async function createMockServer(mockConfig: IMock, allApiData: IParsered[
       if (matched) {
         try {
           const { stationFlag, outputInterface, outputType } = matched
-          const interfacePath = path.join(MOCK_OUTPUT_DIR, stationFlag, './_interfaces.js') // 'D:\____own____\genApi\mock' +  'station0'
+          const mockDataPath = path.join(MOCK_OUTPUT_DIR, stationFlag, './mockData.js') // 'D:\____own____\genApi\mock' +  'station0'
           // eslint-disable-next-line ts/no-require-imports
-          const theInterface = require(interfacePath)
-          const interfaceFn = theInterface[outputInterface] // interface.GreenBookGratefulInfoResp
+          const mockData = require(mockDataPath)
+          const interfaceFn = mockData[outputInterface] // mockData.GreenBookGratefulInfoResp
           if (interfaceFn && typeof interfaceFn === 'function') {
             // 接口返回数据是个数组
             if (outputType === 'array') {

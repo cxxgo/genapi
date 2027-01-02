@@ -4,7 +4,7 @@ import { getErrorMessage } from '../utils'
 import { cleanDir } from '../utils/file'
 import { finishStatus, initStatus, log, updateStatus } from '../utils/log'
 import { getMockPath } from './mockUtils'
-import { writeMockInterface } from './writeMockInterface'
+import { writeMockData } from './writeMockData'
 
 let MOCK_OUTPUT_DIR = '' // mock 数据输出路径
 
@@ -58,5 +58,5 @@ function genMockParaller(data: IParsered[], mockConfig: IMock) {
 /** 生成单个站点的 mock 数据（CommonJS 格式，供 mock 服务 require） */
 async function genStationMock(data: IParsered, mockConfig: IMock) {
   const outputDir = path.join(MOCK_OUTPUT_DIR, data.stationFlag) // xxx/mock/station0
-  await writeMockInterface(data.interfaces, { outputDir, fieldRules: mockConfig?.fieldRules })
+  await writeMockData(data.interfaces, { outputDir, fieldRules: mockConfig?.fieldRules })
 }

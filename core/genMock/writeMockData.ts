@@ -6,8 +6,8 @@ import { formatTypeExpr } from '../utils/typeExpr'
 import { pickMockBranch } from './mockTypeUtils'
 import { getFieldMockStr } from './mockUtils'
 
-/** interface 写入 */
-export async function writeMockInterface(interfaces: IInterface[], { outputDir, fieldRules }: { outputDir: string, fieldRules?: IMock['fieldRules'] }) {
+/** 写入站点的 mock 数据函数（CommonJS，供 mock 服务 require） */
+export async function writeMockData(interfaces: IInterface[], { outputDir, fieldRules }: { outputDir: string, fieldRules?: IMock['fieldRules'] }) {
   const validNames = new Set(interfaces.map(item => item.name))
   let str = ''
   sortByName(interfaces, 'name').forEach((item) => {
@@ -48,7 +48,7 @@ export async function writeMockInterface(interfaces: IInterface[], { outputDir, 
   }, 'module.exports = {')
 
   str += exportStr
-  const targetFile = path.join(outputDir, '_interfaces.js')
+  const targetFile = path.join(outputDir, 'mockData.js')
   // 非当前工具内的 mock 数据不进行格式化
   await writeAndPrettify({ targetFile, content: str, noFormat: process.env.genapiRunEnv !== 'linkInTool' })
 }
