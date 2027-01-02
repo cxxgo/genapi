@@ -1,5 +1,4 @@
-import Mock from 'better-mock'
-export function ApiResponseObject() {
+function ApiResponseObject() {
   return {
     code: 200,
     data: '',
@@ -7,24 +6,24 @@ export function ApiResponseObject() {
     timestamp: '@integer(1600000000,1800000000)',
   }
 }
-export function ApiResponseUserResp() {
+function ApiResponseUserResp() {
   return {
     code: 200,
     data: UserResp(),
     msg: '@ctitle(10,50)',
   }
 }
-export function UpdateUserReq() {
+function UpdateUserReq() {
   return {
     name: '@ctitle(5,10)',
   }
 }
-export function UploadResult() {
+function UploadResult() {
   return {
     url: '@url',
   }
 }
-export function UserResp() {
+function UserResp() {
   return {
     extra: '@string(5,50)',
     id: '@integer(1,10000)',
@@ -33,3 +32,4 @@ export function UserResp() {
     'tags|1-20': ['@string(5,50)'],
   }
 }
+module.exports = { ApiResponseObject, ApiResponseUserResp, UpdateUserReq, UploadResult, UserResp }

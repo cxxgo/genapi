@@ -1,12 +1,12 @@
-import Mock from 'better-mock'
-export function YamlOption() {
+function YamlOption() {
   return {
     enabled: '@boolean',
   }
 }
-export function YamlPayload() {
+function YamlPayload() {
   return {
     kind: YamlOption(),
     name: '@ctitle(5,10)',
   }
 }
+module.exports = { YamlOption, YamlPayload }

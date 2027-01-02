@@ -7,9 +7,9 @@ import { pickMockBranch } from './mockTypeUtils'
 import { getFieldMockStr } from './mockUtils'
 
 /** interface 写入 */
-export async function writeMockInterface(interfaces: IInterface[], { outputDir, cmd = false, fieldRules }: { outputDir: string, cmd?: boolean, fieldRules?: IMock['fieldRules'] }) {
+export async function writeMockInterface(interfaces: IInterface[], { outputDir, fieldRules }: { outputDir: string, fieldRules?: IMock['fieldRules'] }) {
   const validNames = new Set(interfaces.map(item => item.name))
-  let str = cmd ? '' : 'import Mock from "better-mock"\n'
+  let str = ''
   sortByName(interfaces, 'name').forEach((item) => {
     const hasSame = childTypeSameWithParent(item)
     if (hasSame) {
@@ -22,14 +22,14 @@ export async function writeMockInterface(interfaces: IInterface[], { outputDir, 
       }
       const returnWithoutSameField = `${mockStrWithoutSameField ? `{\n${mockStrWithoutSameField}\n}` : ''}`
       // 限制执行次数 2 次，避免函数循环调用导致栈溢出
-      str += `${cmd ? '' : 'export'} function ${item.name}(n=2) {`
+      str += `function ${item.name}(n=2) {`
       str += `
           if (n <= 0) {return ${returnWithoutSameField}}
           n = n-1
         `
     }
     else {
-      str += `${cmd ? '' : 'export'}  function ${item.name}() {`
+      str += `function ${item.name}() {`
     }
     if (item?.properties && item.properties?.length) {
       let mockRes = ''
@@ -41,16 +41,14 @@ export async function writeMockInterface(interfaces: IInterface[], { outputDir, 
     str += '\n}\n'
   })
 
-  if (cmd) {
-    const exportStr = interfaces.reduce((pre, cur, index) => {
-      const last = index === interfaces.length - 1 ? '}' : ''
-      pre = `${pre}${cur.name},\n${last}`
-      return pre
-    }, 'module.exports = {')
+  const exportStr = interfaces.reduce((pre, cur, index) => {
+    const last = index === interfaces.length - 1 ? '}' : ''
+    pre = `${pre}${cur.name},\n${last}`
+    return pre
+  }, 'module.exports = {')
 
-    str += exportStr
-  }
-  const targetFile = path.join(outputDir, cmd ? `_interfaces.cmd.js` : `_interfaces.js`)
+  str += exportStr
+  const targetFile = path.join(outputDir, '_interfaces.js')
   // 非当前工具内的 mock 数据不进行格式化
   await writeAndPrettify({ targetFile, content: str, noFormat: process.env.genapiRunEnv !== 'linkInTool' })
 }
@@ -150,7 +148,7 @@ function getInterfaceMock(
 }
 
 /** 把联合/map 内部表达式转成合法的 mock 代码片段 */
-export function getBranchMock(expr: string, fieldRules: IMock['fieldRules'], validNames: Set<string>, depth = 0): string {
+function getBranchMock(expr: string, fieldRules: IMock['fieldRules'], validNames: Set<string>, depth = 0): string {
   if (depth > 4)
     return '\'\''
   const branch: IMockBranch = pickMockBranch(expr, validNames)

@@ -56,10 +56,9 @@ export async function createMockServer(mockConfig: IMock, allApiData: IParsered[
       if (matched) {
         try {
           const { stationFlag, outputInterface, outputType } = matched
-          const cmdInterfacePath = path.join(MOCK_OUTPUT_DIR, stationFlag, './_interfaces.cmd.js') // 'D:\____own____\genApi\mock' +  'station0'
-          delete require.cache[require.resolve(cmdInterfacePath)] // 删除require缓存, 保证拿到最新的mock数据
+          const interfacePath = path.join(MOCK_OUTPUT_DIR, stationFlag, './_interfaces.js') // 'D:\____own____\genApi\mock' +  'station0'
           // eslint-disable-next-line ts/no-require-imports
-          const theInterface = require(cmdInterfacePath)
+          const theInterface = require(interfacePath)
           const interfaceFn = theInterface[outputInterface] // interface.GreenBookGratefulInfoResp
           if (interfaceFn && typeof interfaceFn === 'function') {
             // 接口返回数据是个数组

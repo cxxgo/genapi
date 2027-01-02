@@ -1,12 +1,11 @@
-import Mock from 'better-mock'
-export function ApiResponseBoolean() {
+function ApiResponseBoolean() {
   return {
     code: 200,
     data: '@boolean',
     timestamp: '@integer(1600000000,1800000000)',
   }
 }
-export function ApiResponseComPageProjectMemberResp() {
+function ApiResponseComPageProjectMemberResp() {
   return {
     current: '@integer(1,10)',
     'records|1-20': [ProjectMemberResp()],
@@ -16,21 +15,21 @@ export function ApiResponseComPageProjectMemberResp() {
     },
   }
 }
-export function ApiResponseComPageXiLanHuaLieBiao() {
+function ApiResponseComPageXiLanHuaLieBiao() {
   return {
     code: 200,
     data: ComPageXiLanHuaLieBiao(),
     timestamp: '@integer(1600000000,1800000000)',
   }
 }
-export function ApiResponseLegalProjectResp() {
+function ApiResponseLegalProjectResp() {
   return {
     caseName: '@ctitle(5,10)',
     closeInfo: '@string(5,50)',
     'parties|1-20': ['@string(5,50)'],
   }
 }
-export function ApiResponseObject() {
+function ApiResponseObject() {
   return {
     code: 200,
     data: '',
@@ -38,7 +37,7 @@ export function ApiResponseObject() {
     timestamp: '@integer(1600000000,1800000000)',
   }
 }
-export function ApiResponseObjectMockRules() {
+function ApiResponseObjectMockRules() {
   return {
     typeBooleanNoFormat_Enabled: '@boolean',
     typeBooleanNoFormat_Valid: '@boolean',
@@ -88,25 +87,25 @@ export function ApiResponseObjectMockRules() {
     typeStringNoFormat_Uuid: '@guid',
   }
 }
-export function ApiResponseResumeInfoMobileResp() {
+function ApiResponseResumeInfoMobileResp() {
   return {
     code: 200,
     data: ResumeInfoMobileResp(),
     timestamp: '@integer(1600000000,1800000000)',
   }
 }
-export function ApiResponseStationADetail() {
+function ApiResponseStationADetail() {
   return {
     stationAFlag: '@string(5,50)',
   }
 }
-export function ApiResponseVoid() {
+function ApiResponseVoid() {
   return {
     code: 200,
     timestamp: '@integer(1600000000,1800000000)',
   }
 }
-export function ComPageXiLanHuaLieBiao() {
+function ComPageXiLanHuaLieBiao() {
   return {
     'records|1-20': [XiLanHuaLieBiao()],
     size: '20',
@@ -115,7 +114,7 @@ export function ComPageXiLanHuaLieBiao() {
     },
   }
 }
-export function EarthDeptMetaRespeFanHuiMoXing(n = 2) {
+function EarthDeptMetaRespeFanHuiMoXing(n = 2) {
   if (n <= 0) {
     return {
       deptName: /财务部|研发部|产品部|设计部|技术部|测试部|运维部|品牌部|企划部|人事部/,
@@ -134,19 +133,19 @@ export function EarthDeptMetaRespeFanHuiMoXing(n = 2) {
     parentId: '@integer(1,10000)',
   }
 }
-export function HappyPlanAddCustomerListReq() {
+function HappyPlanAddCustomerListReq() {
   return {
     customerType: '@string(5,50)',
     id: '@integer(1,10000)',
   }
 }
-export function HappyPlanAddCustomerReq() {
+function HappyPlanAddCustomerReq() {
   return {
     'addCustomerList|1-20': [HappyPlanAddCustomerListReq()],
     'dateList|1-20': [''],
   }
 }
-export function NvWaBuTianLaoBing() {
+function NvWaBuTianLaoBing() {
   return {
     blacklistRecordCnt: '@integer(3,1000)',
     certificateName: '@ctitle(5,10)',
@@ -154,13 +153,13 @@ export function NvWaBuTianLaoBing() {
     workNature: '@string(5,50)',
   }
 }
-export function ProjectMemberResp() {
+function ProjectMemberResp() {
   return {
     roleName: '@ctitle(5,10)',
     userName: '@cname',
   }
 }
-export function ResumeInfoMobileResp() {
+function ResumeInfoMobileResp() {
   return {
     age: /^\d{2}$/,
     'certificateNameList|1-20': ['@ctitle(5,10)'],
@@ -168,12 +167,12 @@ export function ResumeInfoMobileResp() {
     certStatusMark: /^[0-3]$/,
   }
 }
-export function SpecialCommentResp() {
+function SpecialCommentResp() {
   return {
     content: '@ctitle(10,50)',
   }
 }
-export function XiLanHuaLieBiao() {
+function XiLanHuaLieBiao() {
   return {
     areaScope: '@city(true)',
     businessLicenseUrl: '@image(200x100, @color, @color)',
@@ -184,4 +183,24 @@ export function XiLanHuaLieBiao() {
     name: '@ctitle(5,10)',
     personType: '@integer(3,1000)',
   }
+}
+module.exports = {
+  ApiResponseBoolean,
+  ApiResponseComPageProjectMemberResp,
+  ApiResponseComPageXiLanHuaLieBiao,
+  ApiResponseLegalProjectResp,
+  ApiResponseObject,
+  ApiResponseObjectMockRules,
+  ApiResponseResumeInfoMobileResp,
+  ApiResponseStationADetail,
+  ApiResponseVoid,
+  ComPageXiLanHuaLieBiao,
+  EarthDeptMetaRespeFanHuiMoXing,
+  HappyPlanAddCustomerListReq,
+  HappyPlanAddCustomerReq,
+  NvWaBuTianLaoBing,
+  ProjectMemberResp,
+  ResumeInfoMobileResp,
+  SpecialCommentResp,
+  XiLanHuaLieBiao,
 }

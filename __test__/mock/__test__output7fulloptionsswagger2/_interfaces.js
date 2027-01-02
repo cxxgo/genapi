@@ -1,5 +1,4 @@
-import Mock from 'better-mock'
-export function ApiResponseObject() {
+function ApiResponseObject() {
   return {
     code: 200,
     data: '',
@@ -7,7 +6,7 @@ export function ApiResponseObject() {
     timestamp: '@integer(1600000000,1800000000)',
   }
 }
-export function ApiResponseObjectMockRules() {
+function ApiResponseObjectMockRules() {
   return {
     typeBooleanNoFormat_Enabled: '@boolean',
     typeBooleanNoFormat_Valid: '@boolean',
@@ -57,15 +56,16 @@ export function ApiResponseObjectMockRules() {
     typeStringNoFormat_Uuid: '@guid',
   }
 }
-export function HappyPlanAddCustomerListReq() {
+function HappyPlanAddCustomerListReq() {
   return {
     customerType: '@string(5,50)',
     id: '@integer(1,10000)',
   }
 }
-export function HappyPlanAddCustomerReq() {
+function HappyPlanAddCustomerReq() {
   return {
     'addCustomerList|1-20': [HappyPlanAddCustomerListReq()],
     'dateList|1-20': [''],
   }
 }
+module.exports = { ApiResponseObject, ApiResponseObjectMockRules, HappyPlanAddCustomerListReq, HappyPlanAddCustomerReq }

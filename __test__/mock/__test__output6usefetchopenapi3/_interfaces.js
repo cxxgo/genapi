@@ -1,5 +1,4 @@
-import Mock from 'better-mock'
-export function ApiResponseComPageProjectMemberResp() {
+function ApiResponseComPageProjectMemberResp() {
   return {
     current: '@integer(1,10)',
     'records|1-20': [ProjectMemberResp()],
@@ -9,27 +8,27 @@ export function ApiResponseComPageProjectMemberResp() {
     },
   }
 }
-export function ApiResponseComPageToDoEventResp() {
+function ApiResponseComPageToDoEventResp() {
   return {
     code: 200,
     data: ComPageToDoEventResp(),
     timestamp: '@integer(1600000000,1800000000)',
   }
 }
-export function ApiResponseLegalProjectResp() {
+function ApiResponseLegalProjectResp() {
   return {
     caseName: '@ctitle(5,10)',
     closeInfo: '@string(5,50)',
     'parties|1-20': ['@string(5,50)'],
   }
 }
-export function ApiResponseMapStringObject() {
+function ApiResponseMapStringObject() {
   return {
     code: 200,
     data: { key: '' },
   }
 }
-export function ApiResponseObject() {
+function ApiResponseObject() {
   return {
     code: 200,
     data: '',
@@ -37,31 +36,31 @@ export function ApiResponseObject() {
     timestamp: '@integer(1600000000,1800000000)',
   }
 }
-export function ApiResponseStationBDetail() {
+function ApiResponseStationBDetail() {
   return {
     stationBFlag: '@string(5,50)',
   }
 }
-export function ApiResponseUserResp() {
+function ApiResponseUserResp() {
   return {
     code: 200,
     data: UserResp(),
     msg: '@ctitle(10,50)',
   }
 }
-export function Attach() {
+function Attach() {
   return {
     fileUrl: '@image(200x100, @color, @color)',
   }
 }
-export function CommentInfo() {
+function CommentInfo() {
   return {
     'attaches|1-20': [Attach()],
     content: '@ctitle(10,50)',
     type: '@string(5,50)',
   }
 }
-export function ComPageToDoEventResp() {
+function ComPageToDoEventResp() {
   return {
     'records|1-20': [ToDoEventResp()],
     size: '20',
@@ -70,7 +69,7 @@ export function ComPageToDoEventResp() {
     },
   }
 }
-export function EdgeComposition() {
+function EdgeComposition() {
   return {
     allOfProp: EdgeCompositionAllOfProp(),
     anyOfProp: EdgeLeaf(),
@@ -100,20 +99,20 @@ export function EdgeComposition() {
     typeArrayProp: '@string(5,50)',
   }
 }
-export function EdgeCompositionAllOfProp() {
+function EdgeCompositionAllOfProp() {
   return {
     baseId: '@guid',
     extra: /A|B/,
     nested: '@boolean',
   }
 }
-export function EdgeCompositionDependentProp() {
+function EdgeCompositionDependentProp() {
   return {
     detail: EdgeLeaf(),
     kind: '@string(5,50)',
   }
 }
-export function EdgeCompositionFormats() {
+function EdgeCompositionFormats() {
   return {
     byteVal: '@string(5,50)',
     decimalVal: '@string(5,50)',
@@ -204,18 +203,18 @@ export function EdgeCompositionFormats() {
     writeOnlyVal: '@string(5,50)',
   }
 }
-export function EdgeCompositionItemsObjectItem() {
+function EdgeCompositionItemsObjectItem() {
   return {
     title: '@ctitle(5,10)',
   }
 }
-export function EdgeLeaf() {
+function EdgeLeaf() {
   return {
     code: 200,
     label: '@ctitle(5,10)',
   }
 }
-export function EdgeRecursive(n = 2) {
+function EdgeRecursive(n = 2) {
   if (n <= 0) {
     return {
       name: '@ctitle(5,10)',
@@ -228,7 +227,7 @@ export function EdgeRecursive(n = 2) {
     name: '@ctitle(5,10)',
   }
 }
-export function EventInfo() {
+function EventInfo() {
   return {
     'owners|1-20': [UserNamePair()],
     snapshot: ToDoDO(),
@@ -236,30 +235,30 @@ export function EventInfo() {
     userId: '@integer(1,10000)',
   }
 }
-export function Ext1ExternalInner() {
+function Ext1ExternalInner() {
   return {
     extCode: '@integer(3,1000)',
   }
 }
-export function Ext1ExternalLeaf() {
+function Ext1ExternalLeaf() {
   return {
     extName: '@ctitle(5,10)',
     local: Ext1ExternalInner(),
   }
 }
-export function Ext1ExternalRoot() {
+function Ext1ExternalRoot() {
   return {
     leaf: Ext1ExternalLeaf(),
     main: Ext2EdgeLeaf(),
   }
 }
-export function Ext2EdgeLeaf() {
+function Ext2EdgeLeaf() {
   return {
     code: 200,
     label: '@ctitle(5,10)',
   }
 }
-export function ForwardInfo() {
+function ForwardInfo() {
   return {
     'attaches|1-20': [Attach()],
     content: '@ctitle(10,50)',
@@ -267,13 +266,13 @@ export function ForwardInfo() {
     type: '@string(5,50)',
   }
 }
-export function ProjectMemberResp() {
+function ProjectMemberResp() {
   return {
     roleName: '@ctitle(5,10)',
     userName: '@cname',
   }
 }
-export function RecommendBusinessPlanDTO() {
+function RecommendBusinessPlanDTO() {
   return {
     distance: '@float(1,1000)',
     handlerName: '@cname',
@@ -282,12 +281,12 @@ export function RecommendBusinessPlanDTO() {
     tenantId: '@integer(1,10000)',
   }
 }
-export function SpecialCommentResp() {
+function SpecialCommentResp() {
   return {
     content: '@ctitle(10,50)',
   }
 }
-export function ToDoDO() {
+function ToDoDO() {
   return {
     'attaches|1-20': [Attach()],
     created: '@datetime',
@@ -301,7 +300,7 @@ export function ToDoDO() {
     workload: '@integer(3,1000)',
   }
 }
-export function ToDoEventResp() {
+function ToDoEventResp() {
   return {
     created: '@datetime',
     id: '@integer(1,10000)',
@@ -310,36 +309,36 @@ export function ToDoEventResp() {
     payload: CommentInfo(),
   }
 }
-export function ToDoExtraInfo() {
+function ToDoExtraInfo() {
   return {
     entryInfo: '',
     relInfo: '',
   }
 }
-export function ToDoOwner() {
+function ToDoOwner() {
   return {
     toDoState: /CLOSED|FINISHED|OPENING/,
     userId: '@integer(1,10000)',
     userName: '@cname',
   }
 }
-export function UpdateUserReq() {
+function UpdateUserReq() {
   return {
     name: '@ctitle(5,10)',
   }
 }
-export function UploadResult() {
+function UploadResult() {
   return {
     url: '@url',
   }
 }
-export function UserNamePair() {
+function UserNamePair() {
   return {
     userId: '@integer(1,10000)',
     userName: '@cname',
   }
 }
-export function UserResp() {
+function UserResp() {
   return {
     extra: '@string(5,50)',
     id: '@integer(1,10000)',
@@ -347,4 +346,40 @@ export function UserResp() {
     status: /ACTIVE|DISABLED/,
     'tags|1-20': ['@string(5,50)'],
   }
+}
+module.exports = {
+  ApiResponseComPageProjectMemberResp,
+  ApiResponseComPageToDoEventResp,
+  ApiResponseLegalProjectResp,
+  ApiResponseMapStringObject,
+  ApiResponseObject,
+  ApiResponseStationBDetail,
+  ApiResponseUserResp,
+  Attach,
+  CommentInfo,
+  ComPageToDoEventResp,
+  EdgeComposition,
+  EdgeCompositionAllOfProp,
+  EdgeCompositionDependentProp,
+  EdgeCompositionFormats,
+  EdgeCompositionItemsObjectItem,
+  EdgeLeaf,
+  EdgeRecursive,
+  EventInfo,
+  Ext1ExternalInner,
+  Ext1ExternalLeaf,
+  Ext1ExternalRoot,
+  Ext2EdgeLeaf,
+  ForwardInfo,
+  ProjectMemberResp,
+  RecommendBusinessPlanDTO,
+  SpecialCommentResp,
+  ToDoDO,
+  ToDoEventResp,
+  ToDoExtraInfo,
+  ToDoOwner,
+  UpdateUserReq,
+  UploadResult,
+  UserNamePair,
+  UserResp,
 }

@@ -374,20 +374,9 @@ export default config
 
 ## 使用 mock 服务
 
-**使用方式 1：启动本地 mock 服务**
 
 执行 `genapi mock-server`，会启动本地 mock 服务（如 `http://localhost:8090`，端口被占用时自动顺延）：
 
 - 访问 `http://localhost:8090/` 可查看所有生成的接口列表；
 - 直接请求对应的接口路径即可获得 mock 数据（跨域已开放）；
 - 使用自定义配置文件时需同时传 `-c <configPath>`。
-
-**使用方式 2：在项目中拦截 XHR / fetch**
-
-运行过 `genapi mock-server` 后会在 `node_modules/@cxxgo/genapi/mock/` 下生成 mock 数据文件，随后在项目入口文件中引入即可拦截请求：
-
-```ts
-import '@cxxgo/genapi/mock/index'
-```
-
-基于 [better-mock](https://www.npmjs.com/package/better-mock)，XHR 和 fetch 请求均可以拦截。
