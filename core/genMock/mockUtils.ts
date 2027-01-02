@@ -195,7 +195,8 @@ export function getFieldMockStr({ name, type, fieldRules }: { name: string, type
     return { mockStr: '@string(5,50)', isCustome: false }
   if (type === 'boolean')
     return { mockStr: '@boolean', isCustome: false }
-  return { mockStr: '', isCustome: false }
+  // 类型未知（any / unknown / void 等）统一给 null，不伪装成具体字符串
+  return { mockStr: 'null', isCustome: true }
 }
 
 /** 用户自定义的 mock 规则 */

@@ -1,7 +1,7 @@
 function ApiResponseObject() {
   return {
     code: 200,
-    data: '',
+    data: null,
     success: '@boolean',
     timestamp: '@integer(1600000000,1800000000)',
   }

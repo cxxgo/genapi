@@ -32,7 +32,7 @@ function ApiResponseLegalProjectResp() {
 function ApiResponseObject() {
   return {
     code: 200,
-    data: '',
+    data: null,
     mockRules: ApiResponseObjectMockRules(),
     timestamp: '@integer(1600000000,1800000000)',
   }
@@ -142,7 +142,7 @@ function HappyPlanAddCustomerListReq() {
 function HappyPlanAddCustomerReq() {
   return {
     'addCustomerList|1-20': [HappyPlanAddCustomerListReq()],
-    'dateList|1-20': [''],
+    'dateList|1-20': [null],
   }
 }
 function NvWaBuTianLaoBing() {

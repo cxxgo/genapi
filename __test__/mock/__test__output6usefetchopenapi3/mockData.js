@@ -25,13 +25,13 @@ function ApiResponseLegalProjectResp() {
 function ApiResponseMapStringObject() {
   return {
     code: 200,
-    data: { key: '' },
+    data: { key: null },
   }
 }
 function ApiResponseObject() {
   return {
     code: 200,
-    data: '',
+    data: null,
     success: '@boolean',
     timestamp: '@integer(1600000000,1800000000)',
   }
@@ -83,11 +83,11 @@ function EdgeComposition() {
     ifThenElseProp: EdgeLeaf(),
     'itemsObject|1-20': [EdgeCompositionItemsObjectItem()],
     'itemsUnion|1-20': [EdgeLeaf()],
-    mapAny: { key: '' },
+    mapAny: { key: null },
     mapFalse: {},
     mapRef: { key: EdgeLeaf() },
     'nestedArray|1-20': [[EdgeLeaf()]],
-    notProp: '',
+    notProp: null,
     nullableProp: '@string(5,50)',
     oneOfProp: CommentInfo(),
     prefixItems: [EdgeLeaf()],
@@ -155,7 +155,7 @@ function EdgeCompositionFormats() {
     typeNumberNoFormat_Status: '@integer(0,3)',
     typeNumberNoFormat_Timestamp: '@integer(1600000000,1800000000)',
     typeNumberNoFormat_Year: '@integer(2000,2027)',
-    typeStringFormatBinary: '',
+    typeStringFormatBinary: null,
     typeStringFormatByte: '@string(5,50)',
     typeStringFormatCustom: '@string(5,50)',
     typeStringFormatDate: '@datetime',
@@ -311,8 +311,8 @@ function ToDoEventResp() {
 }
 function ToDoExtraInfo() {
   return {
-    entryInfo: '',
-    relInfo: '',
+    entryInfo: null,
+    relInfo: null,
   }
 }
 function ToDoOwner() {

@@ -127,6 +127,10 @@ function getInterfaceMock(
           isCode = true
       }
     }
+    else {
+      _mockStr = 'null'
+      isCode = true
+    }
   }
 
   if (isArray) {
@@ -150,7 +154,7 @@ function getInterfaceMock(
 /** 把联合/map 内部表达式转成合法的 mock 代码片段 */
 function getBranchMock(expr: string, fieldRules: IMock['fieldRules'], validNames: Set<string>, depth = 0): string {
   if (depth > 4)
-    return '\'\''
+    return 'null'
   const branch: IMockBranch = pickMockBranch(expr, validNames)
   if (branch.kind === 'interface' && branch.name)
     return `${branch.name}()`
@@ -166,9 +170,9 @@ function getBranchMock(expr: string, fieldRules: IMock['fieldRules'], validNames
     const { mockStr, isCustome } = getFieldMockStr({ name: 'value', type: branch.type || 'any', fieldRules })
     if (isCustome || (typeof mockStr === 'string' && mockStr.startsWith('/')))
       return mockStr
-    return mockStr ? `'${mockStr}'` : '\'\''
+    return mockStr ? `'${mockStr}'` : 'null'
   }
-  return '\'\''
+  return 'null'
 }
 
 /**
